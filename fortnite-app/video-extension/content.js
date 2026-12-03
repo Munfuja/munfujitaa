@@ -12,6 +12,7 @@
     + '<input id="fx_n" placeholder="Nombre del artículo (se llena solo)" style="width:100%;box-sizing:border-box;padding:6px;border-radius:6px;border:0;margin-bottom:6px">'
     + '<button id="fx_a" style="width:100%;background:#7CFF9B;border:0;border-radius:6px;padding:11px;font-weight:800;font-size:14px;color:#052b12;margin-bottom:6px">▶ Capturar TODA la tienda (auto)</button>'
     + '<button id="fx_d" style="width:100%;background:#33d9fe;border:0;border-radius:6px;padding:9px;font-weight:700;margin-bottom:6px">⬇ Descargar videos-nuevos.json</button>'
+    + '<button id="fx_g" style="width:100%;background:#2a3a6a;color:#fff;border:0;border-radius:6px;padding:7px;font-weight:700;margin-bottom:6px">Copiar diagnóstico</button>'
     + '<button id="fx_v" style="width:100%;background:#ffd23a;border:0;border-radius:6px;padding:11px;font-weight:800;font-size:14px;color:#241a00">Copiar link del video</button>'
     + '<div style="display:flex;gap:6px;margin-top:6px"><button id="fx_c" style="flex:1;background:#33d9fe;border:0;border-radius:6px;padding:7px;font-weight:700">Copiar todos los vistos</button><button id="fx_x" style="background:#ff6b6b;border:0;border-radius:6px;padding:7px;font-weight:700">Borrar</button></div>';
   document.documentElement.appendChild(p);
@@ -77,36 +78,54 @@
     show('Descargado <b>videos-nuevos.json</b> con ' + cnt + ' artículos nuevos.');
   };
   $('#fx_d').onclick = () => download(true);
+  const LOG = [];
+  const dlg = () => document.querySelector('[role=dialog],[aria-modal=true]');
+  const vids = () => document.querySelectorAll('video').length;
   $('#fx_a').onclick = async () => {
     if (running) { stop = true; show('Deteniendo…'); return; }
-    running = true; stop = false; typed = false; const btn = $('#fx_a'); btn.textContent = '■ Detener';
-    const done = new Set(); const startUrl = location.href; let opened = 0, got = 0, noVid = 0, fails = 0;
+    running = true; stop = false; LOG.length = 0; const btn = $('#fx_a'); btn.textContent = '■ Detener';
+    const done = new Set(); const startUrl = location.href; let opened = 0, got = 0, noVid = 0, noOpen = 0, idle = 0;
+    LOG.push('START ' + startUrl + ' tarjetas iniciales=' + findCards().length);
+    findCards().slice(0, 3).forEach((c, k) => LOG.push('muestra' + k + ': <' + c.tagName.toLowerCase() + ' class="' + String(c.className).slice(0, 80) + '"> ' + (c.innerText || '').replace(/\s+/g, ' ').slice(0, 60)));
     try {
-      // 1) baja la página para que carguen todos los artículos
-      for (let i = 0; i < 40 && !stop; i++) { const h = document.documentElement.scrollHeight; window.scrollTo(0, h); show('Cargando la tienda… (' + findCards().length + ' artículos)'); await sleep(900); if (document.documentElement.scrollHeight === h && i > 4) break; }
-      window.scrollTo(0, 0); await sleep(500);
-      // 2) abre cada artículo
-      for (let round = 0; round < 6 && !stop; round++) {
-        const cards = findCards().filter((c) => !done.has(keyOf(c)));
-        if (!cards.length) break;
+      window.scrollTo(0, 0); await sleep(800);
+      // recorre la tienda de arriba abajo: abre las tarjetas visibles, baja un poco y repite (sirve aunque la página cargue/descargue tarjetas al hacer scroll)
+      while (!stop && idle < 4) {
+        const cards = findCards().filter((c) => { const r = c.getBoundingClientRect(); return !done.has(keyOf(c)) && r.bottom > 0 && r.top < innerHeight; });
+        if (!cards.length) {
+          const y = scrollY; window.scrollBy(0, Math.round(innerHeight * 0.6)); await sleep(1100);
+          if (scrollY === y) idle++; else idle = 0;
+          if (scrollY === y) { const rest = findCards().filter((c) => !done.has(keyOf(c))); if (!rest.length) break; rest[0].scrollIntoView({ block: 'center' }); await sleep(600); }
+          continue;
+        }
+        idle = 0;
         for (const c of cards) {
           if (stop) break;
-          done.add(keyOf(c)); opened++;
-          const before = total(); const nm = cardName(c); typed = !!nm; inp.value = nm;
-          c.scrollIntoView({ block: 'center' }); await sleep(250);
-          try { c.click(); } catch (e) { fails++; continue; }
+          const key = keyOf(c); done.add(key); opened++;
+          const before = total(), nm = cardName(c); typed = !!nm; inp.value = nm;
+          const label = '#' + opened + ' ' + (nm || '(sin nombre)');
+          c.scrollIntoView({ block: 'center' }); await sleep(300);
+          let opn = false;
+          for (let attempt = 0; attempt < 2 && !opn; attempt++) {
+            try { (attempt ? (c.querySelector('img') || c) : c).click(); } catch (e) { /* nada */ }
+            for (let t = 0; t < 8; t++) { await sleep(400); if (dlg() || location.href !== startUrl) { opn = true; break; } }
+          }
+          if (!opn) { noOpen++; LOG.push(label + ' -> NO ABRIÓ'); show('Artículo ' + opened + ' · con video <b>' + got + '</b> · sin video ' + noVid + ' · no abrió ' + noOpen); continue; }
           let ok2 = false;
-          for (let t = 0; t < 14 && !stop; t++) { await sleep(500); scan(); if (total() > before) { ok2 = true; break; } }
-          if (ok2) got++; else noVid++;
-          show('Artículo ' + opened + ' · con video: <b>' + got + '</b> · sin video: ' + noVid);
-          if (location.href !== startUrl && !/item-shop/.test(location.pathname)) { history.back(); await sleep(1500); } else await closeIt();
+          for (let t = 0; t < 40 && !stop; t++) { await sleep(500); scan(); if (total() > before) { ok2 = true; await sleep(700); scan(); break; } }
+          if (ok2) { got++; LOG.push(label + ' -> VIDEO (' + (total() - before) + ')'); } else { noVid++; LOG.push(label + ' -> sin video, videos en pantalla=' + vids()); }
+          show('Artículo ' + opened + ' · con video <b>' + got + '</b> · sin video ' + noVid + ' · no abrió ' + noOpen);
+          if (location.href !== startUrl && !dlg()) { history.back(); await sleep(1800); } else await closeIt();
+          if (dlg()) { await closeIt(); await sleep(400); }
         }
       }
-    } catch (e) { show('Error: ' + (e && e.message || e)); }
+    } catch (e) { LOG.push('ERROR ' + (e && e.message || e)); show('Error: ' + (e && e.message || e)); }
     running = false; btn.textContent = '▶ Capturar TODA la tienda (auto)';
-    show('Listo. Artículos abiertos: ' + opened + ' · con video: ' + got + ' · sin video: ' + noVid + (opened === 0 ? '<br>No encontré artículos para abrir: dime y lo ajusto.' : '<br>Toca “Descargar videos-nuevos.json”.'));
+    LOG.push('FIN abiertos=' + opened + ' con video=' + got + ' sin video=' + noVid + ' no abrió=' + noOpen);
+    show('Listo. Abiertos: ' + opened + ' · con video: <b>' + got + '</b> · sin video: ' + noVid + ' · no abrió: ' + noOpen + '<br>Toca “Descargar videos-nuevos.json”. Si faltan, toca “Copiar diagnóstico” y pégalo en el chat.');
     if (got) download(true);
   };
+  $('#fx_g').onclick = async () => { const t = LOG.join('\n') || 'Sin diagnóstico: corre primero el modo automático.'; try { await navigator.clipboard.writeText(t); show('Diagnóstico copiado (' + LOG.length + ' líneas). Pégalo en el chat.'); } catch (e) { prompt('Copia esto:', t); } };
 
   (async () => {
     const o = await store.get(); D = o.D || {}; U = o.U || []; Object.values(D).forEach((a) => a.forEach((u) => { seen[id(u)] = 1; })); U.forEach((u) => { seen[id(u)] = 1; });
