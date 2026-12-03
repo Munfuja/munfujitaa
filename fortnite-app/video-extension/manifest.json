@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Fortnite Shop Video Grabber",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Recorre la tienda de Fortnite, captura los links de los videos de cada artículo y copia solo los nuevos.",
   "permissions": ["storage"],
   "host_permissions": ["https://moneyscripts.shop/*"],

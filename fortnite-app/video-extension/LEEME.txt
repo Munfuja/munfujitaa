@@ -1,3 +1,13 @@
+MODO AUTOMATICO (nuevo, v1.1)
+1. Actualiza la extension: chrome://extensions -> toca el boton de recargar de "Fortnite Shop Video Grabber"
+   (si usas una carpeta nueva, quita la anterior y carga esta).
+2. Abre https://www.fortnite.com/item-shop y espera a que cargue la tienda.
+3. Toca "Capturar TODA la tienda (auto)". Baja sola, abre cada articulo, captura su video y lo cierra.
+   Puedes detenerlo con el mismo boton. No cambies de pestana mientras corre.
+4. Al terminar descarga solo "videos-nuevos.json" (los que la app aun no tenia).
+5. En GitHub: repo munfujitaa -> carpeta fortnite-app/data -> Add file -> Upload files -> sube videos-nuevos.json.
+   Un bot lo mezcla solo con videos.json y borra el archivo en 1-2 minutos.
+
 FORTNITE SHOP VIDEO GRABBER (Chrome / Edge / Brave) - modo manual
 
 INSTALAR (una sola vez)
