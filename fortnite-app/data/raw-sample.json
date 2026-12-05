@@ -30,8 +30,8 @@
    "layout": {
     "id": "MandoCloneWars",
     "name": "Star Wars",
-    "index": 2,
-    "rank": 195,
+    "index": 4,
+    "rank": 189,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
     "displayType": "tileGrid"
@@ -383,7 +383,7 @@
    "layout": {
     "id": "JT120426",
     "name": "Jam Tracks",
-    "index": 3,
+    "index": 28,
     "rank": 181,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
@@ -430,12 +430,10 @@
    "sortPriority": -7,
    "layoutId": "alc.0",
    "colors": {
-    "color1": "69071cff",
-    "color2": "ab3747ff",
-    "color3": "100001ff",
-    "textBackgroundColor": "100001ff"
+    "color1": "330b0cff",
+    "color3": "660002ff",
+    "textBackgroundColor": "660002ff"
    },
-   "tileBackgroundMaterial": "ShopTile_Holographic",
    "tileSize": "Size_1_x_1",
    "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_bid_463_streetrat",
    "newDisplayAssetPath": "/OfferCatalog/NewDisplayAssets/S11/DAv2_bid_463_streetrat",
@@ -494,13 +492,13 @@
    "giftable": true,
    "refundable": false,
    "sortPriority": -1,
-   "layoutId": "LilUzi3.99",
+   "layoutId": "LilUzi4311.99",
    "layout": {
-    "id": "LilUzi3",
+    "id": "LilUzi4311",
     "name": "Lil Uzi Vert ",
     "category": "Icons",
-    "index": 15,
-    "rank": 174,
+    "index": 9,
+    "rank": 175,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
     "displayType": "tileGrid"
