@@ -57,6 +57,10 @@
   body.owneditem #dynart,#ptbigD,#ptbigG{animation-name:fxArt,fxFloat;animation-duration:.6s,4s;animation-delay:0s,.6s;animation-timing-function:cubic-bezier(.2,1.2,.4,1),ease-in-out;animation-iteration-count:1,infinite;animation-fill-mode:both,none}
   #shoprow.dyn .dt .ownlbl{position:absolute;left:12px;bottom:10px;font:800 14px Montserrat;color:#5cff7a;letter-spacing:.03em;text-shadow:0 1px 3px rgba(0,0,0,.5)}
   #shoprow.dyn .dt.bundle.wide{height:262px;margin-bottom:34px}
+  #shoprow.dyn .dt{transition:filter .15s}
+  #shoprow.dyn .dt:hover{z-index:4;outline:3px solid #fff;outline-offset:-3px;box-shadow:inset 0 0 18px 2px rgba(255,255,255,.35)!important;filter:brightness(1.08)}
+  #shoprow.dyn .dt:not(.dev) .di{transition:opacity .28s ease,transform .22s cubic-bezier(.2,.9,.3,1)}
+  #shoprow.dyn .dt:not(.dev):hover .di{transform:scale(1.07) translateY(-4px)}
   html.shoplite #shoprow.dyn .dt{animation:none!important}
   #shoprow.dyn .dt::before{content:'';position:absolute;inset:0;border-radius:14px;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.28),rgba(255,255,255,0) 62%);pointer-events:none}
   #shoprow.dyn .dt.jam .di{inset:10px 10px auto 10px;aspect-ratio:1;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.4);background-size:cover;filter:none}
