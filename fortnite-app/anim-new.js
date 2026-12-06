@@ -10,7 +10,7 @@ st.textContent=`
 .scr3.play::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 90% 70% at 50% 100%,rgba(205,130,150,.85),rgba(130,75,125,.5) 45%,rgba(60,20,90,.2) 75%);animation:p3fog 1.25s ease-out both}
 .scr3 img.pl[src*="pl_card"]{--ty:54px}
 /* contenido nuevo (Infinite Season 1): fondo recortado del juego, alineado a la izquierda a la altura de la pantalla; los lados se rellenan con el fondo difuminado */
-.screen[data-screen=passes]>.full{content:url(assets/new/pass_bg_wide.jpg)}
+.screen[data-screen=passes]>.full{content:url(assets/new/pass_bg.jpg)}
 .screen[data-screen=passes]>img.pl,.screen[data-screen=passes]>.t3,.screen[data-screen=passes]>.b3,.screen[data-screen=passes]>i.rg,.screen[data-screen=passes]>img.pl{display:none!important}
 body[data-screen="passes"] #bgfx{background-image:url(assets/new/pass_bg_wide.jpg)!important}
 `;

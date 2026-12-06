@@ -26,11 +26,11 @@ body[data-screen=gift] #bgfill{background:url(assets/new/bg_blue.jpg) center/cov
 #srch .sr:hover .b{background:#1b78dc!important}
 #srch .sr .o{left:78px!important;top:auto!important;bottom:8px;font:italic 900 19px Montserrat,sans-serif!important;color:#c9ecff!important;transform:scaleX(.88)!important;transform-origin:0 50%}
 #srch .sr .p{right:52px!important;top:auto!important;bottom:7px;font:italic 900 19px Montserrat,sans-serif!important;color:#7fb3e6!important;transform:none!important}
-#srch .sr .c{display:block!important;left:auto!important;right:6px;top:auto!important;bottom:3px;width:30px!important;height:30px!important;background:url(assets/new/coin.png) center/contain no-repeat!important;opacity:.7;border:0!important}
+#srch .sr .c{display:block!important;left:auto!important;right:6px;top:auto!important;bottom:3px;width:30px!important;height:30px!important;background:url(assets/new/vb_white.png) center/contain no-repeat!important;opacity:.7;border:0!important}
 #srch .none{left:78px!important;top:300px!important;font:900 22px Montserrat!important}
-#gsx{left:392px!important;top:231px!important;width:43px!important;height:25px!important;z-index:7!important;border:0!important;background:url(assets/new/x_n.png) center/contain no-repeat!important}
+#gsx{left:400px!important;top:226px!important;width:38px!important;height:38px!important;z-index:7!important;border:0!important;background:url(assets/new/x_n2.png) center/contain no-repeat!important}
 #gsx:before,#gsx:after{display:none!important}
-#gsx:hover{background-image:url(assets/new/x_h.png)!important;width:34px!important;height:26px!important;left:397px!important}
+#gsx:hover{background-image:url(assets/new/x_h2.png)!important}
 #itemcv{transform:translateX(289px) translateY(62px)}
 .screen[data-screen=gift] #itemcv.holo,.screen[data-screen=gift] #giftart.holo{animation:gnholo .9s ease-out}
 #gnalt.holo{animation:gnholo2 .9s ease-out}
@@ -123,7 +123,7 @@ g.appendChild(n);{const f=g.querySelector('.full');['v','p'].reverse().forEach(c
 const rows=[],lst=$('#gnlst'),EX=[['RAFITAXPV','assets/pa0.webp'],['HenryRubio09','assets/pa1.webp']];
 const T=()=>(window.TEXTS&&TEXTS.gif)||{};
 for(let i=0;i<8;i++){const r=document.createElement('div');r.className='row load';r.style.top=(i*96)+'px';
- r.innerHTML=`<img class=av src="${i<6?'assets/gav'+i+'.webp':EX[i-6][1]}" alt=""><div class=nm></div><div class=bar><b></b></div><span class=pr></span><img class=cn src="assets/new/coin.png" alt="" style="opacity:.7"><i class=sp></i>`;
+ r.innerHTML=`<img class=av src="${i<6?'assets/gav'+i+'.webp':EX[i-6][1]}" alt=""><div class=nm></div><div class=bar><b></b></div><span class=pr></span><img class=cn src="assets/new/vb_white.png" alt="" style="opacity:.8"><i class=sp></i>`;
  r.onclick=()=>{if(r.classList.contains('load')||r.classList.contains('dis'))return;if(i<6){const z=g.querySelectorAll('.grow')[i];z&&z.click()}else window.__openC&&window.__openC(EX[i-6][0],EX[i-6][1])};
  lst.appendChild(r);rows.push(r)}
 rows.forEach(r=>{r.onmouseenter=()=>r.classList.add('hv');r.onmouseleave=()=>r.classList.remove('hv')});
