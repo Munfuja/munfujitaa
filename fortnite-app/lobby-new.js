@@ -105,20 +105,20 @@ L.appendChild(tag);
   c.style.scale='none';c.style.translate='none';c.style.transformOrigin='';
   const r=c.getBoundingClientRect();if(!r.width)return;
   let bx0=0,bx1=1,by0=0,by1=1;try{cx.clearRect(0,0,160,160);cx.drawImage(c,0,0,160,160);const d=cx.getImageData(0,0,160,160).data;let x0=160,x1=0,y0=160,y1=0;for(let y=0;y<160;y++)for(let x=0;x<160;x++)if(d[(y*160+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1>x0&&y1>y0){bx0=x0/160;bx1=(x1+1)/160;by0=y0/160;by1=(y1+1)/160}}catch(e){by0=.05;by1=.95;bx0=.25;bx1=.75}
-  const H=921+ex,targetH=.755*H,targetFeet=-ex/2+.965*H,targetCx=1001;
+  const H=921+ex,targetH=.755*H,targetFeet=-ex/2+.982*H,targetCx=1001;
   const curH=(by1-by0)*r.height/sc,k=Math.min(2.2,Math.max(.6,targetH/curH));
   const fx=(r.left-stg.left)/sc+((bx0+bx1)/2)*r.width/sc,fy=(r.top-stg.top)/sc+by1*r.height/sc;
   c.style.transformOrigin=((bx0+bx1)/2*100)+'% '+(by1*100)+'%';c.style.scale=String(k);c.style.translate=(targetCx-fx)+'px '+(targetFeet-ex/2*0-(fy-ex/2*0)-0)+'px';
   key=k0},700)}
 {const nb=L.querySelector('.newsbox');if(nb){const f=document.createElement('div');f.id='lnf';nb.appendChild(f)}}
-{const I=[['lvl',347,113,104,104,''],['mus',467,113,104,104,''],['chat',58,249,160,48,'chat'],['emote',242,249,176,48,'emote'],['back',442,249,129,48,'back']];
+{const I=[['lvl',347,113,104,104,''],['mus',467,113,104,104,''],['chat',58,249,160,48,''],['emote',242,249,176,48,'emote'],['back',442,249,129,48,'back']];
  const d=document.createElement('div');d.id='lbr';
  d.innerHTML=I.map(([n,x,y,w,h,a])=>`<div class="h ${n}" ${a?'data-act="'+a+'"':''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img src="assets/new/lob/${n}.png" alt="" draggable="false"></div>`).join('');
  {const lv=d.querySelector('.h.lvl');if(lv){const t=document.createElement('div');t.className='tip';t.innerHTML='80,000 XP<small>to next LVL</small>';lv.after(t)}}L.appendChild(d)}
 
 {const O=[10,10],I=[['t1',49,54,283,59,0],['t2',50,123,282,59,0],['row',27,225,328,75,1],['nox',27,316,328,75,1],['play',27,407,328,80,1]];
  const d=document.createElement('div');d.id='lpan';
- d.innerHTML=I.map(([n,x,y,w,h,hv])=>hv?`<div class="h" ${n=='play'?'data-act="ready"':''} style="left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px"><img src="assets/new/lob/${n}.png" alt="" draggable="false"></div>`:`<img src="assets/new/lob/${n}.png" alt="" draggable="false" style="position:absolute;left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px;pointer-events:none">`).join('');
+ d.innerHTML=I.map(([n,x,y,w,h,hv])=>hv?`<div class="h"  style="left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px"><img src="assets/new/lob/${n}.png" alt="" draggable="false"></div>`:`<img src="assets/new/lob/${n}.png" alt="" draggable="false" style="position:absolute;left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px;pointer-events:none">`).join('');
  L.appendChild(d)}
 
 const inf=document.createElement('div');inf.id='linf';
