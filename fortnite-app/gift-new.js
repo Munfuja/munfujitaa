@@ -108,7 +108,7 @@ n.innerHTML=`<div class=L><div class="a h1">GIFTING</div><div class="a h2" id="g
 <div class="a it1" id="gnt"></div><div class="a it2" id="gno"></div><div class=tag id="gntag"><b></b></div>
 <img class=pcc src="assets/new/coin.png" alt=""><div class="a pc" id="gnpc"></div><div id="gnths"></div>
 <div class=cap id="gncap"><div class=n1></div><div class=tg><i></i><b><span></span></b></div><div class=nm2></div></div></div>
-<div class="a ld" id="gnld">LOADING...</div><div class="a msg" id="gnmsg">SELECT THE FRIEND YOU WOULD LIKE TO GIFT</div>
+<div class="a ld" id="gnld" style="display:none"></div><div class="a msg" id="gnmsg">SELECT THE FRIEND YOU WOULD LIKE TO GIFT</div>
 <div class=btn style="left:1461px;width:249px" id="gnpol">GIFTING POLICY</div>
 <div class=btn style="left:1735px;width:161px;pointer-events:auto" id="gnback"><span class=esc>ESC</span>BACK</div></div>`;
 g.appendChild(n);{const f=g.querySelector('.full');['v','p'].reverse().forEach(c=>{const d=document.createElement('div');d.className='gbg '+c;f?f.after(d):g.prepend(d)})}
@@ -151,8 +151,8 @@ function show(i,fx){const L=items(),cap=$('#gncap');idx=i;const m=L[i];
 function cycle(on){clearInterval(cyc);if(!on)return;cyc=setInterval(()=>{if(document.body.dataset.screen!=='gift'||!loaded)return;const L=items();if(L.length>1)show((idx+1)%L.length,true)},3200)}
 n.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.th');if(t){const k=[...n.querySelectorAll('.th')].indexOf(t);show(k,true);cycle(true)}});
 let tm=[];
-function enter(){tm.forEach(clearTimeout);tm=[];loaded=false;rows.forEach(r=>r.classList.add('load'));$('#gnpane').classList.add('off');$('#gnld').style.display='';$('#gnmsg').style.display='';$('#gnld').style.display='none';cycle(false);sync();
- tm.push(setTimeout(()=>{$('#gnmsg').style.display='none';$('#gnld').style.display=''},800));
+function enter(){tm.forEach(clearTimeout);tm=[];loaded=false;rows.forEach(r=>r.classList.add('load'));$('#gnpane').classList.add('off');$('#gnld').style.display='none';$('#gnmsg').style.display='';$('#gnld').style.display='none';cycle(false);sync();
+ tm.push(setTimeout(()=>{$('#gnmsg').style.display='none';$('#gnld').style.display='none'},800));
  tm.push(setTimeout(()=>{loaded=true;$('#gnld').style.display='none';$('#gnpane').classList.remove('off');show(0,false);cycle(true);rows.forEach((r,i)=>tm.push(setTimeout(()=>{r.classList.remove('load');sync()},i*110)));sync()},1900))}
 new MutationObserver(()=>{if(document.body.dataset.screen==='gift')enter()}).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
 // buscador existente (#gsin) encima de la caja nueva
