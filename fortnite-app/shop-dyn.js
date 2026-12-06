@@ -471,6 +471,15 @@
       const i = [...th.parentNode.children].indexOf(th), u = it.iv[i] || '';
       it.dyn.cur = i; it.url = u; window.itemVid && window.itemVid(true); apply();
     }, true);
+    // vigilante del detalle: si el video no arranca (se queda en blanco sin dar error) se muestra la imagen del articulo
+    { let wk = '', t0 = 0; setInterval(() => {
+      const it = ITEMS[window.curItem]; if (document.body.dataset.screen !== 'detail' || !it || !it.dyn) { wk = ''; return; }
+      const k = window.curItem + '|' + (it.dyn.cur || 0) + '|' + (it.url || ''); if (k !== wk) { wk = k; t0 = Date.now(); return; }
+      if (!it.url || art.style.display === 'block') return;
+      const iv = document.getElementById('itemvid'), cv = document.getElementById('itemcv');
+      const vok = (iv && iv.readyState >= 2 && !iv.paused && iv.currentTime > 0 && getComputedStyle(iv).display !== 'none' && parseFloat(getComputedStyle(iv).opacity) > .05) || (cv && cv.classList.contains('on') && getComputedStyle(cv).display !== 'none' && parseFloat(getComputedStyle(cv).opacity) > .05);
+      if (!vok && Date.now() - t0 > 3500) { art.style.display = 'block'; }
+    }, 800); }
     const VFAIL = new Set(); // enlaces de video que fallaron: de ahí en adelante se usa la imagen del artículo
     const apply = () => {
       const scr = document.body.dataset.screen, it = ITEMS[window.curItem];
