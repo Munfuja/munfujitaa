@@ -7,8 +7,8 @@
 
   const st = document.createElement('style');
   st.textContent = `
-  #myav{position:absolute;left:1776px;top:26px;width:94px;height:94px;pointer-events:none;display:none}
-  #myav .c{position:absolute;left:3.5px;top:9.5px;width:79px;height:79px;border-radius:50%;box-sizing:border-box;border:6px solid #0a2461;background:var(--bg,#1d6fe0) center top/cover no-repeat;overflow:hidden}
+  #myav{position:absolute;left:1845px;top:26px;width:94px;height:94px;pointer-events:none;display:none}
+  #myav .c{position:absolute;left:3.5px;top:9.5px;width:79px;height:79px;border-radius:50%;box-sizing:border-box;border:4px solid #0a2461;background:var(--bg,#1d6fe0) center top/cover no-repeat;overflow:hidden}
   #myav .g{position:absolute;left:61px;top:63px;width:25px;height:25px;border-radius:50%;box-sizing:border-box;border:5px solid #0a2461;background:#5cff62}
   #myav .b{position:absolute;left:65px;top:1px;width:28px;height:28px;border-radius:50%;box-sizing:border-box;border:3px solid #0a2461;background:#ffe800;color:#2a2a60;font:900 18px/22px Montserrat;text-align:center}
   #avrow{margin-top:12px}#avrow label{display:block}
@@ -78,5 +78,17 @@
   document.getElementById('avx').onclick = () => pk.classList.remove('on');
   document.getElementById('avcol').addEventListener('input', (e) => { A.color = e.target.value; save(); apply(); grid.querySelectorAll('.avc').forEach((d) => d.style.setProperty('--bg', A.color)); });
   document.getElementById('avrst').onclick = () => { A = {}; save(); apply(); };
+  // por defecto: la cara del personaje equipado en el lobby
+  let OF = null, lastK = null;
+  const nz = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const auto = async () => {
+    if (A.icon || A.color) return;
+    const k = window.fnChar; if (!k || k === 'none' || k === lastK) return; lastK = k;
+    if (!OF) { try { OF = await (await fetch('data/outfits.json')).json(); } catch (e) { OF = []; } }
+    const kk = nz(k), o = OF.find((x) => nz(x.name) === kk) || OF.find((x) => nz(x.name).includes(kk) || kk.includes(nz(x.name)));
+    const c = av.querySelector('.c'), og = orig();
+    if (o && o.icon) { c.style.setProperty('--bg', '#1d6fe0'); c.style.backgroundImage = 'url("' + o.icon + '")'; av.style.display = 'block'; if (og) og.style.visibility = 'hidden'; }
+  };
+  setInterval(auto, 1000);
   apply(); setTimeout(apply, 600);
 })();
