@@ -1,4 +1,7 @@
 {
+ "360": [
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/tmsk9f8muJZO5kmH6e-M4PEWfZur-3ploKYSxVV-scM/mp4-sm"
+ ],
  "Tesoro de Miku": [
   "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/ygNaIE7U0gG9zFb6SZg5a9MwErpPktxk8r1vreytXb4/mp4-sm",
   "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/fmf4okvXtW-H8NRXhS9A7xJXvDKU7Csa7s8quAaZxN0/mp4-sm"
@@ -660,9 +663,6 @@
  "Llama del campeón": [
   "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/Pk26N8pEvL2uy3E8jy45EogasSc51VgZfKoCPKoEInQ/mp4-sm"
  ],
- "360": [
-  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/tmsk9f8muJZO5kmH6e-M4PEWfZur-3ploKYSxVV-scM/mp4-sm"
- ],
  "BIBBIDIBA": [
   "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/O6oV7R6_z3wFQ-iop7_6ee9a6EMsMLXCzph2ZJ5lE7U/mp4-sm"
  ],
@@ -1222,5 +1222,35 @@
  ],
  "Optimista": [
   "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/pWY-QIBjFUJh9ZVPF_qutYVmmnpXXxRjXE94XVJ0S2g/mp4-sm"
+ ],
+ "Friction": [
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/6NA1HE8tBCaNyvmhZa9-eXmbq0qENFmty0gMOx8Z1B4/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/8tXwveY02CQV39PuH1vqQZBeHiYm1wu_-NHHQFQzB8U/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/D2YGgD_BoLhPHrsE4UwWW3MCtpmO-9onVCnmsth-7Fo/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/Pzjej173wHPamSB_F2mXur6laMgSL91cIDdbtDj4wgE/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/brwZqktv41SRswys6AlDljyyem9geZzJNk78fnia0tw/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/f8CA8hnihNlY9l6U7ibEBWh9Uqzesn8sGZg83I_FoRM/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/gQKAmxfo3WHbq4JkGSpBqg5Nyh4kNx8JeMdpKotlXc8/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/kh9Ik_dBlGh7emgvJ_nx4WqnTUaK352zWBfV1pXnxOs/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/l75cfB4cDXlZXvBntuMYh-UZ7QV1uzz11q1wo6Wtuvg/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/pwZDMc9LsuxgGOl4Oo_JTSkqd8saNu0XymJ_R1D4Dfs/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/tryCPiPy40ngMERAbmNLLmZP92drimjVkP9Rh2aRMGQ/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/zhnnc_yPTB8Jpdsw8PW-PgtRsrvpSJYATQMaZyp7tVE/mp4-sm"
+ ],
+ "Compass": [
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/05AcnNMN-R_iuhYKhb7VM9k9Ud8s7WeIy0paGGdI5lk/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/3gylY1Rm_zxt0w7GuWvDp1hNNszwWp6EdYmBKTNTmWg/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/6BlSDYuwUEuHKaLUyXtWmhVx-aTbcqpFUSAj1A6P_30/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/CEUK4E3TXkXPLMfkhi_1YYJ740o7K5WLx8hzPA-bp2o/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/MGWHYm0PZUHJ5rcCOyUpJXqwhhrrHZeEBq6PkN5TjoI/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/Nbhry18JW8e3CRQCCul5y3VgLHXuyOJNfPjbuLxuT8Q/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/OOD3XivAvxEpGSJj47yhS1u5tO0Pat4CbLdU8GwM72A/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/VB3hvyTtV9PXShrz0wxS6QEFPnlm7Or7pZkk3hJzfYE/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/Wmoltgi09Wes9vtFmO-tDeeBa6m3iatGybS-6eBkowQ/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/dXY4b6w3vRuD3FYZcJ3bhNvuJ9whhWRA7U7feN0evWI/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/g2oCOba1-Ksayc0o2V4vLe6npYa13dhMlOTAs36q760/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/kz1wATcBQD2zQtakJ6IQVwY-m7uVXOC_Qwvjkx4ryDU/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/n3pJbUn5MZETpYICv54PRVcE6VVUzodl1wTJoLVsCmM/mp4-sm",
+  "https://cosmo.fdeb.live.use1a.on.epicgames.com/v1/item/wcrnLjUFbhHz7ksmqUEHwSmkbzNeeLG4Tn4nvR4zlFY/mp4-sm"
  ]
 }
