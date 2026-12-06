@@ -10,8 +10,8 @@
   .gl-sl{position:absolute;left:268px;top:114px;width:4px;height:66px;background:#19bfff;transform:skewX(-12deg);pointer-events:none}
   .gl-h1{position:absolute;left:290px;top:106px;font:italic 400 46px 'Archivo Black';transform:scaleX(.9);transform-origin:left;white-space:nowrap}
   .gl-h2{position:absolute;left:285px;top:154px;font:italic 400 21px 'Archivo Black';color:#33d9fe}
-  .gl-bal{position:absolute;left:1830px;top:30px;width:128px;height:90px;box-sizing:border-box;background:#0b4fe0;border:3px solid #2a6bff;display:flex;align-items:center;justify-content:center;gap:8px;font:700 34px Montserrat;color:#fff;pointer-events:none}
-  .gl-bal i{width:28px;height:28px;background:url(assets/vbuck.webp) center/contain no-repeat;flex:none}
+  .gl-bal{position:absolute;right:46px;top:30px;height:90px;padding:0 6px;box-sizing:border-box;background:none;border:0;white-space:nowrap;text-shadow:0 2px 6px rgba(40,0,70,.5);display:flex;align-items:center;justify-content:flex-end;gap:10px;font:800 40px Montserrat;color:#fff;pointer-events:none}
+  .gl-bal i{width:36px;height:36px;background:url(assets/ic_vbucks.webp) center/contain no-repeat;flex:none}
   #cfm .pbox .coin{background:url(assets/vbuck.webp) center/contain no-repeat!important;border-radius:0;width:38px;height:38px}
   .gl-user{position:absolute;right:46px;top:124px;font:italic 800 23px Montserrat;color:#fff;white-space:nowrap;pointer-events:none}
   #cfm .av{left:710px;top:224px;width:98px;height:98px}
