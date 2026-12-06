@@ -140,6 +140,11 @@ if(P){const row=document.createElement('div');row.id='infrow';
 window.fnInf=()=>M;
 })();
 
+/* vigilante: si al volver al lobby (p. ej. desde la tienda) el personaje no quedo visible, se vuelve a pedir */
+{let since=0,tries=0;setInterval(()=>{const on=document.body.dataset.screen==='lobby';if(!on){since=0;tries=0;return}
+ if(!since)since=Date.now();const ch=window.fnChar;if(!ch||ch==='none'||!window.itemVid)return;
+ const vis=['itemcv','itemvid'].map(i=>document.getElementById(i)).some(e=>e&&L.contains(e)&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&parseFloat(getComputedStyle(e).opacity)>.05&&e.getBoundingClientRect().width>8);
+ if(vis){tries=0;return}if(Date.now()-since>1800&&tries<6){tries++;since=Date.now()-900;try{window.itemVid(true)}catch(e){}}},900)}
 /* fondo animado del lobby (video) + plataformas dibujadas encima */
 {const vw=document.getElementById('vwrap');if(vw&&!document.getElementById('lbvid')){
  const v=document.createElement('video');v.id='lbvid';v.src='assets/new/lobby_bg.mp4';v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster='assets/new/lobby_poster2.jpg';

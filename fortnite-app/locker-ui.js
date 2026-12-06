@@ -38,7 +38,7 @@
   st.textContent = `
   .si{display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:none}
   body.lkopen #nav,body.lkopen #lkt1,body.lkopen #lkt2,body.lkopen #lkth,body.lkopen #lkcnt{display:none!important}
-  #lkbg{position:absolute;inset:0;display:none;background:radial-gradient(ellipse at 38% 62%,#1b86e8 0,#0b6fd4 38%,#0a52bc 68%,#0a2f94 100%)}
+  #lkbg{position:absolute;inset:auto;left:0;top:calc(var(--ex,0px)/-2);width:2000px;height:calc(921px + var(--ex,0px));display:none;background:radial-gradient(ellipse at 38% 62%,#1b86e8 0,#0b6fd4 38%,#0a52bc 68%,#0a2f94 100%)}
   body.lkopen #lkbg{display:block}
   #lkout .gridw{scrollbar-width:none}
   body.lkopen #itemcv,body.lkopen #itemvid.nat{left:40px!important}
