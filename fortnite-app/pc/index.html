@@ -179,6 +179,24 @@ body[data-s="detail"] #nav,body[data-s="gifting"] #nav,body[data-s="confirm"] #n
 #confirm .nm2,#confirm .fp{transform:scaleX(.88)}
 #gifting h1{font-size:61px;top:70px}#gifting .dg{font-size:28px}#gifting .all{font-size:36px;top:205px}
 #gifting .fr b{font-size:25px;letter-spacing:-.02em}#gifting .fr .sb{font-size:22px}
+
+/* ===== SHOP (datos reales del API) ===== */
+#shop .flt{position:absolute;left:80px;top:184px;width:68px;height:48px;border-radius:10px;background:#bcd0ff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+#shop .flt i{width:26px;height:3px;background:#0a2a7c;box-shadow:0 -9px #0a2a7c,0 9px #0a2a7c}
+#shop .dots{position:absolute;left:80px;top:256px;width:68px;height:856px;border-radius:14px;background:rgba(10,30,100,.45);z-index:3}
+#shop .sc2{position:absolute;left:190px;right:0;top:140px;bottom:0;overflow-y:auto;overflow-x:hidden;padding-bottom:120px;scrollbar-width:none}
+#shop .sc2::-webkit-scrollbar{display:none}
+#shop .sec{margin-top:22px}
+#shop .sec h2{font:900 italic 50px/1 Montserrat;color:#d6e2ff;opacity:.9;margin:34px 0 22px 6px;letter-spacing:-.01em;transform:scaleX(.9);transform-origin:left}
+#shop .rw{display:flex;gap:14px;overflow-x:auto;padding:4px 40px 10px 6px;scrollbar-width:none}
+#shop .rw::-webkit-scrollbar{display:none}
+#shop .cd{position:relative;flex:none;height:300px;border-radius:6px;overflow:hidden;background:#1a5ad8 center/cover;cursor:pointer;transition:transform .14s,box-shadow .14s}
+#shop .cd:hover{transform:scale(1.03);box-shadow:0 0 0 4px #fff}
+#shop .cd img{position:absolute;left:50%;bottom:0;height:112%;transform:translateX(-50%);object-fit:contain}
+#shop .cd .nm{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(5,20,80,.85));font:900 italic 23px/1 Montserrat;color:#fff}
+#shop .cd .pr{display:flex;align-items:center;gap:6px;margin-top:8px;font:800 20px/1 Montserrat}#shop .cd .pr img{position:static;height:26px;width:26px;transform:none}
+#shop .cd .pr s{opacity:.6;font-weight:700;margin-left:4px}
+#shop .cd .bn{position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:5px;background:#ffe92e;color:#111;font:900 italic 14px Montserrat;z-index:2}
 /* panel mod */
 #modp{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:99}
 #modp.on{display:flex}#modp .c{width:420px;background:#12206b;border-radius:16px;padding:22px;box-shadow:0 20px 60px #000a}
@@ -230,6 +248,8 @@ body[data-s="detail"] #nav,body[data-s="gifting"] #nav,body[data-s="confirm"] #n
  </section>
 
 
+ <section class="screen" id="shop"><div class="flt"><i></i></div><div class="dots"></div><div class="sc2" id="shsc"></div></section>
+
  <section class="screen" id="detail">
   <div class="acc"><div class="v"><span class="vi">V</span><span data-vb>200</span></div><span data-nm>CarlitosTM11</span></div>
   <div class="it" id="dkind">OUTFIT &amp; BONUS</div><h1 id="dname">SCOTT PILGRIM</h1>
@@ -243,7 +263,7 @@ body[data-s="detail"] #nav,body[data-s="gifting"] #nav,body[data-s="confirm"] #n
   <div class="btn p" style="left:80px;top:958px;width:600px;height:48px;line-height:48px;font-size:23px">VIEW BUNDLE</div>
   <div style="position:absolute;left:80px;top:1008px;width:600px;text-align:center;font:500 21px Montserrat">Part of the <b>Scott Pilgrim Bundle</b></div>
   <div class="sm">This item will be removed from the Item Shop on Dec 8, 2026 at 5:59 PM your local time (GMT-6).</div>
-  <div class="back" data-go="lobby"><b>ESC</b>BACK</div>
+  <div class="back" data-go="shop"><b>ESC</b>BACK</div>
  </section>
 
 <section class="screen" id="gifting">
@@ -291,7 +311,7 @@ addEventListener('resize',fit);fit();
 const KEY='fn_pc',DEF={name:'CarlitosTM11',vb:'200',lv:'1',il:'0',el:'0'};
 let M;try{M=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){M=Object.assign({},DEF)}
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
-const tabs=[['PLAY','lobby'],['SEASON','season'],['SHOP','detail'],['LOCKER',''],['PASSES',''],['CREW','crew'],['QUESTS',''],['COMPETE',''],['CAREER','']];
+const tabs=[['PLAY','lobby'],['SEASON','season'],['SHOP','shop'],['LOCKER',''],['PASSES',''],['CREW','crew'],['QUESTS',''],['COMPETE',''],['CAREER','']];
 const dots={LOCKER:1,CAREER:1};
 let cur='lobby';
 function draw(){
@@ -342,6 +362,21 @@ q('dgift').onclick=()=>{paintFriends();go('gifting')};
 q('dbuy').onclick=()=>{if(+M.vb>=ITEM.price){M.vb=String(+M.vb-ITEM.price);save();apply();toast('PURCHASED')}else toast('NOT ENOUGH V-BUCKS')};
 q('cbuy').onclick=()=>{if(+M.vb>=ITEM.price){M.vb=String(+M.vb-ITEM.price);save();apply();toast('GIFT SENT TO '+TO.toUpperCase());go('detail')}else toast('NOT ENOUGH V-BUCKS')};
 document.addEventListener('click',e=>{const b=e.target.closest('.back[data-go],.gbtn[data-go],.cbtn[data-go]');if(b)go(b.dataset.go)});
+
+// ---- tienda ----
+let SHOP=[];
+fetch('../data/shop.json?'+Date.now()).then(r=>r.json()).then(j=>{SHOP=(j.entries||[]).filter(e=>e.image||(e.items&&e.items[0]));drawShop()}).catch(()=>{});
+function drawShop(){
+ const g={};SHOP.forEach((e,i)=>{const k=e.section||'Featured';(g[k]=g[k]||{idx:e.sectionIndex==null?999:e.sectionIndex,list:[]}).list.push([e,i])});
+ const keys=Object.keys(g).sort((a,b)=>g[a].idx-g[b].idx);
+ q('shsc').innerHTML=keys.map(k=>'<div class="sec"><h2>'+k.toUpperCase()+'</h2><div class="rw">'+g[k].list.map(([e,i])=>{
+  const w=/Size_1_x_1/.test(e.tileSize)?220:/Size_2_x_1/.test(e.tileSize)?450:/Size_3/.test(e.tileSize)?680:330;
+  const it=(e.items&&e.items[0])||{};const im=e.image||it.featured||it.icon||'';
+  return '<div class="cd" data-i="'+i+'" style="width:'+w+'px">'+(e.banner&&e.banner!=='None'?'<span class="bn">'+e.banner+'</span>':'')+'<img src="'+im+'" alt="" loading="lazy"><div class="nm">'+(e.name||'')+'<div class="pr"><img src="assets/coin.png" alt="">'+fmt(e.finalPrice||0)+(e.regularPrice&&e.regularPrice>e.finalPrice?'<s>'+fmt(e.regularPrice)+'</s>':'')+'</div></div></div>'}).join('')+'</div></div>').join('');
+}
+q('shsc').addEventListener('click',e=>{const c=e.target.closest('.cd');if(!c)return;const x=SHOP[+c.dataset.i],it=(x.items&&x.items[0])||{};
+ ITEM={name:(x.name||'').toUpperCase(),price:+x.finalPrice||0,kind:(it.type||'item').toUpperCase(),full:it.featured||x.image||it.icon,icon:it.icon||x.image};
+ q('dkind').textContent=ITEM.kind;paintItem();go('detail')});
 
 paintItem();paintFriends();apply();go('lobby');
 })();
