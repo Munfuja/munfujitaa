@@ -21,8 +21,8 @@
   var box = document.createElement('div');
   box.id = 'txnav';
   var items = [
-    ['PLAY', 260, 'lobby'], ['TREASURE', 400, 'treasure', 'assets/ic_chest.webp'], ['SHOP', 543, 'shop'],
-    ['LOCKER', 690, 'locker'], ['PASSES', 829, 'passes'], ['QUESTS', 964, ''],
+    ['PLAY', 260, 'lobby'], ['SEASON', 400, ''], ['SHOP', 543, 'shop'],
+    ['LOCKER', 690, 'locker'], ['PASSES', 829, 'passes'], ['CREW', 900, ''], ['QUESTS', 964, ''],
     ['COMPETE', 1122, ''], ['CAREER', 1276, '']
   ];
   var h = '<div id="txrow"><img class="ti" src="assets/ic_search.webp" alt=""><img class="ti" src="assets/ic_heart.webp" style="height:26px" alt="">';
