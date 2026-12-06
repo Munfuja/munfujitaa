@@ -49,12 +49,19 @@ body[data-screen=lobby] #bg{display:none!important}
 #lpan .h{pointer-events:auto;cursor:pointer;transition:transform .12s,filter .12s}
 #lpan .h:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.12)}
 #lpan .h:active{transform:scale(.97);filter:brightness(.92)}
-.screen[data-screen=lobby] .gl[style*="255,250,238"],.screen[data-screen=lobby] img[src*="lvl_tile_i"],.screen[data-screen=lobby] img[src*="music_tile_i"],.screen[data-screen=lobby] img[src*="lobby_b_mic_i"],.screen[data-screen=lobby] [data-t="player.level"],.screen[data-screen=lobby] [data-t="player.levelLabel"],.screen[data-screen=lobby] [data-t="bar.chat"],.screen[data-screen=lobby] [data-t="bar.emote"],.screen[data-screen=lobby] [data-t="bar.back"]{display:none!important}
+.screen[data-screen=lobby] .gl[style*="255,250,238"],.screen[data-screen=lobby] img[src*="lvl_tile_i"],.screen[data-screen=lobby] img[src*="rank_tile_i"],.screen[data-screen=lobby] img[src*="music_tile_i"],.screen[data-screen=lobby] img[src*="lobby_b_mic_i"],.screen[data-screen=lobby] [data-t="player.level"],.screen[data-screen=lobby] [data-t="player.levelLabel"],.screen[data-screen=lobby] [data-t="bar.chat"],.screen[data-screen=lobby] [data-t="bar.emote"],.screen[data-screen=lobby] [data-t="bar.back"]{display:none!important}
 #lbr{position:absolute;left:1383px;top:589px;width:571px;height:320px;transform:scale(.85);transform-origin:0 0;z-index:4;pointer-events:none}
 #lbr img{position:absolute;-webkit-user-drag:none}
 #lbr .h{pointer-events:auto;cursor:pointer;transition:transform .12s,filter .12s}
 #lbr .h:hover{transform:translateY(-2px) scale(1.04);filter:brightness(1.15)}
 #lbr .h:active{transform:scale(.96);filter:brightness(.9)}
+
+:root{--ex:0px}
+#nav{top:calc(var(--ex)/-2)!important}
+.screen[data-screen=lobby] .newsbox,.screen[data-screen=lobby] #ltag,.screen[data-screen=lobby] #linf{transform:translateY(calc(var(--ex)/-2))}
+.screen[data-screen=lobby] .pedestal,.screen[data-screen=lobby] img[src*="chevron"],.screen[data-screen=lobby] #lbr,.screen[data-screen=lobby] .slot{translate:0 calc(var(--ex)/2)}
+#lpan{translate:0 calc(var(--ex)/2)}
+body[data-screen=lobby] #vwrap{left:0!important;top:calc(var(--ex)/-2)!important;width:2000px!important;height:calc(921px + var(--ex))!important;transform:none!important}
 `;document.head.appendChild(st);
 const tag=document.createElement('div');tag.id='ltag';
 tag.innerHTML=`<svg class=hx viewBox="0 0 50 54"><polygon points="25,1 47,13 47,41 25,53 3,41 3,13" fill="#d8232f" stroke="#ff7a82" stroke-width="2"/><g transform="translate(25 27) rotate(40)" fill="#fff"><rect x="-1.8" y="-10" width="3.6" height="24" rx="1.4"/><path d="M-15 -8 Q0 -21 15 -8 L12.5 -4 Q0 -13 -12.5 -4Z"/></g></svg>
