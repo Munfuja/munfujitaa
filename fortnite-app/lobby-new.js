@@ -105,7 +105,7 @@ L.appendChild(tag);
   c.style.scale='none';c.style.translate='none';c.style.transformOrigin='';
   const r=c.getBoundingClientRect();if(!r.width)return;
   let bx0=0,bx1=1,by0=0,by1=1;try{cx.clearRect(0,0,160,160);cx.drawImage(c,0,0,160,160);const d=cx.getImageData(0,0,160,160).data;let x0=160,x1=0,y0=160,y1=0;for(let y=0;y<160;y++)for(let x=0;x<160;x++)if(d[(y*160+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1>x0&&y1>y0){bx0=x0/160;bx1=(x1+1)/160;by0=y0/160;by1=(y1+1)/160}}catch(e){by0=.05;by1=.95;bx0=.25;bx1=.75}
-  const H=921+ex,targetH=.80*H,targetFeet=-ex/2+.972*H,targetCx=1001;
+  const H=921+ex,targetH=.755*H,targetFeet=-ex/2+.965*H,targetCx=1001;
   const curH=(by1-by0)*r.height/sc,k=Math.min(2.2,Math.max(.6,targetH/curH));
   const fx=(r.left-stg.left)/sc+((bx0+bx1)/2)*r.width/sc,fy=(r.top-stg.top)/sc+by1*r.height/sc;
   c.style.transformOrigin=((bx0+bx1)/2*100)+'% '+(by1*100)+'%';c.style.scale=String(k);c.style.translate=(targetCx-fx)+'px '+(targetFeet-ex/2*0-(fy-ex/2*0)-0)+'px';
