@@ -6,7 +6,7 @@ const st=document.createElement('style');st.textContent=`
 .screen[data-screen=gift]>.full{content:url(assets/new/bg_blue.jpg);object-fit:cover;object-position:center}
 .gbg{position:absolute;pointer-events:none;z-index:0}
 .gbg.v{inset:0;background:radial-gradient(ellipse 70% 60% at 100% 0%,rgba(0,22,80,.62),rgba(0,22,80,0) 70%),radial-gradient(ellipse 55% 30% at 78% 100%,rgba(150,215,255,.38),rgba(150,215,255,0) 70%)}
-.gbg.p{left:0;top:0;width:812px;height:100%;clip-path:polygon(0 0,100% 0,92% 100%,0 100%);background:linear-gradient(100deg,#0a4fc2 0%,#1465d4 55%,#1a6fdc 100%);box-shadow:inset -40px 0 60px -30px rgba(0,30,110,.35)}
+.gbg.p{left:0;top:0;width:622px;height:100%;clip-path:polygon(0 0,100% 0,94.5% 100%,0 100%);background:linear-gradient(100deg,#0a4fc2 0%,#1465d4 55%,#1a6fdc 100%);box-shadow:inset -40px 0 60px -30px rgba(0,30,110,.35)}
 .screen[data-screen=gift]>.t,.screen[data-screen=gift]>i.gc,.screen[data-screen=gift]>i.gr,.screen[data-screen=gift]>i.gb2,.screen[data-screen=gift]>.gn,.screen[data-screen=gift]>.go,.screen[data-screen=gift]>.gp,.screen[data-screen=gift]>.chip,.screen[data-screen=gift]>.hz{display:none!important}
 .screen[data-screen=gift]>.grow{pointer-events:none!important}
 body[data-screen=gift] #bgfill{background:url(assets/new/bg_blue.jpg) center/cover no-repeat}
@@ -51,20 +51,20 @@ body[data-screen=gift] #bgfill{background:url(assets/new/bg_blue.jpg) center/cov
 #gn .sb img{position:absolute;left:530px;top:8px;width:96px;height:48px;object-fit:contain}
 #gn .ph{left:78px;top:290px;font-size:24px;color:#2a7fd0;font-weight:800;opacity:1;transform:scaleX(.95)}
 #gn .lst{position:absolute;left:0;top:357px;width:700px;height:760px;overflow:hidden}
-#gn .row{position:absolute;left:62px;width:604px;height:86px;background:#1275d8;cursor:pointer;pointer-events:auto;transition:left .12s,background .12s,opacity .3s;overflow:hidden}
+#gn .row{position:absolute;left:62px;width:604px;height:86px;background:#0d76d6;cursor:pointer;pointer-events:auto;transition:left .12s,background .12s,opacity .3s;overflow:hidden}
 #gn .row .av{position:absolute;left:0;top:0;width:86px;height:86px;object-fit:cover;background:#0b3c84}
-#gn .row .nm{position:absolute;left:96px;top:8px;font-size:28px;font-weight:900;color:#fff;transform:scaleX(.88);transform-origin:0 0;white-space:nowrap}
-#gn .row .bar{position:absolute;left:86px;right:0;bottom:0;height:44px;background:#0c4a96;color:#c9ecff;font:italic 900 24px/44px 'Montserrat';padding-left:10px;transform-origin:0 0}
+#gn .row .nm{position:absolute;left:96px;top:10px;font-size:28px;font-weight:900;color:#fff;transform:scaleX(.88);transform-origin:0 0;white-space:nowrap}
+#gn .row .bar{position:absolute;left:86px;right:0;bottom:0;height:36px;background:#144371;color:#fff;font:italic 900 24px/36px 'Montserrat';padding-left:10px;transform-origin:0 0}
 #gn .row .bar b{display:inline-block;transform:scaleX(.88);transform-origin:0 50%}
-#gn .row .pr{position:absolute;right:56px;top:42px;font:italic 900 24px/44px 'Montserrat';color:#7fb3e6}
-#gn .row .cn{position:absolute;right:6px;top:44px;width:40px;height:40px}
+#gn .row .pr{position:absolute;right:58px;top:50px;font:italic 900 24px/36px 'Montserrat';color:#78a3d7}
+#gn .row .cn{position:absolute;right:4px;top:44px;width:40px;height:40px}
 #gn .row.load .bar b:after{content:"GETTING INFO..."}#gn .row.load .bar b i{display:none}
 #gn .row.load{background:#0d4fa5;opacity:.55}
 #gn .row.load .sp{position:absolute;right:22px;top:6px;width:30px;height:30px;border:3px solid #2e73c2;border-top-color:#0b3a7c;border-radius:50%;animation:gnsp .8s linear infinite}
 @keyframes gnsp{to{transform:rotate(360deg)}}
 #gn .row:not(.load) .sp{display:none}
-#gn .row.hv{left:54px;background:#f9f9f9}
-#gn .row.hv .nm{color:#10233d}#gn .row.hv .bar{background:#c0fff5;color:#0b5a63}#gn .row.hv .pr{color:#5aa8b0}
+#gn .row.hv{left:54px;background:#f9f9f9}#gn .row.hv .av{filter:none}
+#gn .row.hv .nm{color:#000}#gn .row.hv .bar{background:#c0fff5;color:#367b67}#gn .row.hv .pr{color:#54b3a6}#gn .row.hv .cn{opacity:.5!important}
 #gn .row.dis{background:#0a3a78;opacity:.8;cursor:default}
 #gn .sbar{position:absolute;left:677px;top:359px;width:14px;height:384px;background:#f4f7fb;border-radius:2px}
 #gn .btn{position:absolute;top:1063px;height:47px;background:#5ec2dc;border-radius:10px;color:#0a2f4d;font:900 24px/47px 'Montserrat';text-align:center;pointer-events:auto;cursor:pointer;transition:filter .12s,transform .12s}
@@ -106,12 +106,13 @@ const PPL='<svg viewBox="0 0 48 48" fill="#8fc7ff"><circle cx="24" cy="12" r="7"
 n.innerHTML=`<div class=L><div class="a h1">GIFTING</div><div class="a h2" id="gnleft" style="color:#cfeeff">5 / 5 DAILY GIFTS LEFT</div>
 <img src="assets/new/tabs.png" alt="" style="position:absolute;left:54px;top:189px;width:144px;height:67px"><div class="a all">ALL</div>
 <div class=sb><img src="assets/new/ic_search.png" alt=""></div><div class="a ph" id="gnph">ENTER DISPLAY NAME</div>
-<div class=lst id="gnlst"></div><div class=sbar></div></div>
-<div class=R><div class=pav id="gnav"><i></i></div><div class=pnm id="gnnm"></div><div class=vb><img src="assets/new/coin.png" alt=""><span id="gnvb">0</span></div>
+<div class=lst id="gnlst"></div><div class=sbar></div>
 <div class="pane off" id="gnpane">
 <div class="a it1" id="gnt"></div><div class="a it2" id="gno"></div><div class=tag id="gntag"><b></b></div>
-<img class=pcc src="assets/new/coin.png" alt=""><div class="a pc" id="gnpc"></div><div id="gnths"></div>
-<div class=cap id="gncap"><div class=n1></div><div class=tg><i></i><b><span></span></b></div><div class=nm2></div><div class=sub2></div></div></div>
+<img class=pcc src="assets/new/coin.png" alt=""><div class="a pc" id="gnpc"></div><div id="gnths"></div></div>
+</div>
+<div class=R><div class=pav id="gnav"><i></i></div><div class=pnm id="gnnm"></div><div class=vb><img src="assets/new/coin.png" alt=""><span id="gnvb">0</span></div>
+<div class="cap pane off" id="gncap"><div class=n1></div><div class=tg><i></i><b><span></span></b></div><div class=nm2></div><div class=sub2></div></div>
 <div class="a ld" id="gnld" style="display:none"></div><div class="a msg" id="gnmsg">SELECT THE FRIEND YOU WOULD LIKE TO GIFT</div>
 <div class=btn style="left:1461px;width:249px" id="gnpol">GIFTING POLICY</div>
 <div class=btn style="left:1735px;width:161px;pointer-events:auto" id="gnback"><span class=esc>ESC</span>BACK</div></div>`;
@@ -156,9 +157,9 @@ function show(i,fx){const L=items(),cap=$('#gncap');idx=i;const m=L[i];
 function cycle(on){clearInterval(cyc);if(!on)return;cyc=setInterval(()=>{if(document.body.dataset.screen!=='gift'||!loaded)return;const L=items();if(L.length>1)show((idx+1)%L.length,true)},3200)}
 n.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.th');if(t){const k=[...n.querySelectorAll('.th')].indexOf(t);show(k,true);cycle(true)}});
 let tm=[];
-function enter(){tm.forEach(clearTimeout);tm=[];loaded=false;rows.forEach(r=>r.classList.add('load'));$('#gnpane').classList.add('off');$('#gnld').style.display='none';$('#gnmsg').style.display='';$('#gnld').style.display='none';cycle(false);sync();
+function enter(){tm.forEach(clearTimeout);tm=[];loaded=false;rows.forEach(r=>r.classList.add('load'));$('#gnpane').classList.add('off');$('#gncap').classList.add('off');$('#gnld').style.display='none';$('#gnmsg').style.display='';$('#gnld').style.display='none';cycle(false);sync();
  tm.push(setTimeout(()=>{$('#gnmsg').style.display='none';$('#gnld').style.display='none'},800));
- tm.push(setTimeout(()=>{loaded=true;$('#gnld').style.display='none';$('#gnpane').classList.remove('off');show(0,false);cycle(true);rows.forEach((r,i)=>tm.push(setTimeout(()=>{r.classList.remove('load');sync()},i*110)));sync()},1900))}
+ tm.push(setTimeout(()=>{loaded=true;$('#gnld').style.display='none';$('#gnpane').classList.remove('off');$('#gncap').classList.remove('off');show(0,false);cycle(true);rows.forEach((r,i)=>tm.push(setTimeout(()=>{r.classList.remove('load');sync()},i*110)));sync()},1900))}
 new MutationObserver(()=>{if(document.body.dataset.screen==='gift')enter()}).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
 // buscador existente (#gsin) encima de la caja nueva
 const si=$('#gsin');if(si){si.style.cssText+=`;left:${62*K+8}px!important;top:${281*K}px!important;width:${500*K}px!important;height:${48*K}px!important;color:#6fb8ff!important;font:900 ${24*K}px Montserrat,sans-serif!important;z-index:6!important`;
