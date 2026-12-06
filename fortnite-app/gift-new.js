@@ -26,7 +26,7 @@ body[data-screen=gift] #bgfill{background:url(assets/new/bg_blue.jpg) center/cov
 #srch .sr:hover .b{background:#1b78dc!important}
 #srch .sr .o{left:78px!important;top:auto!important;bottom:8px;font:italic 900 19px Montserrat,sans-serif!important;color:#c9ecff!important;transform:scaleX(.88)!important;transform-origin:0 50%}
 #srch .sr .p{right:52px!important;top:auto!important;bottom:7px;font:italic 900 19px Montserrat,sans-serif!important;color:#7fb3e6!important;transform:none!important}
-#srch .sr .c{display:block!important;left:auto!important;right:6px;top:auto!important;bottom:3px;width:30px!important;height:30px!important;background:url(assets/new/vb_white.png) center/contain no-repeat!important;opacity:.7;border:0!important}
+#srch .sr .c{display:block!important;left:auto!important;right:6px;top:auto!important;bottom:3px;width:30px!important;height:30px!important;background:url(assets/ic_vbucks.webp) center/contain no-repeat!important;opacity:.7;border:0!important}
 #srch .none{left:78px!important;top:300px!important;font:900 22px Montserrat!important}
 #gsx{left:400px!important;top:226px!important;width:38px!important;height:38px!important;z-index:7!important;border:0!important;background:url(assets/new/x_n2.png) center/contain no-repeat!important}
 #gsx:before,#gsx:after{display:none!important}
@@ -114,7 +114,7 @@ n.innerHTML=`<div class=L><div class="a h1">GIFTING</div><div class="a h2" id="g
 <div class="a it1" id="gnt"></div><div class="a it2" id="gno"></div><div class=tag id="gntag"><b></b></div>
 <img class=pcc src="assets/new/coin.png" alt=""><div class="a pc" id="gnpc"></div><div id="gnths"></div></div>
 </div>
-<div class=R><div class=pav id="gnav"><i></i></div><div class=pnm id="gnnm"></div><div class=vb><img src="assets/new/vb_white.png" alt=""><span id="gnvb">0</span></div>
+<div class=R><div class=pav id="gnav"><i></i></div><div class=pnm id="gnnm"></div><div class=vb><img src="assets/ic_vbucks.webp" alt=""><span id="gnvb">0</span></div>
 <div class="cap pane off" id="gncap"><div class=n1></div><div class=tg><i></i><b><span></span></b></div><div class=nm2></div><div class=sub2></div></div>
 <div class="a ld" id="gnld" style="display:none"></div><div class="a msg" id="gnmsg" style="display:none"></div>
 <div class=btn style="left:1461px;width:249px" id="gnpol">GIFTING POLICY</div>
@@ -123,7 +123,7 @@ g.appendChild(n);{const f=g.querySelector('.full');['v','p'].reverse().forEach(c
 const rows=[],lst=$('#gnlst'),EX=[['RAFITAXPV','assets/pa0.webp'],['HenryRubio09','assets/pa1.webp']];
 const T=()=>(window.TEXTS&&TEXTS.gif)||{};
 for(let i=0;i<8;i++){const r=document.createElement('div');r.className='row load';r.style.top=(i*96)+'px';
- r.innerHTML=`<img class=av src="${i<6?'assets/gav'+i+'.webp':EX[i-6][1]}" alt=""><div class=nm></div><div class=bar><b></b></div><span class=pr></span><img class=cn src="assets/new/vb_white.png" alt="" style="opacity:.8"><i class=sp></i>`;
+ r.innerHTML=`<img class=av src="${i<6?'assets/gav'+i+'.webp':EX[i-6][1]}" alt=""><div class=nm></div><div class=bar><b></b></div><span class=pr></span><img class=cn src="assets/ic_vbucks.webp" alt="" style="opacity:.8"><i class=sp></i>`;
  r.onclick=()=>{if(r.classList.contains('load')||r.classList.contains('dis'))return;if(i<6){const z=g.querySelectorAll('.grow')[i];z&&z.click()}else window.__openC&&window.__openC(EX[i-6][0],EX[i-6][1])};
  lst.appendChild(r);rows.push(r)}
 rows.forEach(r=>{r.onmouseenter=()=>r.classList.add('hv');r.onmouseleave=()=>r.classList.remove('hv')});
