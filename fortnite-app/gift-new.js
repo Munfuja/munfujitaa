@@ -42,9 +42,12 @@ body[data-screen=gift] #bgfill{background:url(assets/new/bg_gifting.jpg) center/
 #gn .btn{position:absolute;top:1063px;height:47px;background:#5ec2dc;border-radius:10px;color:#0a2f4d;font:900 24px/47px 'Montserrat';text-align:center;pointer-events:auto;cursor:pointer;transition:filter .12s,transform .12s}
 #gn .btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
 #gn .esc{display:inline-block;width:24px;height:20px;background:#0a2f4d;border-radius:4px;color:#fff;font:900 10px/20px 'Montserrat';vertical-align:middle;margin-right:8px;transform:translateY(-2px)}
-#gn .vb{position:absolute;right:22px;top:19px;min-width:126px;height:48px;padding-right:16px;white-space:nowrap;background:#00008f;box-shadow:0 0 0 4px #0851f6,0 0 0 6px #0a2fd0;box-sizing:border-box}
+#gn .vb{position:absolute;right:120px;top:19px;min-width:126px;height:48px;padding-right:16px;white-space:nowrap;background:#00008f;box-shadow:0 0 0 4px #0851f6,0 0 0 6px #0a2fd0;box-sizing:border-box}
 #gn .vb img{position:absolute;left:8px;top:6px;width:36px;height:36px}
 #gn .vb span{position:relative;display:block;margin-left:54px;top:0;font:900 26px/48px 'Montserrat';color:#27e6ff}
+#gn .pav{position:absolute;right:22px;top:6px;width:84px;height:84px;border-radius:50%;box-sizing:border-box;border:6px solid #0a2461;background:#1d6fe0 center top/cover no-repeat;overflow:hidden}
+#gn .pav i{position:absolute;right:0;bottom:0;width:26px;height:26px;border-radius:50%;box-sizing:border-box;border:5px solid #0a2461;background:#5cff62}
+#gn .pnm{position:absolute;right:120px;top:76px;font:italic 800 22px 'Montserrat';color:#fff;white-space:nowrap}
 #gn .it1{left:814px;top:190px;font-size:34px;transform:scaleX(.9)}
 #gn .it2{left:814px;top:230px;font-size:20px;transform:scaleX(.95)}
 #gn .tag{position:absolute;left:802px;top:266px;height:40px;background:#ffff00;color:#000;font:italic 900 24px/40px 'Montserrat';padding:0 12px}
@@ -66,7 +69,7 @@ n.innerHTML=`<div class=L><div class="a h1">GIFTING</div><div class="a h2" id="g
 <div class="tab on" style="left:54px">${INF}</div><div class="tab" style="left:127px">${PPL}</div><div class="a all">ALL</div>
 <div class=sb><img src="assets/new/ic_search.png" alt=""></div><div class="a ph" id="gnph">ENTER DISPLAY NAME</div>
 <div class=lst id="gnlst"></div><div class=sbar></div></div>
-<div class=R><div class=vb><img src="assets/new/coin.png" alt=""><span id="gnvb">0</span></div>
+<div class=R><div class=pav id="gnav"><i></i></div><div class=pnm id="gnnm"></div><div class=vb><img src="assets/new/coin.png" alt=""><span id="gnvb">0</span></div>
 <div class="pane off" id="gnpane">
 <div class="a it1" id="gnt"></div><div class="a it2" id="gno"></div><div class=tag id="gntag"><b></b></div>
 <img class=pcc src="assets/new/coin.png" alt=""><div class="a pc" id="gnpc"></div><div id="gnths"></div>
@@ -89,6 +92,7 @@ function sync(){const t=T(),it=window.__itm||{},nn=it.n||1,price=+String(it.pric
   r.querySelector('.bar b').innerHTML=loaded?'<i>0/'+nn+' ITEMS OWNED</i>':'';
   r.querySelector('.pr').textContent=loaded?fmt(price):''});
  const v=$('[data-t="nav.vbucks"]');$('#gnvb').textContent=v?v.textContent.trim():'0';
+ {let A={};try{A=JSON.parse(localStorage.getItem('fn_avatar')||'{}')}catch(e){}const a=$('#gnav');a.style.backgroundColor=A.color||'#1d6fe0';a.style.backgroundImage='url("'+(A.icon||'assets/avatar.webp')+'")';const nm=$('[data-t="player.name"]');$('#gnnm').textContent=nm?nm.textContent.trim():''}
  $('#gnt').textContent=String(it.nameRaw||it.title||'').toUpperCase();$('#gno').textContent='0/'+nn+' ITEMS OWNED';$('#gnpc').textContent=fmt(price);
  const tg=$('#gntag'),d=it.reg?it.reg-price:0;if(d>0){tg.style.display='';tg.firstChild.textContent=fmt(d)+' V-BUCKS OFF';$('#gnpc').style.left=(814+tg.firstChild.textContent.length*14+70)+'px';$('.pcc',n).style.left=(814+tg.firstChild.textContent.length*14+20)+'px'}else{tg.style.display='none';$('#gnpc').style.left='880px';$('.pcc',n).style.left='820px'}
  const th=(it.dyn&&it.dyn.thumbs)||[];$('#gnths').innerHTML=th.slice(0,8).map((u,i)=>`<div class=th style="left:${811+120*(i%4)}px;top:${361+150*Math.floor(i/4)}px"><img src="${u}" alt=""></div>`).join('')}
