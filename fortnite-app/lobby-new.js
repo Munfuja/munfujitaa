@@ -1,7 +1,7 @@
 /* Lobby: etiqueta del jugador + INFINITE LEVEL (valores editables en el panel MOD) */
 (function(){
 const $=s=>document.querySelector(s),L=$('.screen[data-screen="lobby"]'),P=$('#modp .card');if(!L)return;
-const KEY='fn_inf',DEF={lv:'1',il:'0',el:'0'};let M;try{M=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){M=Object.assign({},DEF)}
+const KEY='fn_inf',DEF={lv:'1',il:'0',el:'0',cx:'0',cy:'0',cs:'100'};let M;try{M=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){M=Object.assign({},DEF)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}};
 const fmt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const st=document.createElement('style');st.textContent=`
@@ -101,12 +101,12 @@ L.appendChild(tag);
   cs.forEach(e=>{if(e!==c&&e.style.scale){e.style.scale='';e.style.translate=''}});
   if(document.body.dataset.screen!=='lobby'||!L.contains(c)){if(c.style.scale){c.style.scale='';c.style.translate='';key=''}return}
   const stg=document.getElementById('stage').getBoundingClientRect(),sc=stg.width/2000,ex=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ex'))||0;
-  const k0=[c.id,c.width||c.videoWidth,c.height||c.videoHeight,c.style.left,c.style.top,c.style.width,ex,Math.round(sc*1000)].join('|');if(k0===key)return;
+  const k0=[c.id,c.width||c.videoWidth,c.height||c.videoHeight,c.style.left,c.style.top,c.style.width,ex,Math.round(sc*1000),M.cx,M.cy,M.cs].join('|');if(k0===key)return;
   c.style.scale='none';c.style.translate='none';c.style.transformOrigin='';
   const r=c.getBoundingClientRect();if(!r.width)return;
-  let bx0=0,bx1=1,by0=0,by1=1;try{cx.clearRect(0,0,160,160);cx.drawImage(c,0,0,160,160);const d=cx.getImageData(0,0,160,160).data;let x0=160,x1=0,y0=160,y1=0;for(let y=0;y<160;y++)for(let x=0;x<160;x++)if(d[(y*160+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1>x0&&y1>y0){bx0=x0/160;bx1=(x1+1)/160;by0=y0/160;by1=(y1+1)/160}}catch(e){by0=.05;by1=.95;bx0=.25;bx1=.75}
-  const H=921+ex,targetH=.755*H,targetFeet=-ex/2+.948*H,targetCx=1001;
-  const curH=(by1-by0)*r.height/sc,k=Math.min(2.2,Math.max(.6,targetH/curH));
+  let bx0=0,bx1=1,by0=0,by1=1;try{cx.clearRect(0,0,160,160);cx.drawImage(c,0,0,160,160);const d=cx.getImageData(0,0,160,160).data;let x0=160,x1=0,y0=160,y1=0;for(let y=0;y<160;y++)for(let x=0;x<160;x++)if(d[(y*160+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1>x0&&y1>y0){bx0=x0/160;bx1=(x1+1)/160;by0=y0/160;by1=(y1+1)/160}else{return}}catch(e){by0=.05;by1=.95;bx0=.25;bx1=.75}
+  const H=921+ex,targetH=.755*H,targetFeet=-ex/2+.948*H+(+M.cy||0),targetCx=1001+(+M.cx||0);
+  const curH=(by1-by0)*r.height/sc,k=Math.min(2.2,Math.max(.6,targetH/curH))*((+M.cs||100)/100);
   const fx=(r.left-stg.left)/sc+((bx0+bx1)/2)*r.width/sc,fy=(r.top-stg.top)/sc+by1*r.height/sc;
   c.style.transformOrigin=((bx0+bx1)/2*100)+'% '+(by1*100)+'%';c.style.scale=String(k);c.style.translate=(targetCx-fx)+'px '+(targetFeet-ex/2*0-(fy-ex/2*0)-0)+'px';
   key=k0},700)}
@@ -131,17 +131,17 @@ function draw(){const n=nameEl(),nm=$('#ltnm');const t=n?n.textContent.trim():''
 setInterval(draw,600);draw();
 // campos en el panel MOD
 if(P){const row=document.createElement('div');row.id='infrow';
- row.innerHTML='<label>LOBBY LEVEL</label><input id="mil" inputmode="numeric" maxlength="4" autocomplete="off"><label>INFINITE LEVEL</label><input id="mii" inputmode="numeric" maxlength="9" autocomplete="off"><label>INFINITES ELIMINATED</label><input id="mie" inputmode="numeric" maxlength="9" autocomplete="off">';
+ row.innerHTML='<label>LOBBY LEVEL</label><input id="mil" inputmode="numeric" maxlength="4" autocomplete="off"><label>INFINITE LEVEL</label><input id="mii" inputmode="numeric" maxlength="9" autocomplete="off"><label>INFINITES ELIMINATED</label><input id="mie" inputmode="numeric" maxlength="9" autocomplete="off"><label>CHARACTER X (px, + derecha)</label><input id="mcx" inputmode="numeric" maxlength="5" autocomplete="off"><label>CHARACTER Y (px, + abajo)</label><input id="mcy" inputmode="numeric" maxlength="5" autocomplete="off"><label>CHARACTER SIZE (%)</label><input id="mcs" inputmode="numeric" maxlength="4" autocomplete="off">';
  const bar=P.querySelector('.b');(bar?bar.parentNode:P).insertBefore(row,bar||null);
- const F={mil:'lv',mii:'il',mie:'el'};
+ const F={mil:'lv',mii:'il',mie:'el',mcx:'cx',mcy:'cy',mcs:'cs'},NEG={mcx:1,mcy:1};
  const fill=()=>{for(const k in F)$('#'+k).value=M[F[k]]};
- for(const k in F)$('#'+k).addEventListener('input',e=>{M[F[k]]=(e.target.value.replace(/\D/g,'')||'0').slice(0,9);save();draw()});
+ for(const k in F)$('#'+k).addEventListener('input',e=>{{const v=e.target.value,ng=NEG[e.target.id]&&/^-/.test(v)?'-':'';M[F[k]]=ng+(v.replace(/\D/g,'')||(e.target.id==='mcs'?'100':'0')).slice(0,9)}save();draw()});
  new MutationObserver(fill).observe(document.getElementById('modp'),{attributes:true,attributeFilter:['class']});fill()}
 window.fnInf=()=>M;
 })();
 
 /* vigilante: si al volver al lobby (p. ej. desde la tienda) el personaje no quedo visible, se vuelve a pedir */
-{let since=0,tries=0;setInterval(()=>{const on=document.body.dataset.screen==='lobby';if(!on){since=0;tries=0;return}
+{const L=document.querySelector('.screen[data-screen="lobby"]');let since=0,tries=0;setInterval(()=>{const on=document.body.dataset.screen==='lobby';if(!on){since=0;tries=0;return}
  if(!since)since=Date.now();const ch=window.fnChar;if(!ch||ch==='none'||!window.itemVid)return;
  const vis=['itemcv','itemvid'].map(i=>document.getElementById(i)).some(e=>e&&L.contains(e)&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&parseFloat(getComputedStyle(e).opacity)>.05&&e.getBoundingClientRect().width>8);
  if(vis){tries=0;return}if(Date.now()-since>1800&&tries<6){tries++;since=Date.now()-900;try{window.itemVid(true)}catch(e){}}},900)}

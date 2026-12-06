@@ -31,7 +31,7 @@ body[data-screen="vbucks"] #bgfx{background-image:url(assets/bg_vbucks_ext.jpg)}
 #stage{position:fixed;left:50%;top:50%;width:2000px;height:921px;transform-origin:center;overflow:visible;z-index:2;user-select:none;color:#fff}
 .screen{position:absolute;inset:0}.screen[hidden]{display:none}
 #shopscroll{position:absolute;left:374px;top:228px;width:949px;height:556px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;pointer-events:auto;-webkit-mask-image:linear-gradient(transparent 0,#000 18px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(transparent 0,#000 18px,#000 calc(100% - 26px),transparent 100%)}#shopscroll::-webkit-scrollbar{display:none}.shopin{position:relative;width:945px;height:9060px}.seg{position:absolute;left:0;width:945px;overflow:hidden}#shopscroll .seg img{position:absolute;left:0;top:0;width:945px;height:auto;max-width:none;display:block}.shopin .secn{pointer-events:none}
-#ldr{position:absolute;inset:-60px -300px;z-index:6;background:radial-gradient(ellipse at 50% 52%,#4a9df8 0,#2f78dd 38%,#2147b6 78%,#1b3aa5 100%);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;pointer-events:auto}#ldr.on{opacity:1;visibility:visible;transition:opacity .12s}
+#ldr{position:absolute;inset:calc(-60px - var(--ex,0px)/2) -300px;z-index:6;background:radial-gradient(ellipse at 50% 52%,#4a9df8 0,#2f78dd 38%,#2147b6 78%,#1b3aa5 100%);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;pointer-events:auto}#ldr.on{opacity:1;visibility:visible;transition:opacity .12s}
 #ldr i{position:absolute;left:50%;top:52%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:12px solid transparent;border-top-color:#fff;border-right-color:#fff;filter:drop-shadow(0 2px 6px rgba(0,40,120,.25));animation:ldrs .9s linear infinite;-webkit-mask:linear-gradient(135deg,transparent 0,#000 40%)}
 @keyframes ldrs{to{transform:rotate(360deg)}}
 .itemvid{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}#itemcv{position:absolute;left:1000px;top:0;width:921px;height:921px;z-index:1;opacity:0;transition:opacity .35s;pointer-events:none}#itemcv.on{opacity:1}.itemvid.nat{left:1000px;top:0;width:921px;height:921px;opacity:1;z-index:1;object-fit:contain;transition:opacity .35s}
@@ -428,20 +428,20 @@ document.addEventListener("pointermove",e=>{if(on&&Math.hypot(e.clientX-sx,e.cli
 document.addEventListener("contextmenu",e=>{if(!e.target.closest||!e.target.closest("input"))e.preventDefault()});
 })();
 </script>
-<script src="shop-dyn.js?v=20261206b"></script><script src="nav-text.js?v=20261206b"></script>
-<script src="fx.js?v=20261206b"></script>
-<script src="screens.js?v=20261206b"></script>
-<script src="gift-ui.js?v=20261206b"></script>
-<script src="gift-new.js?v=20261206b"></script>
-<script src="lobby-new.js?v=20261206b"></script>
-<script src="fs-pc.js?v=20261206b"></script><script src="billboard.js?v=20261206b"></script>
-<script src="anim-new.js?v=20261206b"></script>
-<script src="avatar-ui.js?v=20261206b"></script>
-<script src="locker-ui.js?v=20261206b"></script>
-<script src="owned-ui.js?v=20261206b"></script>
-<script src="overlay-nav.js?v=20261206b"></script>
-<script src="carousel-ui.js?v=20261206b"></script>
-<script src="detail-fix.js?v=20261206b"></script>
-<script src="social-ui.js?v=20261206b"></script>
+<script src="shop-dyn.js?v=20261206c"></script><script src="nav-text.js?v=20261206c"></script>
+<script src="fx.js?v=20261206c"></script>
+<script src="screens.js?v=20261206c"></script>
+<script src="gift-ui.js?v=20261206c"></script>
+<script src="gift-new.js?v=20261206c"></script>
+<script src="lobby-new.js?v=20261206c"></script>
+<script src="fs-pc.js?v=20261206c"></script><script src="billboard.js?v=20261206c"></script>
+<script src="anim-new.js?v=20261206c"></script>
+<script src="avatar-ui.js?v=20261206c"></script>
+<script src="locker-ui.js?v=20261206c"></script>
+<script src="owned-ui.js?v=20261206c"></script>
+<script src="overlay-nav.js?v=20261206c"></script>
+<script src="carousel-ui.js?v=20261206c"></script>
+<script src="detail-fix.js?v=20261206c"></script>
+<script src="social-ui.js?v=20261206c"></script>
 <script>(function(){var f=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add("nui");document.body.classList.add("nui")})})};f();setTimeout(function(){document.documentElement.classList.add("nui");document.body.classList.add("nui")},4000)})()</script>
 </body></html>
