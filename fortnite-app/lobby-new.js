@@ -38,19 +38,21 @@ body[data-screen=lobby] #bg{display:none!important}
 #lmB{line-height:38px}
 .screen[data-screen=lobby] [data-t*="back" i],.screen[data-screen=lobby] [data-t*="emote" i]{color:#fff!important}
 .screen[data-screen=lobby] .gl[style*="70,66,60"],.screen[data-screen=lobby] img[src*="esrb"],.screen[data-screen=lobby] [data-t^="esrb"]{display:none!important}
-.screen[data-screen=lobby] .pedestal{background:radial-gradient(ellipse at 50% 45%,#fff 0%,#fff 38%,#f6e3ff 62%,#d58cff 88%)!important;box-shadow:0 0 40px 8px rgba(255,255,255,.85),0 0 90px 24px rgba(255,120,255,.55),inset 0 -6px 0 rgba(140,60,200,.5)!important}
+.screen[data-screen=lobby] .pedestal{left:753px!important;top:858px!important;width:495px!important;height:80px!important;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#fff 38%,#f6e3ff 62%,#d58cff 88%)!important;box-shadow:0 0 40px 8px rgba(255,255,255,.85),0 0 90px 24px rgba(255,120,255,.55),inset 0 -6px 0 rgba(140,60,200,.5)!important}
+#lnf{position:absolute;left:58px;top:141px;width:318px;height:182px;border:3px solid #dcc2ff;border-radius:14px;box-shadow:0 0 14px rgba(220,190,255,.8),inset 0 0 0 2px rgba(255,255,255,.35);pointer-events:none}
+body[data-screen=lobby] #txnav .tn.cur{background:#cfa8dd!important;color:#2b1233!important}
 #lmA,#lmB{position:absolute;left:76px;width:277px;border-radius:10px;pointer-events:none}
 #lmA{top:594px;height:44px;background:#a05c92}
 #lmB{top:644px;height:42px;background:linear-gradient(90deg,#d9b6ff,#ffd3ef,#cfa8ff);border:2px solid #9ad8ff;box-sizing:border-box}
 
 .screen[data-screen=lobby] .gl[style*="72,54,34"],.screen[data-screen=lobby] [data-t^="mode."],.screen[data-screen=lobby] img[src*="mode_play"],.screen[data-screen=lobby] img[src*="mode_select"]{display:none!important}
-#lpan{position:absolute;left:62px;top:404px;width:362px;height:482px;border-radius:18px;background:rgba(79,26,70,.95);transform:scale(.808);transform-origin:0 0;z-index:4}
+#lpan{position:absolute;left:83px;top:308px;width:362px;height:482px;border-radius:18px;background:rgba(79,26,70,.95);transform:scale(1.036);transform-origin:0 0;z-index:4}
 #lpan img{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
 #lpan .h{pointer-events:auto;cursor:pointer;transition:transform .12s,filter .12s}
 #lpan .h:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.12)}
 #lpan .h:active{transform:scale(.97);filter:brightness(.92)}
 .screen[data-screen=lobby] .gl[style*="255,250,238"],.screen[data-screen=lobby] img[src*="lvl_tile_i"],.screen[data-screen=lobby] img[src*="rank_tile_i"],.screen[data-screen=lobby] img[src*="music_tile_i"],.screen[data-screen=lobby] img[src*="lobby_b_mic_i"],.screen[data-screen=lobby] [data-t="player.level"],.screen[data-screen=lobby] [data-t="player.levelLabel"],.screen[data-screen=lobby] [data-t="bar.chat"],.screen[data-screen=lobby] [data-t="bar.emote"],.screen[data-screen=lobby] [data-t="bar.back"]{display:none!important}
-#lbr{position:absolute;left:1383px;top:589px;width:571px;height:320px;transform:scale(.85);transform-origin:0 0;z-index:4;pointer-events:none}
+#lbr{position:absolute;left:1325px;top:582px;width:571px;height:320px;transform:scale(1.04);transform-origin:0 0;z-index:4;pointer-events:none}
 #lbr img{position:absolute;-webkit-user-drag:none}
 #lbr .h{pointer-events:auto;cursor:pointer;transition:transform .12s,filter .12s}
 #lbr .h:hover{transform:translateY(-2px) scale(1.04);filter:brightness(1.15)}
@@ -70,7 +72,7 @@ tag.innerHTML=`<svg class=hx viewBox="0 0 50 54"><polygon points="25,1 47,13 47,
 <svg class=ic id="lti1" viewBox="0 0 30 26" fill="none" stroke="#fff" stroke-width="2.4" style="width:26px"><rect x="2" y="2" width="22" height="16" rx="2"/><path d="M8 24h10M13 18v6"/><rect x="18" y="8" width="10" height="14" rx="2" fill="#6c2a8e"/></svg>
 <svg class=ic id="lti2" viewBox="0 0 34 26" fill="#fff" style="width:28px"><path d="M3 9h6l7-6v20l-7-6H3z"/><path d="M21 9l8 8M29 9l-8 8" stroke="#fff" stroke-width="2.4"/></svg>
 <div class=st>Not Ready</div>`;
-L.appendChild(tag);
+L.appendChild(tag);{const nb=L.querySelector('.newsbox');if(nb){const f=document.createElement('div');f.id='lnf';nb.appendChild(f)}}
 {const I=[['lvl',347,113,104,104,''],['mus',467,113,104,104,''],['chat',58,249,160,48,'chat'],['emote',242,249,176,48,'emote'],['back',442,249,129,48,'back']];
  const d=document.createElement('div');d.id='lbr';
  d.innerHTML=I.map(([n,x,y,w,h,a])=>`<img src="assets/new/lob/${n}.png" alt="" draggable="false" class="h" ${a?'data-act="'+a+'"':''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`).join('');
