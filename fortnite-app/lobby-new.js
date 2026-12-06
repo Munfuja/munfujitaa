@@ -12,7 +12,7 @@ const st=document.createElement('style');st.textContent=`
 #ltag .nm{position:absolute;left:64px;top:9px;font:700 29px/1 Montserrat;white-space:nowrap;text-shadow:0 1px 3px rgba(40,0,60,.55)}
 #ltag .ic{position:absolute;top:13px;height:22px}
 #ltag .st{position:absolute;left:64px;top:46px;font:500 19px/1 Montserrat;white-space:nowrap;opacity:.96;text-shadow:0 1px 3px rgba(40,0,60,.55)}
-#linf{position:absolute;right:46px;top:104px;width:300px;height:104px;z-index:6;pointer-events:none}
+#linf{position:absolute;right:46px;top:112px;width:300px;height:104px;z-index:6;pointer-events:none}
 #linf .t{position:absolute;left:0;top:38px;font:800 22.5px/1 Montserrat;color:#fff;letter-spacing:.01em;text-shadow:0 0 10px rgba(110,90,255,.9);transform:scaleX(.93);transform-origin:0 0;white-space:nowrap}
 #linf svg{position:absolute;right:0;top:0;width:120px;height:104px}
 #linf .n{position:absolute;right:30px;top:12px;width:64px;text-align:center;font:900 58px/1 Montserrat;color:#fff;text-shadow:0 0 12px rgba(80,160,255,.9)}
