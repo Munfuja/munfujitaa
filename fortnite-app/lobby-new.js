@@ -17,9 +17,9 @@ const st=document.createElement('style');st.textContent=`
 #linf svg{position:absolute;right:0;top:0;width:120px;height:104px}
 #linf .n{position:absolute;right:30px;top:12px;width:64px;text-align:center;font:900 58px/1 Montserrat;color:#fff;text-shadow:0 0 12px rgba(80,160,255,.9)}
 
-body[data-screen=lobby] #bgfill{background-image:url(assets/new/lobby_bg_plat.jpg)!important}
+body[data-screen=lobby] #bgfill{background-image:url(assets/new/lobby_poster2.jpg)!important}
 body[data-screen=lobby] #bg{display:none!important}
-#vwrap{background:url(assets/new/lobby_bg_plat.jpg) center/cover no-repeat!important;overflow:hidden}
+#vwrap{background:url(assets/new/lobby_poster2.jpg) center/cover no-repeat!important;overflow:hidden}
 @keyframes lbpan{0%{background-position:48% 50%;background-size:104% auto}100%{background-position:52% 50%;background-size:112% auto}}
 #vwrap:before,#vwrap:after{content:"";position:absolute;inset:0;pointer-events:none}
 #vwrap:before{background:radial-gradient(60% 55% at 50% 38%,rgba(255,200,90,.38),transparent 70%);mix-blend-mode:screen;animation:lbglow 5s ease-in-out infinite alternate}
@@ -139,3 +139,15 @@ if(P){const row=document.createElement('div');row.id='infrow';
  new MutationObserver(fill).observe(document.getElementById('modp'),{attributes:true,attributeFilter:['class']});fill()}
 window.fnInf=()=>M;
 })();
+
+/* fondo animado del lobby (video) + plataformas dibujadas encima */
+{const vw=document.getElementById('vwrap');if(vw&&!document.getElementById('lbvid')){
+ const v=document.createElement('video');v.id='lbvid';v.src='assets/new/lobby_bg.mp4';v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster='assets/new/lobby_poster2.jpg';
+ v.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none';
+ const pl=document.createElement('div');pl.id='lplat';
+ pl.innerHTML=[[31.6,92,23.5,4.4,0],[66.7,91.6,21,3.9,0],[83.5,89.6,20,3.3,0],[50.3,96.8,26.5,6.2,1]].map(([x,y,w,h,c])=>`<i class="${c?'c':''}" style="left:${x-w/2}%;top:${y-h/2}%;width:${w}%;height:${h}%"></i>`).join('');
+ const st=document.createElement('style');st.textContent='#lplat{position:absolute;inset:0;pointer-events:none}#lplat i{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,rgba(255,215,255,.6),rgba(196,120,232,.5) 62%,rgba(120,50,170,.55));box-shadow:0 0 0 2px rgba(255,214,255,.75),0 6px 18px rgba(70,0,110,.5)}#lplat i.c{background:radial-gradient(ellipse at 50% 42%,#fff 0%,#fff 40%,#f6e3ff 66%,#d58cff 92%);box-shadow:0 0 0 2px #fff,0 0 36px 8px rgba(255,200,255,.75),0 8px 22px rgba(70,0,110,.5)}';
+ document.head.appendChild(st);vw.prepend(pl);vw.prepend(v);
+ const go=()=>{const on=document.body.dataset.screen==='lobby';if(on){v.play&&v.play().catch(()=>{})}else v.pause&&v.pause()};
+ new MutationObserver(go).observe(document.body,{attributes:true,attributeFilter:['data-screen']});go();
+}}
