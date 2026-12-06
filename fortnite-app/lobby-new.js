@@ -47,6 +47,23 @@ body[data-screen=lobby] #txnav .tn.cur{text-shadow:none}
 body[data-screen=lobby] #txvb,body[data-screen=lobby] #txvb span{opacity:1!important;color:#fff!important;text-shadow:0 1px 8px rgba(70,0,90,.8)!important}
 .lpl{position:absolute;border-radius:50%;pointer-events:none;translate:0 calc(var(--ex)/2);background:radial-gradient(ellipse at 50% 40%,#4a1a55 0%,#2b0f36 70%,#1c0824 100%);box-shadow:0 0 0 2px rgba(255,130,220,.85),0 0 14px 3px rgba(255,90,210,.55),0 8px 12px rgba(20,0,30,.6)}
 #vwrap:before{background:radial-gradient(60% 55% at 50% 38%,rgba(255,200,90,.38),transparent 70%),radial-gradient(40% 18% at 50% 96%,rgba(255,110,230,.6),transparent 70%)!important}
+
+.screen[data-screen=lobby] .slot{width:58px!important;height:58px!important;pointer-events:auto!important;cursor:pointer;transition:box-shadow .12s}
+.screen[data-screen=lobby] .slot:before{width:28px!important;height:7px!important}.screen[data-screen=lobby] .slot:after{width:7px!important;height:28px!important}
+.screen[data-screen=lobby] .slot[style*="left:768"]{left:628px!important;top:calc(var(--ex)*-.5 + .449*(921px + var(--ex)) - 29px)!important}
+.screen[data-screen=lobby] .slot[style*="left:1161"]{left:1297px!important;top:calc(var(--ex)*-.5 + .451*(921px + var(--ex)) - 29px)!important}
+.screen[data-screen=lobby] .slot[style*="left:1342"]{left:1636px!important;top:calc(var(--ex)*-.5 + .462*(921px + var(--ex)) - 29px)!important}
+.screen[data-screen=lobby] .slot:hover{box-shadow:0 0 0 3px #fff}
+.screen[data-screen=lobby] .slot:hover:after{}
+.screen[data-screen=lobby] .slot .tp{display:none}
+body[data-screen=lobby] #txnav .tn:not(.cur):hover{box-shadow:inset 0 0 0 2px #fff;border-radius:12px;height:46px;padding:0 24px}
+#lpan .h,#lbr .h{border-radius:14px}
+#lpan .h:hover,#lbr .h:hover{transform:none;filter:none;outline:3px solid #fff;outline-offset:-1px}
+#lpan .h:active,#lbr .h:active{transform:scale(.97);filter:brightness(.92)}
+#lnf{pointer-events:auto;transition:box-shadow .12s,border-color .12s}#lnf:hover{border-color:#fff;box-shadow:0 0 22px #fff,inset 0 0 0 2px #fff}
+#lbr .tip{position:absolute;left:330px;top:30px;width:138px;height:62px;border-radius:14px;background:rgba(150,80,140,.92);border:2px solid #f2d6ee;color:#fff;font:800 17px/1.15 Montserrat;text-align:center;padding-top:10px;display:none;pointer-events:none;box-sizing:border-box}
+#lbr .tip small{display:block;font:600 14px Montserrat;opacity:.85}
+#lbr img[src*="/lvl."]:hover+.tip{display:block}
 #lmA,#lmB{position:absolute;left:76px;width:277px;border-radius:10px;pointer-events:none}
 #lmA{top:594px;height:44px;background:#a05c92}
 #lmB{top:644px;height:42px;background:linear-gradient(90deg,#d9b6ff,#ffd3ef,#cfa8ff);border:2px solid #9ad8ff;box-sizing:border-box}
@@ -67,7 +84,7 @@ body[data-screen=lobby] #txvb,body[data-screen=lobby] #txvb span{opacity:1!impor
 :root{--ex:0px}
 #nav{top:calc(var(--ex)/-2)!important}
 .screen[data-screen=lobby] .newsbox,.screen[data-screen=lobby] #ltag,.screen[data-screen=lobby] #linf{transform:translateY(calc(var(--ex)/-2))}
-.screen[data-screen=lobby] .pedestal,.screen[data-screen=lobby] img[src*="chevron"],.screen[data-screen=lobby] #lbr,.screen[data-screen=lobby] .slot{translate:0 calc(var(--ex)/2)}
+.screen[data-screen=lobby] .pedestal,.screen[data-screen=lobby] img[src*="chevron"],.screen[data-screen=lobby] #lbr{translate:0 calc(var(--ex)/2)}
 
 #lpan{translate:0 calc(var(--ex)/2)}
 body[data-screen=lobby] #vwrap{left:0!important;top:calc(var(--ex)/-2)!important;width:2000px!important;height:calc(921px + var(--ex))!important;transform:none!important}
@@ -82,10 +99,11 @@ L.appendChild(tag);
 {const pd=L.querySelector('.pedestal');[[438,822,433,42],[1137,815,406,42],[1465,792,412,30]].forEach(([x,y,w,h])=>{const d=document.createElement('div');d.className='lpl';d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;pd?pd.before(d):L.prepend(d)})}
 // personaje: tamano real (~80% del alto), pies sobre el disco
 {let key='';const cvs=document.createElement('canvas');cvs.width=cvs.height=160;const cx=cvs.getContext('2d');
- setInterval(()=>{const c=document.getElementById('itemcv');if(!c)return;
+ setInterval(()=>{const cs=['itemcv','itemvid'].map(i=>document.getElementById(i)).filter(Boolean);const c=cs.find(e=>L.contains(e)&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().width>0)||cs[0];if(!c)return;
+  cs.forEach(e=>{if(e!==c&&e.style.scale){e.style.scale='';e.style.translate=''}});
   if(document.body.dataset.screen!=='lobby'||!L.contains(c)){if(c.style.scale){c.style.scale='';c.style.translate='';key=''}return}
   const stg=document.getElementById('stage').getBoundingClientRect(),sc=stg.width/2000,ex=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ex'))||0;
-  const k0=[c.width,c.height,c.style.left,c.style.top,c.style.width,ex,Math.round(sc*1000)].join('|');if(k0===key)return;
+  const k0=[c.id,c.width||c.videoWidth,c.height||c.videoHeight,c.style.left,c.style.top,c.style.width,ex,Math.round(sc*1000)].join('|');if(k0===key)return;
   c.style.scale='none';c.style.translate='none';c.style.transformOrigin='';
   const r=c.getBoundingClientRect();if(!r.width)return;
   let bx0=0,bx1=1,by0=0,by1=1;try{cx.clearRect(0,0,160,160);cx.drawImage(c,0,0,160,160);const d=cx.getImageData(0,0,160,160).data;let x0=160,x1=0,y0=160,y1=0;for(let y=0;y<160;y++)for(let x=0;x<160;x++)if(d[(y*160+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1>x0&&y1>y0){bx0=x0/160;bx1=(x1+1)/160;by0=y0/160;by1=(y1+1)/160}}catch(e){by0=.05;by1=.95;bx0=.25;bx1=.75}
@@ -98,7 +116,7 @@ L.appendChild(tag);
 {const I=[['lvl',347,113,104,104,''],['mus',467,113,104,104,''],['chat',58,249,160,48,'chat'],['emote',242,249,176,48,'emote'],['back',442,249,129,48,'back']];
  const d=document.createElement('div');d.id='lbr';
  d.innerHTML=I.map(([n,x,y,w,h,a])=>`<img src="assets/new/lob/${n}.png" alt="" draggable="false" class="h" ${a?'data-act="'+a+'"':''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`).join('');
- L.appendChild(d)}
+ {const lv=d.querySelector('img[src*="/lvl."]');if(lv){const t=document.createElement('div');t.className='tip';t.innerHTML='80,000 XP<small>to next LVL</small>';lv.after(t)}}L.appendChild(d)}
 
 {const O=[10,10],I=[['t1',49,54,283,59,0],['t2',50,123,282,59,0],['row',27,225,328,75,1],['nox',27,316,328,75,1],['play',27,407,328,80,1]];
  const d=document.createElement('div');d.id='lpan';
