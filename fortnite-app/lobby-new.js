@@ -57,7 +57,7 @@ body[data-screen=lobby] #txvb,body[data-screen=lobby] #txvb span{opacity:1!impor
 .screen[data-screen=lobby] .slot:hover:after{}
 .screen[data-screen=lobby] .slot .tp{display:none}
 #txnav .tn{position:relative}
-#txnav .tn:not(.cur):hover::after{content:"";position:absolute;inset:-5px -12px;border:2px solid #fff;border-radius:12px;pointer-events:none;box-shadow:0 0 8px rgba(255,255,255,.5)}
+#txnav .tn:not(.cur):hover::after{content:"";position:absolute;left:-24px;right:-24px;top:50%;height:46px;transform:translateY(-50%);border:3px solid #fff;border-radius:12px;pointer-events:none;box-sizing:border-box;background:rgba(70,15,90,.5);box-shadow:0 0 0 2px rgba(255,255,255,.35),0 0 12px rgba(255,255,255,.4);z-index:-1}
 #lnf{pointer-events:auto;transition:box-shadow .12s,border-color .12s}#lnf:hover{border-color:#fff;box-shadow:0 0 22px #fff,inset 0 0 0 2px #fff}
 #lpan .h,#lbr .h{position:absolute;border-radius:14px;pointer-events:auto;cursor:pointer;transition:box-shadow .15s,transform .12s;overflow:visible}
 #lpan .h img,#lbr .h img{display:block;width:100%;height:100%;pointer-events:none;transition:filter .15s;-webkit-user-drag:none}
