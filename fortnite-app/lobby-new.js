@@ -60,6 +60,7 @@ body[data-screen=lobby] #bg{display:none!important}
 #nav{top:calc(var(--ex)/-2)!important}
 .screen[data-screen=lobby] .newsbox,.screen[data-screen=lobby] #ltag,.screen[data-screen=lobby] #linf{transform:translateY(calc(var(--ex)/-2))}
 .screen[data-screen=lobby] .pedestal,.screen[data-screen=lobby] img[src*="chevron"],.screen[data-screen=lobby] #lbr,.screen[data-screen=lobby] .slot{translate:0 calc(var(--ex)/2)}
+body[data-screen=lobby] #itemcv,body[data-screen=lobby] #itemvid,body[data-screen=lobby] #giftart,.screen[data-screen=lobby] #character{translate:0 calc(var(--ex)/2)}
 #lpan{translate:0 calc(var(--ex)/2)}
 body[data-screen=lobby] #vwrap{left:0!important;top:calc(var(--ex)/-2)!important;width:2000px!important;height:calc(921px + var(--ex))!important;transform:none!important}
 `;document.head.appendChild(st);
