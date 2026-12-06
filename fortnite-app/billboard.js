@@ -6,14 +6,19 @@
   st.textContent = `
   #bbv{position:absolute;left:0;top:calc(var(--ex,0px)/-2);width:2000px;height:calc(921px + var(--ex,0px));z-index:8;overflow:hidden;pointer-events:none}
   #bbv .bp{position:absolute;left:0;top:0;width:2000px;height:100%;overflow:hidden;background:#0a1a33;visibility:hidden}
+  #bbv .ly.bgl{transform:translate(calc(var(--px,0)*-8px),calc(var(--py,0)*-6px)) scale(1.05)}
+  #bbv .ly.chl{transform:translate(calc(var(--px,0)*-22px),calc(var(--py,0)*-12px)) scale(1.03);animation:bbfl 6s ease-in-out infinite}
+  #bbv .ly.lg{transform:translate(calc(var(--px,0)*-14px),calc(var(--py,0)*-8px))}
+  @keyframes bbfl{50%{translate:0 -8px}}
+  .screen[data-screen=shop]>.gl{background:rgba(255,255,255,.24)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
   #bbv .ly{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
-  #bbv .ly.lg{left:270px;top:auto;bottom:47%;width:680px;height:260px;object-fit:contain;object-position:left bottom}
+  #bbv .ly.lg{left:270px;top:auto;bottom:47%;width:680px;height:205px;object-fit:contain;object-position:left bottom}
   #bbv .ly.chl.tight{left:auto;right:0;top:auto;bottom:0;width:auto;height:104%;max-width:62%;object-fit:contain;object-position:right bottom}
-  #bbv .bchip{white-space:nowrap;width:auto;transform:translateY(-50%) skewX(0);background:#f6ff1c;position:absolute;left:270px;top:33%;height:34px;line-height:34px;padding:0 14px;border-radius:17px;background:#f6ff1c;color:#111;font:italic 900 19px 'Archivo Black',Montserrat;transform:translateY(-50%)}
+  #bbv .bchip{top:calc((921px + var(--ex,0px))*.53 - var(--lgh,160px) - 56px)!important;white-space:nowrap;width:auto;transform:translateY(-50%) skewX(0);background:#f6ff1c;position:absolute;left:270px;top:33%;height:34px;line-height:34px;padding:0 14px;border-radius:17px;background:#f6ff1c;color:#111;font:italic 900 19px 'Archivo Black',Montserrat;transform:translateY(-50%)}
   #bbv .bchip.w{background:#fff;color:#111;font:italic 900 20px 'Archivo Black',Montserrat}
   #bbv .cnt{position:absolute;left:270px;top:57.8%;transform:translateY(-50%);font:italic 900 40px 'Archivo Black',Montserrat;color:rgba(214,224,248,.8);white-space:nowrap}
   #bbv .th{position:absolute;left:270px;top:63%;display:flex;gap:8px}
-  #bbv .th i{width:100px;height:100px;border-radius:8px;background:rgba(20,22,40,.65) center/cover no-repeat;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+  #bbv .th i{width:100px;height:100px;border-radius:9px;background:center/cover no-repeat,linear-gradient(var(--tc),color-mix(in srgb,var(--tc) 70%,#000));box-shadow:inset 0 0 0 3px rgba(0,0,0,.85)}
   #bbv .th i{transition:transform .15s,box-shadow .15s}#bbv .th i:hover{transform:scale(1.08);box-shadow:inset 0 0 0 3px #fff}
   #bbv .vo{position:absolute;left:270px;top:76.6%;width:236px;height:58px;border-radius:12px;background:#f6ff1c;color:#0b0b0b;font:900 26px/58px 'Archivo Black',Montserrat;text-align:center;cursor:pointer;transition:filter .12s,transform .12s}
   #bbv .vo:hover{filter:brightness(1.1);transform:scale(1.04)}
@@ -83,14 +88,16 @@
     const pages = [];
     L.forEach((e) => {
       const key = 'd_' + (e.offerId || e.order), lay = (e.images || []).filter((u) => /Billboard/i.test(u));
-      const cnt = e.kind === 'bundle' ? (e.items.length + (e.tracks || []).length) : 0;
-      const th2 = e.items.map((i) => i.icon || i.featured).concat((e.tracks || []).map((t) => t.art)).filter(Boolean).slice(0, 5);
+      const un = []; e.items.forEach((i) => { if (!un.some((x) => x.name === i.name)) un.push(i); });
+      const cnt = e.kind === 'bundle' ? (un.length + (e.tracks || []).length) : 0;
+      const th2 = un.map((i) => i.icon || i.featured).concat((e.tracks || []).map((t) => t.art)).filter(Boolean).slice(0, 5);
+      const tc = (e.colors && e.colors.color1 && /^[0-9a-f]{6}/i.test(e.colors.color1)) ? '#' + e.colors.color1.slice(0, 6) : '#3a3f55';
       const pg = document.createElement('div'); pg.className = 'bp';
       const bn = String(e.banner || '').replace(/(\d)(\d{3})\b/, '$1,$2').toUpperCase();
-      pg.innerHTML = lay.filter((u) => !/ItemStack|Figure/i.test(u)).map((u) => '<img class="ly ' + (/Logo/i.test(u) ? 'lg' : /BG/i.test(u) ? 'bgl' : 'chl') + '" alt="" src="' + u + '" onload="var r=this.naturalWidth/this.naturalHeight;if(this.classList.contains(\'chl\'))this.classList.add(r>1.55&&r<1.95?\'full\':\'tight\');this.style.opacity=1" style="opacity:0">').join('')
+      pg.innerHTML = lay.filter((u) => !/ItemStack|Figure/i.test(u)).map((u) => '<img class="ly ' + (/Logo/i.test(u) ? 'lg' : /BG/i.test(u) ? 'bgl' : 'chl') + '" alt="" src="' + u + '" onload="var r=this.naturalWidth/this.naturalHeight;if(this.classList.contains(\'chl\'))this.classList.add(r>1.55&&r<1.95?\'full\':\'tight\');if(this.classList.contains(\'lg\'))this.parentNode.style.setProperty(\'--lgh\',Math.min(205,680*this.naturalHeight/this.naturalWidth)+\'px\');this.style.opacity=1" style="opacity:0">').join('')
         + (bn ? '<div class="bchip' + (/^NEW$/.test(bn) ? '' : ' w') + '">' + bn + '</div>' : '')
         + (cnt ? '<div class="cnt">' + cnt + ' ITEM BUNDLE</div>' : '')
-        + '<div class="th">' + th2.map((u) => '<i style="background-image:url(\'' + u + '\')"></i>').join('') + '</div>'
+        + '<div class="th" style="--tc:' + tc + '">' + th2.map((u) => '<i style="background-image:url(\'' + u + '\'),linear-gradient(var(--tc),color-mix(in srgb,var(--tc) 70%,#000))"></i>').join('') + '</div>'
         + '<div class="vo" data-go2="detail" data-item="' + key + '">VIEW OFFER</div>'
         + '<div class="pr"><img src="assets/ic_vbucks.webp" alt="">' + n(e.finalPrice) + (e.regularPrice > e.finalPrice ? ' <s>' + n(e.regularPrice) + '</s>' : '') + '</div>'
         + '<svg class="chev" viewBox="0 0 46 30"><path d="M5 6l18 18L41 6" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -136,6 +143,7 @@
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
+    document.addEventListener('mousemove', (e) => { if (document.body.dataset.screen !== 'shop') return; ov.style.setProperty('--px', (e.clientX / innerWidth - .5) * 2); ov.style.setProperty('--py', (e.clientY / innerHeight - .5) * 2); }, { passive: true });
     // la rueda sobre una página mueve la lista
     ov.addEventListener('wheel', (e) => { const s = sc(); if (s) s.scrollTop += e.deltaY / scale(); }, { passive: true });
   }).catch(() => {});
