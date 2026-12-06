@@ -75,7 +75,7 @@
   #lkout .mic{display:flex;align-items:center;justify-content:center}
   #lkout .mic::before{display:none;content:'';position:absolute;left:25px;top:14px;width:16px;height:26px;border:3px solid #0a1a55;border-radius:9px}
   #lkout .mic::after{display:none;content:'';position:absolute;left:32px;top:46px;width:3px;height:8px;background:#0a1a55}
-  #lkcnt{position:absolute;left:527px;top:254px;font:800 17px Montserrat;color:#bfe0ff;z-index:3;display:none}
+  #lkcnt{position:absolute;left:527px;top:228px;font:800 17px Montserrat;color:#bfe0ff;z-index:3;display:none}
   `;
   document.head.appendChild(st);
 
