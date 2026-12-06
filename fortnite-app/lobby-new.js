@@ -37,6 +37,8 @@ body[data-screen=lobby] #bg{display:none!important}
 #lmB b{font:900 italic 14px/1 Montserrat;background:#e8a21c;color:#5a2a00;padding:3px 7px;margin-left:8px;vertical-align:middle}
 #lmB{line-height:38px}
 .screen[data-screen=lobby] [data-t*="back" i],.screen[data-screen=lobby] [data-t*="emote" i]{color:#fff!important}
+.screen[data-screen=lobby] .gl[style*="70,66,60"],.screen[data-screen=lobby] img[src*="esrb"],.screen[data-screen=lobby] [data-t^="esrb"]{display:none!important}
+.screen[data-screen=lobby] .pedestal{background:radial-gradient(ellipse at 50% 45%,#fff 0%,#fff 38%,#f6e3ff 62%,#d58cff 88%)!important;box-shadow:0 0 40px 8px rgba(255,255,255,.85),0 0 90px 24px rgba(255,120,255,.55),inset 0 -6px 0 rgba(140,60,200,.5)!important}
 #lmA,#lmB{position:absolute;left:76px;width:277px;border-radius:10px;pointer-events:none}
 #lmA{top:594px;height:44px;background:#a05c92}
 #lmB{top:644px;height:42px;background:linear-gradient(90deg,#d9b6ff,#ffd3ef,#cfa8ff);border:2px solid #9ad8ff;box-sizing:border-box}
