@@ -113,19 +113,27 @@
     return loading[name];
   }
   const FALL = { tab: 'click', open: 'click', back: 'click' };
+  // sonidos sintetizados (respaldo cuando no hay archivo en assets/sfx)
+  const tone = (c, v, f0, f1, t0, dur, type, vol) => { const o = c.createOscillator(), g = c.createGain(), T0 = c.currentTime + t0; o.type = type || 'sine'; o.frequency.setValueAtTime(f0, T0); o.frequency.exponentialRampToValueAtTime(Math.max(1, f1), T0 + dur); g.gain.setValueAtTime(0.0001, T0); g.gain.exponentialRampToValueAtTime(v * (vol || .25), T0 + .02); g.gain.exponentialRampToValueAtTime(0.0001, T0 + dur); o.connect(g).connect(c.destination); o.start(T0); o.stop(T0 + dur + .05); return o; };
+  const SYN = {
+    'buy-hold': (c, v) => tone(c, v, 220, 880, 0, 1.4, 'triangle', .22),
+    'gift-sending': (c, v) => { tone(c, v, 300, 900, 0, .5, 'sawtooth', .12); return tone(c, v, 450, 1350, .12, .5, 'triangle', .14); },
+    'gift-sent': (c, v) => { [660, 880, 1320].forEach((f, i) => tone(c, v, f, f * 1.01, i * .09, .6, 'sine', .22)); return tone(c, v, 1760, 1770, .3, .7, 'sine', .12); },
+    'error': (c, v) => { tone(c, v, 220, 160, 0, .22, 'square', .14); return tone(c, v, 200, 140, .2, .28, 'square', .14); },
+  };
   const SFX = (window.SFX = {
     vol: 0.9, active: {},
     async play(name, opts) {
       try {
         let b = await load(name); if (!b && FALL[name]) b = await load(FALL[name]); // sin archivo propio, suena el click
-        if (!b) return;
+        if (!b) { const sy = SYN[name]; if (sy) { const c0 = ac(); if (c0.state === 'suspended') c0.resume(); const h = sy(c0, (opts && opts.vol != null ? opts.vol : 1) * SFX.vol); SFX.active[name] = h; return h; } return; }
         const c = ac(); if (c.state === 'suspended') c.resume();
         const src = c.createBufferSource(), g = c.createGain();
         src.buffer = b; g.gain.value = (opts && opts.vol != null ? opts.vol : 1) * SFX.vol; src.connect(g).connect(c.destination);
         src.start(0); SFX.active[name] = src; return src;
       } catch (e) {}
     },
-    stop(name) { try { SFX.active[name] && SFX.active[name].stop(); } catch (e) {} },
+    stop(name) { try { SFX.active[name] && SFX.active[name].stop && SFX.active[name].stop(); } catch (e) {} },
     names: ['click', 'tab', 'open', 'back', 'tick', 'buy-hold', 'gift-sending', 'gift-sent', 'gift-open', 'gift-pick', 'social-open', 'social-close', 'friend-sent', 'error', 'wrap', 'chat'],
   });
   const unlock = () => { if (unlocked) return; unlocked = true; try { const c = ac(); if (c.state === 'suspended') c.resume(); } catch (e) {} SFX.names.forEach((n) => load(n)); };
