@@ -32,7 +32,7 @@ body[data-screen=gift] #bgfill{background:url(assets/new/bg_blue.jpg) center/cov
 #itemcv{transform:translateX(289px) translateY(62px)}
 .screen[data-screen=gift] #itemcv.holo,.screen[data-screen=gift] #giftart.holo,#gnalt.holo{animation:gnholo .9s ease-out}
 @keyframes gnholo{0%{opacity:0;filter:brightness(3) saturate(0) drop-shadow(0 0 18px #3cf);transform:translateX(289px) translateY(62px) scaleY(.15)}35%{opacity:.8;filter:brightness(2.2) hue-rotate(-20deg) drop-shadow(0 0 22px #5ff)}100%{opacity:1;filter:none;transform:translateX(289px) translateY(62px) scaleY(1)}}
-#gnalt{position:absolute;left:1415px;top:150px;width:520px;height:600px;object-fit:contain;display:none;z-index:1;pointer-events:none}
+#gnalt{position:absolute;left:1500px;top:230px;width:400px;height:400px;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,30,90,.45));display:none;z-index:1;pointer-events:none}
 #giftart{left:1440px!important;top:150px!important;width:480px!important;height:600px!important}
 #gn{position:absolute;inset:0;pointer-events:none;z-index:3;font-family:'Montserrat','Archivo Black',sans-serif}
 #gn .L{position:absolute;left:0;top:0;width:1918px;height:1140px;transform:scale(${K});transform-origin:0 0}
@@ -87,6 +87,7 @@ body[data-screen=gift] #bgfill{background:url(assets/new/bg_blue.jpg) center/cov
 #gn .cap .tg i{font:italic 900 22px 'Montserrat';color:#3be8e0;transform:scaleX(.9)}
 #gn .cap .tg b{display:inline-block;height:30px;padding:0 20px;border:2px solid #3be8e0;background:#0e3a6d;font:italic 900 23px/26px 'Montserrat';color:#3be8e0;transform:skewX(-8deg)}
 #gn .cap .tg b span{display:inline-block;transform:skewX(8deg) scaleX(.9)}
+#gn .cap .sub2{font:italic 600 22px 'Montserrat';color:#7fc8ff;margin-top:8px;max-width:420px;white-space:normal;margin-left:auto}
 #gn .cap .nm2{font:900 44px/1.05 'Montserrat';color:#fff;transform:scaleX(.84);transform-origin:100% 0;margin-top:4px}
 #gn .th{cursor:pointer;pointer-events:auto;outline:0 solid #fff;transition:outline-width .1s,transform .12s}
 #gn .th:hover{transform:translateY(-3px)}#gn .th.on{outline:4px solid #fff}
@@ -100,14 +101,14 @@ const n=document.createElement('div');n.id='gn';
 const INF='<svg viewBox="0 0 48 48"><path d="M12 14c-6 0-10 4-10 10s4 10 10 10c5 0 8-4 12-10s7-10 12-10c6 0 10 4 10 10s-4 10-10 10c-5 0-8-4-12-10S17 14 12 14z" fill="none" stroke="#fff" stroke-width="5"/></svg>';
 const PPL='<svg viewBox="0 0 48 48" fill="#8fc7ff"><circle cx="24" cy="12" r="7"/><path d="M10 38c0-9 6-14 14-14s14 5 14 14z"/><circle cx="9" cy="20" r="5"/><circle cx="39" cy="20" r="5"/></svg>';
 n.innerHTML=`<div class=L><div class="a h1">GIFTING</div><div class="a h2" id="gnleft" style="color:#cfeeff">5 / 5 DAILY GIFTS LEFT</div>
-<div class="tab on" style="left:54px">${INF}</div><div class="tab" style="left:127px">${PPL}</div><div class="a all">ALL</div>
+<img src="assets/new/tabs.png" alt="" style="position:absolute;left:54px;top:189px;width:144px;height:67px"><div class="a all">ALL</div>
 <div class=sb><img src="assets/new/ic_search.png" alt=""></div><div class="a ph" id="gnph">ENTER DISPLAY NAME</div>
 <div class=lst id="gnlst"></div><div class=sbar></div></div>
 <div class=R><div class=pav id="gnav"><i></i></div><div class=pnm id="gnnm"></div><div class=vb><img src="assets/new/coin.png" alt=""><span id="gnvb">0</span></div>
 <div class="pane off" id="gnpane">
 <div class="a it1" id="gnt"></div><div class="a it2" id="gno"></div><div class=tag id="gntag"><b></b></div>
 <img class=pcc src="assets/new/coin.png" alt=""><div class="a pc" id="gnpc"></div><div id="gnths"></div>
-<div class=cap id="gncap"><div class=n1></div><div class=tg><i></i><b><span></span></b></div><div class=nm2></div></div></div>
+<div class=cap id="gncap"><div class=n1></div><div class=tg><i></i><b><span></span></b></div><div class=nm2></div><div class=sub2></div></div></div>
 <div class="a ld" id="gnld" style="display:none"></div><div class="a msg" id="gnmsg">SELECT THE FRIEND YOU WOULD LIKE TO GIFT</div>
 <div class=btn style="left:1461px;width:249px" id="gnpol">GIFTING POLICY</div>
 <div class=btn style="left:1735px;width:161px;pointer-events:auto" id="gnback"><span class=esc>ESC</span>BACK</div></div>`;
@@ -143,9 +144,10 @@ function show(i,fx){const L=items(),cap=$('#gncap');idx=i;const m=L[i];
  cap.querySelector('.tg i').textContent=TY[m.type]||String(m.type||'').toUpperCase();
  cap.querySelector('.tg b span').textContent=m.series?String(m.series).toUpperCase():(RC[m.rarity]||String(m.rarity||'').toUpperCase());
  cap.querySelector('.nm2').textContent=String(m.name||'').toUpperCase();
- const cv=$('#itemcv'),ga=$('#giftart');
- if(i===0){alt.style.display='none';if(cv)cv.style.visibility='';if(ga)ga.style.visibility=''}
- else{if(cv)cv.style.visibility='hidden';if(ga)ga.style.visibility='hidden';alt.src=m.featured||m.icon||'';alt.style.display='block'}
+ {const it=window.__itm||{};const d=(i===0&&it.desc)?String(it.desc).trim():'';cap.querySelector('.sub2').textContent=d.length>0&&d.length<60?d:''}
+ const cv=$('#itemcv'),ga=$('#giftart'),extra=[...g.querySelectorAll('canvas,video')];
+ if(i===0){alt.style.display='none';[cv,ga,...extra].forEach(e=>{if(e)e.style.visibility=''})}
+ else{[cv,ga,...extra].forEach(e=>{if(e)e.style.visibility='hidden'});alt.src=m.featured||m.icon||'';alt.style.display='block'}
  if(fx){[cv,ga,alt].forEach(el=>{if(!el)return;el.classList.remove('holo');void el.offsetWidth;el.classList.add('holo')})}
  [...n.querySelectorAll('.th')].forEach((t,k)=>t.classList.toggle('on',k===i&&L.length>1))}
 function cycle(on){clearInterval(cyc);if(!on)return;cyc=setInterval(()=>{if(document.body.dataset.screen!=='gift'||!loaded)return;const L=items();if(L.length>1)show((idx+1)%L.length,true)},3200)}
