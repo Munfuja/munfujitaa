@@ -145,6 +145,8 @@
     const PIN = [/naruto/i];
     for (const g of groups.values()) { const p = PIN.findIndex((r) => r.test(g.name || '')); if (p >= 0) g.idx = -0.9 + p * 0.01; }
     const secs = [...groups.values()].sort((a, b) => a.idx - b.idx);
+    const secBG = {}; E.forEach((e) => { const b = (e.images || []).find((u) => /Billboard.*BG/i.test(u)); if (b && !secBG[e.sectionId]) secBG[e.sectionId] = b; });
+    const MK = {}; window.__shopItem = (key) => { if (!ITEMS[key] && MK[key]) MK[key](); return !!ITEMS[key]; };
     // Imágenes: bajan de a poco (máx. 4 a la vez), se reducen a un tamaño ligero y se quedan cargadas (no se borran ni se vuelven a crear).
     // En bundles además se mide el área visible de la imagen (sin márgenes transparentes) para encajarla en la casilla.
     const jobs = []; let active = 0;
@@ -223,7 +225,7 @@
         const thumbs = (e.kind === 'jam' ? [e.image] : e.items.map((i) => i.icon || i.featured).filter(Boolean));
         const n = Math.max(1, e.items.length || e.tracks.length || 1);
         ITEMS[key] = { pl: [320, 600, 1.28], th: 'dyn', n, url: vidFor(e), vdef: vidFor(e), iv: e.items.map((i) => ownOf(i)), ty: e.items.map((i) => i.type), urls: vidsFor(e), src: '', title, title2: title, desc: e.info || '', price: String(e.finalPrice ?? 0), owned: !!e.dev, nameRaw: e.name, reg: e.regularPrice > e.finalPrice ? e.regularPrice : null, tag: '',
-          sub: e.kind === 'bundle' ? 'BUNDLE' : e.kind === 'jam' ? 'JAM TRACK' : (/^vehicle:/.test(e.items[0]?.type || '') ? 'VEHICLE' : String(e.items[0]?.type || 'ITEM').toUpperCase()), dyn: { image: e.image, thumbs: thumbs.length ? thumbs : [e.image], feat: e.items.map((i) => i.featured || i.icon || e.image), jam: e.kind === 'jam' } };
+          sub: e.kind === 'bundle' ? 'BUNDLE' : e.kind === 'jam' ? 'JAM TRACK' : (/^vehicle:/.test(e.items[0]?.type || '') ? 'VEHICLE' : String(e.items[0]?.type || 'ITEM').toUpperCase()), dyn: { image: e.image, thumbs: thumbs.length ? thumbs : [e.image], feat: e.items.map((i) => i.featured || i.icon || e.image), jam: e.kind === 'jam', bg: secBG[e.sectionId] || '', cols: [e.colors && e.colors.color1, e.colors && (e.colors.color3 || e.colors.color2)] } };
         const t = document.createElement('div'); t.className = 'dt ' + e.kind; t.dataset.go2 = 'detail'; t.dataset.key = key;
         const a = hex(e.colors?.color1), b = hex(e.colors?.color3) || hex(e.colors?.color2);
         if (a) t.style.setProperty('--a', mix(a, 1.12)); if (b || a) t.style.setProperty('--b', mix(b || a, .8));
@@ -252,6 +254,7 @@
         if (e.dev) { t.classList.add('dev', 'map'); const pr = t.querySelector('.pr'); pr.className = 'ownlbl'; pr.textContent = 'OWNED'; if (e.devKey === 'pirate') devTok = t; }
         g.appendChild(t);
       };
+      s.items.forEach((x) => { MK['d_' + (x.offerId || x.order)] = () => { const n0 = g.lastChild; mk(x); const t0 = g.lastChild; if (t0 !== n0) g.removeChild(t0); }; });
       // carga progresiva: la sección reserva su alto y sus casillas se crean por tandas al acercarse
       { const cols = s.items.reduce((n, e) => n + Math.min(4, span(e.tileSize)), 0), rows = Math.ceil(cols / 4); g.style.minHeight = Math.floor(rows * 245 * 0.9) + 'px'; pend.set(g, { items: s.items, mk, i: 0, run: false }); secObs.observe(g); }
     }
