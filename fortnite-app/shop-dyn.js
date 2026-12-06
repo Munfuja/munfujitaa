@@ -476,11 +476,13 @@
       const scr = document.body.dataset.screen, it = ITEMS[window.curItem];
       const dyn = it && it.dyn && scr === 'detail';
       art.style.display = dyn && (!it.url || VFAIL.has(it.url)) ? 'block' : 'none';
-      if (!dyn) return;
+      if (!dyn) { const tb = document.getElementById('thumbs'); if (tb) tb.classList.remove('ds'); return; }
       const shownImg = (it.dyn.cur != null && it.dyn.feat && it.dyn.feat[it.dyn.cur]) || it.dyn.image; if (art.dataset.src !== shownImg) { art.dataset.src = shownImg; const pv = window.__tileImg && window.__tileImg[window.curItem]; if (pv) art.src = pv; else art.removeAttribute('src'); shrink(shownImg, 900).then((u) => { if (art.dataset.src === shownImg) art.src = u; }); }
       const lab = { det5: it.sub === 'BUNDLE' ? 'The price for included items is:' : 'The price is:', det9: it.sub === 'BUNDLE' ? 'VIEW BUNDLE' : it.dyn.jam ? 'PREVIEW TRACK' : 'VIEW ITEM' };
       for (const k in lab) { const el = document.querySelector('[data-t="det.' + k + '"]'); if (el && el.textContent !== lab[k]) { el.removeAttribute('data-w'); el.textContent = lab[k]; } }
+      { const tb = document.getElementById('thumbs'); if (tb) tb.classList.add('ds'); }
       document.querySelectorAll('#thumbs .tsl').forEach((el, i) => {
+        el.classList.toggle('sel', i === (it.dyn.cur || 0));
         const u = it.dyn.thumbs[i]; if (!u || i >= it.n) return;
         el.classList.toggle('cov', !!it.dyn.jam); el.dataset.k = 'dyn' + i;
         if (el.dataset.u !== u) { el.dataset.u = u; el.innerHTML = '<img src="' + u + '" alt="" draggable="false">'; }

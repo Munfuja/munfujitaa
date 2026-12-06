@@ -36,7 +36,7 @@ body[data-screen="vbucks"] #bgfx{background-image:url(assets/bg_vbucks_ext.jpg)}
 @keyframes ldrs{to{transform:rotate(360deg)}}
 .itemvid{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}#itemcv{position:absolute;left:1000px;top:0;width:921px;height:921px;z-index:1;opacity:0;transition:opacity .35s;pointer-events:none}#itemcv.on{opacity:1}.itemvid.nat{left:1000px;top:0;width:921px;height:921px;opacity:1;z-index:1;object-fit:contain;transition:opacity .35s}
 #thumbs .tsl{position:absolute;top:349px;width:109px;height:134px;border-radius:16px;background:#4662ac;overflow:hidden;z-index:1}
-#thumbs .tsl:first-child{box-shadow:0 0 0 4px #cfe8ff,0 0 0 6px rgba(20,50,110,.6)}
+#thumbs:not(.ds) .tsl:first-child,#thumbs .tsl.sel{box-shadow:0 0 0 4px #cfe8ff,0 0 0 6px rgba(20,50,110,.6)}
 #thumbs .tsl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 #thumbs .tsl.cov img{object-fit:cover}
 #thumbs .tsl.sm{width:80px;height:100px;border-radius:12px;top:366px}#thumbs .tsl.xs{width:66px;height:80px;border-radius:10px}#thumbs .tsl.sm img{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}#thumbs .tsl.pad img{inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
@@ -379,13 +379,13 @@ new MutationObserver(()=>{if(g.hidden){inp.value="";render();$("#cfm").classList
 const C=$("#cfm"),buy=$("#cfbuy"),fill=buy.querySelector("i");let tgt="",hold=0,raf=0,t0=0;const HOLD=1400;
 window.__openC=(...a)=>openC(...a);function openC(name,av){tgt=name;$("#cfav").src=av;$("#cfwho").textContent=name.toUpperCase()+" WILL RECEIVE";const it=window.__itm||{};const nn=it.n||3;$("#cfcnt").textContent=nn+(nn===1?" ITEM":" ITEMS");$("#cfname").textContent=it.title||"";
  const th=$("#cfth");th.innerHTML="";const srcs=[...document.querySelectorAll("#thumbs .tsl img")].map(i=>i.getAttribute("src"));const w=150,gap=18,tot=srcs.length*w+(srcs.length-1)*gap;srcs.forEach((sx,i)=>{const d=document.createElement("div");d.className="th";d.style.left=(1000-tot/2+i*(w+gap))+"px";d.innerHTML='<img src="'+sx+'" alt="">';th.appendChild(d)});
- $("#cfp").textContent=window.fmtN(it.price||0);$("#cferr").style.display="none";fill.style.width="0";$("#cfsend").style.display="none";$("#cfdone").style.display="none";C.classList.add("on")}
+ $("#cfp").textContent=window.fmtN(it.price||0);$("#cferr").style.display="none";fill.style.width="0";$("#cfsend").style.display="none";$("#cfdone").style.display="none";C.classList.remove("fin");C.classList.add("on")}
 function cancel(){hold=0;cancelAnimationFrame(raf);fill.style.width="0"}
 function tick(){if(!hold)return;const p=Math.min(1,(performance.now()-t0)/HOLD);fill.style.width=p*100+"%";if(p>=1){hold=0;send();return}raf=requestAnimationFrame(tick)}
 buy.addEventListener("pointerdown",e=>{e.stopPropagation();e.preventDefault();hold=1;t0=performance.now();raf=requestAnimationFrame(tick)});
 ["pointerup","pointerleave","pointercancel"].forEach(ev=>buy.addEventListener(ev,cancel));
 function send(){const it=window.__itm||{};const er=$("#cferr");if(!window.fnGifts()){er.textContent="NO GIFTS LEFT TODAY";er.style.display="block";fill.style.width="0";return}er.textContent="NOT ENOUGH V-BUCKS";if(!window.fnSpend(+String(it.price||0).replace(/\D/g,""))){$("#cferr").style.display="block";fill.style.width="0";return}window.fnGiftUse();
- $("#cfsend").style.display="block";setTimeout(()=>{$("#cfsend").style.display="none";$("#cfto").textContent=tgt.toUpperCase();$("#cfdone").style.display="block"},1700)}
+ $("#cfsend").style.display="block";setTimeout(()=>{$("#cfsend").style.display="none";$("#cfto").textContent=tgt.toUpperCase();$("#cfdone").style.display="block";C.classList.add("fin")},1700)}
 showWrap();
 
 /* envoltorio del regalo */

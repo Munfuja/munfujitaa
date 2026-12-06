@@ -6,15 +6,12 @@
   st.textContent = `
   #bbv{position:absolute;left:0;top:calc(var(--ex,0px)/-2);width:2000px;height:calc(921px + var(--ex,0px));z-index:8;overflow:hidden;pointer-events:none}
   #bbv .bp{position:absolute;left:0;top:0;width:2000px;height:100%;overflow:hidden;background:#0a1a33;visibility:hidden}
-  #bbv .ly.bgl{transform:translate(calc(var(--px,0)*-8px),calc(var(--py,0)*-6px)) scale(1.05)}
   #bbv .ly.chl{transform:translate(calc(var(--px,0)*-22px),calc(var(--py,0)*-12px)) scale(1.03);animation:bbfl 6s ease-in-out infinite}
-  #bbv .ly.lg{transform:translate(calc(var(--px,0)*-14px),calc(var(--py,0)*-8px))}
   @keyframes bbfl{50%{translate:0 -8px}}
   .screen[data-screen=shop]>.gl{background:rgba(255,255,255,.24)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
   #bbv .ly{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
   #bbv .ly.lg{left:270px;top:auto;bottom:47%;width:680px;height:205px;object-fit:contain;object-position:left bottom}
   #bbv .ly.chl{object-fit:contain;object-position:right bottom}
-  #shoprail{z-index:12!important}
   #bbv .ly.chl.tight{left:auto;right:0;top:auto;bottom:0;width:auto;height:104%;max-width:62%;object-fit:contain;object-position:right bottom}
   #bbv .bchip{top:calc((921px + var(--ex,0px))*.53 - var(--lgh,160px) - 56px)!important;white-space:nowrap;width:auto;transform:translateY(-50%) skewX(0);background:#f6ff1c;position:absolute;left:270px;top:33%;height:34px;line-height:34px;padding:0 14px;border-radius:17px;background:#f6ff1c;color:#111;font:italic 900 19px 'Archivo Black',Montserrat;transform:translateY(-50%)}
   #bbv .bchip.w{background:#fff;color:#111;font:italic 900 20px 'Archivo Black',Montserrat}
