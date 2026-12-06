@@ -47,4 +47,4 @@ jobs:
           git config user.name "shop-bot"
           git config user.email "shop-bot@users.noreply.github.com"
           git add fortnite-app/data
-          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Update Fortnite shop snapshot [skip ci]" && git push; fi
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "Update Fortnite shop snapshot [skip ci]" && for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done; fi
