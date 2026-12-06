@@ -24,7 +24,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:-apple-system,
 <canvas id="gl"></canvas><div id="ret"></div><div id="hd" style="position:fixed;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #fff;z-index:4;pointer-events:none;display:none;transition:background .1s"></div>
 <div id="start"><img id="si"><h1>Gato AR 🐾</h1><p>Apunta al piso, toca y el gato aparece parado en tu cuarto. Si giras el celular, se queda en su lugar.</p><button class="big" id="go">Empezar AR</button></div>
 <div id="top"><button class="ic" id="mode">📷</button><button class="ic" id="hgt">📏</button><button class="ic" id="rec0">🎯</button><button class="ic" id="clr">🗑️</button></div>
-<div id="tip">Toca el piso para poner al gato · luego pellízcalo con tus dedos frente a la cámara para moverlo</div>
+<div id="hbox" style="display:none;position:fixed;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 110px);z-index:6;background:#000b;border-radius:18px;padding:14px;text-align:center;font-size:14px"><div id="hl">Altura del celular sobre la superficie: 1.3 m</div><input id="hr" type="range" min="0.15" max="1.8" step="0.05" value="1.3" style="width:100%;margin-top:10px"><div style="opacity:.7;margin-top:6px;font-size:12px">Muévelo hasta que los pies del gato queden pegados a la cama/piso</div></div><div id="tip">Toca el piso para poner al gato · luego pellízcalo con tus dedos frente a la cámara para moverlo</div>
 <div id="bar"></div>
 <div id="bot"><button class="ic" id="add">➕</button><button id="shut"></button><button class="ic" id="snd">🔊</button></div>
 <div id="flash"></div>
@@ -74,7 +74,7 @@ function mkCat(p){const cv=document.createElement('canvas');cv.width=FW;cv.heigh
  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,FH/FW),new THREE.MeshBasicMaterial({map:tx,transparent:true,alphaTest:.05,side:THREE.DoubleSide}));m.geometry.translate(0,FH/FW/2,0);
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.002;
  const grp=new THREE.Group();const piv=new THREE.Group();piv.add(m);grp.add(piv);grp.add(sh);grp.position.copy(p);S.add(grp);
- const c={grp,piv,m,sh,cv,cx:cv.getContext('2d'),tx,size:BASEH,f:0,act:'baile',t0:performance.now(),flip:1,spd:1,dir:Math.random()*6.28,parts:[]};cats.push(c);sel=c;meow(1+Math.random()*.2);$('tip').textContent='Toca un gato para elegirlo · arrastra para moverlo · 2 dedos = tamaño';$('ret').style.opacity=0;return c}
+ const c={grp,piv,m,sh,cv,cx:cv.getContext('2d'),tx,size:BASEH,f:0,act:'baile',t0:performance.now(),flip:1,spd:1,dir:Math.random()*6.28,parts:[]};cats.push(c);sel=c;meow(1+Math.random()*.2);$('tip').textContent='Pellízcalo con tus dedos para agarrarlo · ábrelos para soltarlo · 📏 para calibrar';$('ret').style.opacity=0;return c}
 function pickCat(nx,ny){rc.setFromCamera({x:nx,y:ny},C);const h=rc.intersectObjects(cats.map(c=>c.m));if(h.length)return cats.find(c=>c.m==h[0].object);
  let best=null,bd=.25;for(const c of cats){const p=c.grp.position.clone().add(new THREE.Vector3(0,c.size*.8,0)).project(C);const dd=Math.hypot(p.x-nx,(p.y-ny)*innerHeight/innerWidth);if(p.z<1&&dd<bd){bd=dd;best=c}}return best}
 function clampP(p){const v=p.clone().sub(C.position);v.y=0;const L=v.length();if(L>5){v.multiplyScalar(5/L);p.set(C.position.x+v.x,0,C.position.z+v.z)}return p}
@@ -101,7 +101,9 @@ $('add').onclick=()=>{const p=floorAt(0,0);if(p)mkCat(p);else $('tip').textConte
 $('clr').onclick=()=>{cats.forEach(c=>S.remove(c.grp));cats=[];sel=null;$('ret').style.opacity=1};
 $('rec0').onclick=()=>{// recentrar: gira el mundo para que los gatos queden enfrente
  if(!cats.length)return;const f=new THREE.Vector3(0,0,-1).applyQuaternion(C.quaternion);f.y=0;f.normalize();const c=sel||cats[0];const d=Math.max(1,new THREE.Vector2(c.grp.position.x,c.grp.position.z).length());const tgt=f.multiplyScalar(d);const off=tgt.clone().sub(new THREE.Vector3(c.grp.position.x,0,c.grp.position.z));cats.forEach(z=>z.grp.position.add(off))};
-$('hgt').onclick=()=>{camH=camH>1.2?.9:camH>.8?.5:1.5;C.position.y=camH;$('tip').textContent=`Altura del celular: ${camH} m (${camH>1.2?'parado':camH>.8?'sentado':'en el piso'})`};
+$('hgt').onclick=()=>{const b=$('hbox');b.style.display=b.style.display=='none'?'block':'none'};
+$('hr').oninput=e=>{const n=+e.target.value,k=n/camH;// mantiene a los gatos en el mismo lugar de la pantalla
+ cats.forEach(c=>{c.grp.position.x=C.position.x+(c.grp.position.x-C.position.x)*k;c.grp.position.z=C.position.z+(c.grp.position.z-C.position.z)*k;c.size*=k});camH=n;C.position.y=n;$('hl').textContent=`Altura del celular sobre la superficie: ${n.toFixed(2)} m`};
 // ---- touch
 const tp={};let g=null,moved=false;const N=(x,y)=>[x/innerWidth*2-1,-(y/innerHeight)*2+1];
 $('gl').addEventListener('pointerdown',e=>{tp[e.pointerId]={x:e.clientX,y:e.clientY};const ids=Object.keys(tp);moved=false;
@@ -126,10 +128,10 @@ function handStep(now){const v=$('cam'),hd=$('hd');if(!HL||!v.videoWidth||v.curr
  const on=pinchOn?d<.55:d<.35;pinchOn=on;
  const [sx,sy]=v2s((t.x+i.x)/2,(t.y+i.y)/2);hd.style.display='block';hd.style.left=sx+'px';hd.style.top=sy+'px';hd.style.background=on?'#ff6bcbcc':'transparent';
  const [nx,ny]=N(sx,sy);
- if(on&&!hg){const c=pickCat(nx,ny);if(c){sel=c;const fp=floorAt(nx,ny);hg={c,off:fp?c.grp.position.clone().sub(fp):new THREE.Vector3(),was:c.act,lift:0};if(c.act=='caminar')c.act='baile';meow(1.2)}}
- else if(on&&hg){const p=floorAt(nx,ny);if(p){const tg=clampP(p.add(hg.off));hg.c.grp.position.lerp(tg,.5)}hg.c.lifted=true}
+ if(on&&!hg){const c=pickCat(nx,ny)||sel||cats[cats.length-1];if(c){sel=c;hg={c,was:c.act,dist:Math.max(.5,c.grp.position.distanceTo(C.position))};if(c.act=='caminar')c.act='baile';c.held=true;c.vy=0;meow(1.2)}}
+ else if(on&&hg){rc.setFromCamera({x:nx,y:ny},C);const tg=rc.ray.at(hg.dist,new THREE.Vector3());tg.y-=hg.c.size*.88;hg.c.grp.position.lerp(tg,.6)}
  else if(!on&&hg)release()}
-function release(){hg.c.lifted=false;hg.c.act=hg.was;hg=null;tone(400,200,.12)}
+function release(){hg.c.held=false;hg.c.vy=0;hg.c.act=hg.was;hg=null;tone(400,200,.12)}
 // ---- loop
 let last=performance.now();const tmp=new THREE.Vector3();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;gyro();
@@ -147,7 +149,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;gyro();
   if(a=='caminar'){c.dir+=(Math.random()-.5)*dt*2;c.grp.position.x+=Math.cos(c.dir)*dt*.35*c.spd;c.grp.position.z+=Math.sin(c.dir)*dt*.35*c.spd;oy=Math.abs(Math.sin(t*10))*s*.04;rz=Math.sin(t*10)*.05;
    const d=new THREE.Vector2(c.grp.position.x-C.position.x,c.grp.position.z-C.position.z).length();if(d>4||d<.6)c.dir+=Math.PI*dt*3}
   if(a=='seguir'){tmp.set(0,0,-1).applyQuaternion(C.quaternion);tmp.y=0;tmp.normalize().multiplyScalar(1.2).add(C.position);tmp.y=0;const dv=tmp.sub(c.grp.position);dv.y=0;const L=dv.length();if(L>.1){dv.multiplyScalar(Math.min(1,dt*1.8*c.spd));c.grp.position.add(dv);oy=Math.abs(Math.sin(t*12))*s*.05}}
-  if(c.lifted){oy+=s*.15+Math.sin(t*20)*s*.01;rz+=Math.sin(t*6)*.08}
+  if(c.held){rz+=Math.sin(t*5)*.12;c.sh.visible=false}else{c.sh.visible=true;if(c.grp.position.y>0){c.vy-=dt*9.8;c.grp.position.y=Math.max(0,c.grp.position.y+c.vy*dt);if(c.grp.position.y==0){tone(200,80,.15,'sine',.3);c.vy=0}}else if(c.grp.position.y<0)c.grp.position.y=0}
   if(play)c.f=(c.f+dt*15*c.spd)%imgs.length;
   // draw frame
   const g2=c.cx;g2.clearRect(0,0,FW,FH);g2.filter=hue!=null?`hue-rotate(${hue}deg) saturate(1.8)`:'none';g2.drawImage(imgs[Math.floor(c.f)],0,0);c.tx.needsUpdate=true;
