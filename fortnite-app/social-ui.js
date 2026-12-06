@@ -100,7 +100,7 @@
   #socn::before{content:'';width:24px;height:22px;background:currentColor;-webkit-mask:url(assets/soc/people.webp) center/contain no-repeat;mask:url(assets/soc/people.webp) center/contain no-repeat}
   #socn::after{content:'';width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translate(-3px,-3px)}
   #pg-add .pl{padding:12px 12px;gap:18px}
-  #pg-add .pl .av{width:66px;height:66px;background-image:radial-gradient(circle at 50% 38%,#5b4c68 0 19%,transparent 20%),radial-gradient(ellipse at 50% 108%,#5b4c68 0 44%,transparent 45%)!important;background-color:#3b2c48;background-size:100% 100%!important}
+  #pg-add .pl .av{width:66px;height:66px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23585858'/><g fill='%23343434'><ellipse cx='52' cy='27' rx='15' ry='22'/><path d='M0 66C18 58 34 52 40 44L44 38H64C66 50 76 58 100 74V100H0Z'/></g></svg>") center/cover no-repeat!important}
   #pg-add .pl b{font-size:25px}
   #pg-add .padd{height:56px;padding:0 16px;border-radius:12px;color:#d9cfe3;gap:8px}
   #soctoast{background:linear-gradient(100deg,#fff 0,#fff 44%,#e8fbe9 66%,#d3f6d8)}
