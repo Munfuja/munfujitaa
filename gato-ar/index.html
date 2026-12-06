@@ -21,10 +21,10 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:-apple-system,
 #prev img,#prev video{max-width:100%;max-height:72vh;border-radius:16px}#prev .row{display:flex;gap:12px}
 </style></head><body>
 <video id="cam" playsinline muted autoplay></video>
-<canvas id="gl"></canvas><div id="ret"></div>
+<canvas id="gl"></canvas><div id="ret"></div><div id="hd" style="position:fixed;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #fff;z-index:4;pointer-events:none;display:none;transition:background .1s"></div>
 <div id="start"><img id="si"><h1>Gato AR 🐾</h1><p>Apunta al piso, toca y el gato aparece parado en tu cuarto. Si giras el celular, se queda en su lugar.</p><button class="big" id="go">Empezar AR</button></div>
 <div id="top"><button class="ic" id="mode">📷</button><button class="ic" id="hgt">📏</button><button class="ic" id="rec0">🎯</button><button class="ic" id="clr">🗑️</button></div>
-<div id="tip">Apunta al piso y toca para poner al gato</div>
+<div id="tip">Toca el piso para poner al gato · luego pellízcalo con tus dedos frente a la cámara para moverlo</div>
 <div id="bar"></div>
 <div id="bot"><button class="ic" id="add">➕</button><button id="shut"></button><button class="ic" id="snd">🔊</button></div>
 <div id="flash"></div>
@@ -112,6 +112,24 @@ $('gl').addEventListener('pointermove',e=>{if(!tp[e.pointerId])return;tp[e.point
  else if(g.c&&!g.two&&Math.hypot(e.clientX-g.sx,e.clientY-g.sy)>8){moved=true;const p=floorAt(...N(e.clientX,e.clientY));if(p){g.p0=g.p0||g.c.grp.position.clone();g.c.grp.position.copy(clampP(p.add(g.off)))}}});
 function up(e){const w=g;delete tp[e.pointerId];if(!Object.keys(tp).length){if(w&&w.c&&w.wasAct)w.c.act=w.wasAct;if(w&&!w.two&&!moved){if(w.c){meow(1+Math.random()*.3);burst(w.c,['💖'],4)}else{const p=floorAt(...N(e.clientX,e.clientY));if(p)mkCat(p);else $('tip').textContent='Apunta más hacia el piso'}}g=null}}
 $('gl').addEventListener('pointerup',up);$('gl').addEventListener('pointercancel',up);
+// ---- manos (pellizcar con los dedos reales)
+let HL=null,hg=null,lastVT=-1,pinchOn=false;
+(async()=>{try{const v=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+ const fs=await v.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+ const mk=d=>v.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:d},runningMode:'VIDEO',numHands:1});
+ try{HL=await mk('GPU')}catch(e){HL=await mk('CPU')}}catch(e){console.log('manos',e)}})();
+function v2s(lx,ly){const v=$('cam'),k=Math.max(innerWidth/v.videoWidth,innerHeight/v.videoHeight);return[(innerWidth-v.videoWidth*k)/2+lx*v.videoWidth*k,(innerHeight-v.videoHeight*k)/2+ly*v.videoHeight*k]}
+function handStep(now){const v=$('cam'),hd=$('hd');if(!HL||!v.videoWidth||v.currentTime==lastVT)return;lastVT=v.currentTime;
+ let r;try{r=HL.detectForVideo(v,now)}catch(e){return}
+ const L=r.landmarks&&r.landmarks[0];if(!L){hd.style.display='none';if(hg)release();return}
+ const t=L[4],i=L[8],w=L[0],m=L[9];const hs=Math.hypot(w.x-m.x,w.y-m.y)||.1;const d=Math.hypot(t.x-i.x,t.y-i.y)/hs;
+ const on=pinchOn?d<.55:d<.35;pinchOn=on;
+ const [sx,sy]=v2s((t.x+i.x)/2,(t.y+i.y)/2);hd.style.display='block';hd.style.left=sx+'px';hd.style.top=sy+'px';hd.style.background=on?'#ff6bcbcc':'transparent';
+ const [nx,ny]=N(sx,sy);
+ if(on&&!hg){const c=pickCat(nx,ny);if(c){sel=c;const fp=floorAt(nx,ny);hg={c,off:fp?c.grp.position.clone().sub(fp):new THREE.Vector3(),was:c.act,lift:0};if(c.act=='caminar')c.act='baile';meow(1.2)}}
+ else if(on&&hg){const p=floorAt(nx,ny);if(p){const tg=clampP(p.add(hg.off));hg.c.grp.position.lerp(tg,.5)}hg.c.lifted=true}
+ else if(!on&&hg)release()}
+function release(){hg.c.lifted=false;hg.c.act=hg.was;hg=null;tone(400,200,.12)}
 // ---- loop
 let last=performance.now();const tmp=new THREE.Vector3();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;gyro();
@@ -129,6 +147,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;gyro();
   if(a=='caminar'){c.dir+=(Math.random()-.5)*dt*2;c.grp.position.x+=Math.cos(c.dir)*dt*.35*c.spd;c.grp.position.z+=Math.sin(c.dir)*dt*.35*c.spd;oy=Math.abs(Math.sin(t*10))*s*.04;rz=Math.sin(t*10)*.05;
    const d=new THREE.Vector2(c.grp.position.x-C.position.x,c.grp.position.z-C.position.z).length();if(d>4||d<.6)c.dir+=Math.PI*dt*3}
   if(a=='seguir'){tmp.set(0,0,-1).applyQuaternion(C.quaternion);tmp.y=0;tmp.normalize().multiplyScalar(1.2).add(C.position);tmp.y=0;const dv=tmp.sub(c.grp.position);dv.y=0;const L=dv.length();if(L>.1){dv.multiplyScalar(Math.min(1,dt*1.8*c.spd));c.grp.position.add(dv);oy=Math.abs(Math.sin(t*12))*s*.05}}
+  if(c.lifted){oy+=s*.15+Math.sin(t*20)*s*.01;rz+=Math.sin(t*6)*.08}
   if(play)c.f=(c.f+dt*15*c.spd)%imgs.length;
   // draw frame
   const g2=c.cx;g2.clearRect(0,0,FW,FH);g2.filter=hue!=null?`hue-rotate(${hue}deg) saturate(1.8)`:'none';g2.drawImage(imgs[Math.floor(c.f)],0,0);c.tx.needsUpdate=true;
@@ -137,7 +156,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;gyro();
   c.piv.position.y=oy;c.piv.rotation.set(0,ry,rz);c.piv.scale.set(s*sx*c.flip,s*sy,s);c.m.material.opacity=op;
   const shs=s*.55*Math.max(.35,1-oy/(s*1.2));c.sh.scale.set(shs,shs*.6,1);c.sh.material.opacity=op*Math.max(.3,1-oy/s)}
  parts=parts.filter(p=>{const u=p.userData;u.l-=dt*(u.slow?.35:.9);if(!u.slow)u.v.y-=dt*4;p.position.addScaledVector(u.v,dt*(u.slow?.3:1));p.material.opacity=Math.max(0,u.l);if(u.l<=0){S.remove(p);return false}return true});
- R.render(S,C);if(recCtx)comp(recCtx);requestAnimationFrame(loop)}
+ handStep(now);R.render(S,C);if(recCtx)comp(recCtx);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 // ---- foto / video (compone cámara + 3D)
 const out=document.createElement('canvas');let recCtx=null,rec=null,vmode=false,blob;
