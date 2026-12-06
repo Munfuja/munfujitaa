@@ -78,6 +78,88 @@ html,body{height:100%;background:#050a24;overflow:hidden;font-family:Montserrat,
 #crew .cd .pill{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);display:flex;gap:10px;white-space:nowrap}
 #crew .cd .pill i{font-style:normal;background:rgba(15,10,50,.8);border-radius:20px;padding:10px 18px;font:600 20px Montserrat}
 #crew .fine{position:absolute;left:84px;top:1040px;width:1200px;font:500 17.5px/1.35 Montserrat;color:#e1d6ff}
+
+/* detalle / regalo / confirmar */
+body[data-s="detail"] #nav,body[data-s="gifting"] #nav,body[data-s="confirm"] #nav,body[data-s="detail"] #me,body[data-s="gifting"] #me,body[data-s="confirm"] #me,body[data-s="detail"] #chatb,body[data-s="gifting"] #chatb,body[data-s="confirm"] #chatb{display:none}
+.bg.detail{background:radial-gradient(ellipse at 70% 60%,#ffd24a,#e8780f 35%,#a31c05 60%,#3a0a02)}
+.bg.detail::after{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 72% 62%,rgba(255,200,60,.22) 0 6deg,transparent 6deg 16deg);mix-blend-mode:screen}
+.bg.gifting{background:linear-gradient(100deg,#0a4fd6 0,#0a56dc 38%,#0b8fe0 39%,#12a0ee 70%,#35b6f5)}
+.bg.confirm{background:linear-gradient(#030a2a,#06124a 38%,#0a1c8a 60%,#030a30)}
+.acc{position:absolute;right:24px;top:30px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font:800 22px Montserrat}
+.acc .v{display:flex;align-items:center;gap:8px;font:900 24px Montserrat}
+.acc .v i,.vi{font-style:normal;display:inline-flex;width:28px;height:28px;border-radius:50%;background:radial-gradient(#fff,#b9c9e8);color:#55658a;align-items:center;justify-content:center;font:900 17px Montserrat}
+.acc .a{position:absolute;right:80px;top:10px;width:1px}
+.vbx{position:absolute;right:24px;top:24px;height:48px;padding:0 18px;background:#0a2fe0;border:3px solid #1a49ff;display:flex;align-items:center;gap:10px;font:900 26px Montserrat;z-index:5}
+#detail .it{position:absolute;left:88px;top:78px;font:800 italic 20px Montserrat;color:#ffe0b0;opacity:.85}
+#detail h1{position:absolute;left:80px;top:100px;font:900 italic 52px Montserrat;letter-spacing:-.01em;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+#detail .hero{position:absolute;right:340px;bottom:90px;height:1000px;object-fit:contain;filter:drop-shadow(0 20px 20px rgba(0,0,0,.35))}
+.ths{position:absolute;left:80px;display:flex;gap:16px}
+.ths i{width:88px;height:112px;border-radius:12px;background:#d8a07a center/cover;display:block;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+#detail .pr{position:absolute;left:80px;top:786px;font:500 21px Montserrat}
+#detail .am{position:absolute;left:80px;top:818px;font:900 italic 36px Montserrat;display:flex;align-items:center;gap:8px}
+.btn{position:absolute;height:56px;border-radius:12px;font:900 25px/56px Montserrat;text-align:center;cursor:pointer;transition:transform .12s,filter .12s;color:#111}
+.btn:hover{transform:scale(1.03);filter:brightness(1.08)}.btn.y{background:#f8ff1e}.btn.p{background:#ffd9c0}
+.btn.k{background:#e8c27a}.btn.b{background:#d7b878;color:#4a3414;font-size:23px}
+.back{position:absolute;right:76px;bottom:34px;width:160px;height:48px;border-radius:12px;font:900 22px/48px Montserrat;text-align:center;cursor:pointer;background:#ffd9c0;color:#2a1a08}
+.back b{display:inline-block;background:#222;color:#fff;border-radius:5px;font:900 12px/18px Montserrat;padding:0 5px;margin-right:8px;vertical-align:middle}
+.sm{position:absolute;left:80px;top:1070px;width:620px;font:500 17px/1.3 Montserrat;color:#ffe9c9}
+/* gifting */
+#gifting h1{position:absolute;left:54px;top:70px;font:900 italic 64px/1 Montserrat;letter-spacing:-.02em}
+#gifting .dg{position:absolute;left:54px;top:146px;font:900 italic 29px Montserrat;color:#d9e8ff}
+#gifting .tb{position:absolute;left:54px;top:194px;display:flex;gap:2px;align-items:center}
+#gifting .tb i{width:70px;height:64px;background:#0a8ee8;border:3px solid #7fd4ff;display:flex;align-items:center;justify-content:center;font:900 34px Montserrat;font-style:normal}
+#gifting .tb i+i{background:#1a5ad8;border-color:#1a5ad8;opacity:.9}#gifting .tb b{font:900 italic 36px Montserrat;margin-left:30px}
+#gifting .sr{position:absolute;left:62px;top:278px;width:624px;height:62px;display:flex;background:#0b5bdc}
+#gifting .sr input{flex:1;background:#0a2a7c;border:3px solid #0b3ac0;color:#fff;font:900 italic 22px Montserrat;padding:0 14px}
+#gifting .sr input::placeholder{color:#2a6cd0}
+#gifting .sr div{width:98px;display:flex;align-items:center;justify-content:center;font-size:30px}
+#gifting .ls{position:absolute;left:54px;top:362px;width:640px;height:756px;overflow-y:auto;scrollbar-width:none}
+#gifting .ls::-webkit-scrollbar{display:none}
+#gifting .fr{position:relative;margin-left:8px;height:86px;margin-bottom:10px;display:flex;cursor:pointer;transition:margin .1s,background .1s}
+#gifting .fr .av{width:86px;height:86px;background:#1a3a8a center/cover;flex:none}
+#gifting .fr .bd{flex:1;background:#1066e0;margin-left:0}
+#gifting .fr b{display:block;height:48px;line-height:46px;padding-left:10px;font:900 25px Montserrat}
+#gifting .fr span{display:flex;height:38px;align-items:center;justify-content:space-between;padding:0 10px;background:#0b3d90;font:900 italic 21px Montserrat;color:#bfd4ff}
+#gifting .fr span em{font-style:normal;display:flex;align-items:center;gap:8px}
+#gifting .fr:hover{margin-left:0}#gifting .fr:hover .av{width:96px;height:94px;margin-top:-4px}
+#gifting .fr:hover .bd{background:#fff;color:#0a2a7c}#gifting .fr:hover b{color:#0a2a7c}#gifting .fr:hover span{background:#b8f5ee;color:#0a2a7c}
+#gifting .nm{position:absolute;left:814px;top:194px;font:900 31px Montserrat}#gifting .ow{position:absolute;left:814px;top:234px;font:900 italic 20px Montserrat}
+#gifting .pc{position:absolute;left:814px;top:268px;font:900 31px Montserrat;display:flex;align-items:center;gap:6px}
+#gifting .pc .vi{width:44px;height:44px;font-size:26px}
+#gifting .ths{left:810px;top:366px}#gifting .ths i{width:106px;height:136px;border-radius:0}
+#gifting .fig{position:absolute;right:120px;top:90px;height:900px}
+#gifting .cap{position:absolute;right:62px;top:850px;text-align:right}
+#gifting .cap small{display:block;font:700 22px Montserrat}#gifting .cap em{display:block;font:900 italic 19px Montserrat;color:#7fd4ff;font-style:italic}
+#gifting .cap b{display:block;font:900 italic 42px Montserrat;margin-top:-4px}
+#gifting .gp{right:206px;bottom:34px;width:250px}
+#gifting .back{width:162px}
+/* confirmar */
+#confirm .hd{position:absolute;left:100px;top:100px;display:flex;align-items:center;gap:14px}
+#confirm .hd h2{font:900 italic 46px Montserrat;line-height:.95}#confirm .hd h3{font:900 italic 27px Montserrat;color:#35e0ff;line-height:1}
+#confirm .hd svg{margin-right:6px}
+#confirm .rc{position:absolute;left:0;right:0;top:252px;display:flex;justify-content:center;gap:28px;align-items:center}
+#confirm .rc .av{width:114px;height:114px;background:#4a1a2a center/cover}
+#confirm .rc h4{font:900 italic 38px Montserrat}#confirm .rc h5{font:900 italic 88px/.9 Montserrat;letter-spacing:-.02em;margin-top:-6px}
+#confirm .band{position:absolute;left:0;right:0;top:416px;height:420px;background:linear-gradient(#0a1c8f,#061070);border-bottom:6px solid #0a35d0}
+#confirm .nm2{position:absolute;left:0;right:0;top:450px;text-align:center;font:900 italic 44px Montserrat;color:#4fa6ff}
+#confirm .ths{left:50%;top:526px;transform:translateX(-50%);gap:16px}#confirm .ths i{width:128px;height:160px;border-radius:0}
+#confirm .buy{position:absolute;left:768px;top:756px;width:384px;height:144px;background:linear-gradient(135deg,#3ec6c6,#60d0d8);padding-top:20px;text-align:center;cursor:pointer}
+#confirm .buy:hover{filter:brightness(1.08)}
+#confirm .buy .p{display:flex;justify-content:center;align-items:center;gap:8px;font:900 30px Montserrat;color:#fff}
+#confirm .buy .b2{position:absolute;left:8px;right:8px;bottom:20px;height:48px;background:#fff;color:#0a1450;font:900 28px/48px Montserrat}
+#confirm .fp{position:absolute;left:0;right:0;top:940px;text-align:center;font:700 italic 18px Montserrat;color:#cfe0ff}
+#confirm .back{background:#1155ff;color:#fff}
+#toast{position:absolute;left:50%;top:120px;transform:translateX(-50%);background:#0b1f66;border:3px solid #35e0ff;border-radius:12px;padding:14px 26px;font:900 24px Montserrat;display:none;z-index:50}
+
+
+/* transiciones como en el juego */
+#nav .tn{position:relative;transition:background .15s,box-shadow .15s}
+#nav .tn:not(.cur):hover{box-shadow:inset 0 0 0 3px rgba(255,255,255,.9);background:rgba(255,255,255,.08)}
+.screen.on>*{animation:fi .35s both}
+#crew.on .cards,#crew.on .tier,#crew.on .fine{animation:rise .55s cubic-bezier(.2,.9,.3,1) both}
+#crew.on .tier:nth-of-type(1){animation-delay:.05s}#crew.on .cards{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+#crew .cd{transition:transform .15s,box-shadow .15s,background .15s}
 /* panel mod */
 #modp{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:99}
 #modp.on{display:flex}#modp .c{width:420px;background:#12206b;border-radius:16px;padding:22px;box-shadow:0 20px 60px #000a}
@@ -128,6 +210,49 @@ html,body{height:100%;background:#050a24;overflow:hidden;font-family:Montserrat,
   <div class="fine">Content subject to change. Auto-renews each month until cancelled. Cancel anytime, effective at end of billing cycle. V-Bucks benefit tier resets to Core upon cancellation and re-enrollment. Ability to claim premium rewards from the Battle Pass during active subscription. Terms apply; see https://fn.gg/crewterms for details</div>
  </section>
 
+
+ <section class="screen" id="detail">
+  <div class="acc"><div class="v"><span class="vi">V</span><span data-vb>200</span></div><span data-nm>CarlitosTM11</span></div>
+  <div class="it" id="dkind">OUTFIT &amp; BONUS</div><h1 id="dname">SCOTT PILGRIM</h1>
+  <img class="hero" id="dhero" alt="">
+  <div class="ths" id="dths" style="top:632px"></div>
+  <div class="pr">The price for included items is:</div>
+  <div class="am"><span class="vi" style="width:34px;height:34px">V</span><span id="dprice">1,500</span></div>
+  <div class="btn y" id="dbuy" style="left:80px;top:886px;width:373px">GET V-BUCKS</div>
+  <div class="btn p" id="dgift" style="left:477px;top:886px;width:123px">GIFT</div>
+  <div class="btn p" style="left:624px;top:886px;width:56px">&#128077;</div>
+  <div class="btn p" style="left:80px;top:958px;width:600px;height:48px;line-height:48px;font-size:23px">VIEW BUNDLE</div>
+  <div style="position:absolute;left:80px;top:1008px;width:600px;text-align:center;font:500 21px Montserrat">Part of the <b>Scott Pilgrim Bundle</b></div>
+  <div class="sm">This item will be removed from the Item Shop on Dec 8, 2026 at 5:59 PM your local time (GMT-6).</div>
+  <div class="back" data-go="lobby"><b>ESC</b>BACK</div>
+ </section>
+
+ <section class="screen" id="gifting">
+  <h1>GIFTING</h1><div class="dg"><span id="gleft">5</span> / 5 DAILY GIFTS LEFT</div>
+  <div class="tb"><i>&infin;</i><i>&#9786;</i><b>ALL</b></div>
+  <div class="sr"><input placeholder="ENTER DISPLAY NAME" id="gq" autocomplete="off" spellcheck="false"><div>&#128269;</div></div>
+  <div class="ls" id="gls"></div>
+  <div class="vbx"><span class="vi" style="width:34px;height:34px">V</span><span data-vb>200</span></div>
+  <div class="nm" id="gnm">SCOTT PILGRIM</div><div class="ow">0/2 ITEMS OWNED</div>
+  <div class="pc"><span class="vi">V</span><span id="gpr">1,500</span></div>
+  <div class="ths" id="gths"></div>
+  <img class="fig" id="gfig" alt="">
+  <div class="cap"><small>1 of 2</small><em style="color:#35c8ff">OUTFIT</em><b id="gcn">SCOTT PILGRIM</b><em>Rating: Awesome.</em></div>
+  <div class="btn k gp" style="left:1462px;top:1068px;width:250px;height:48px;line-height:48px;font-size:22px">GIFTING POLICY</div>
+  <div class="back" data-go="detail" style="background:#e8c27a"><b>ESC</b>BACK</div>
+ </section>
+
+ <section class="screen" id="confirm">
+  <div class="vbx"><span class="vi" style="width:34px;height:34px">V</span><span data-vb>200</span></div>
+  <div style="position:absolute;right:30px;top:76px;font:900 26px Montserrat" data-nm>CarlitosTM11</div>
+  <div class="hd"><svg width="94" height="82" viewBox="0 0 94 82" fill="#fff"><path d="M4 22l36-18 10 22L14 44zM44 32l30-8 8 24-30 12zM16 52l30-10 6 26-30 8z"/></svg><div><h2>CONFIRM PURCHASE</h2><h3>GIFTING</h3></div></div>
+  <div class="rc"><div class="av" id="cav"></div><div><h4 id="cwho">FRIEND WILL RECEIVE</h4><h5 id="cn">3/3 ITEMS</h5></div></div>
+  <div class="band"></div><div class="nm2" id="cname">Scott Pilgrim</div><div class="ths" id="cths"></div>
+  <div class="buy" id="cbuy"><div class="p"><span class="vi" style="width:44px;height:44px">V</span><span id="cpr">1,500</span></div><div class="b2" id="cbt">GET V-BUCKS</div></div>
+  <div class="fp">Gifts purchased are not refundable. For more info visit fn.gg/giftingpolicy</div>
+  <div class="back" data-go="gifting"><b>ESC</b>BACK</div>
+ </section>
+ <div id="toast"></div>
  <div id="chatb">▣ CHAT</div>
 </div>
 
@@ -147,7 +272,7 @@ addEventListener('resize',fit);fit();
 const KEY='fn_pc',DEF={name:'CarlitosTM11',vb:'200',lv:'1',il:'0',el:'0'};
 let M;try{M=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){M=Object.assign({},DEF)}
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
-const tabs=[['PLAY','lobby'],['SEASON','season'],['SHOP',''],['LOCKER',''],['PASSES',''],['CREW','crew'],['QUESTS',''],['COMPETE',''],['CAREER','']];
+const tabs=[['PLAY','lobby'],['SEASON','season'],['SHOP','detail'],['LOCKER',''],['PASSES',''],['CREW','crew'],['QUESTS',''],['COMPETE',''],['CAREER','']];
 const dots={LOCKER:1,CAREER:1};
 let cur='lobby';
 function draw(){
@@ -159,14 +284,15 @@ function draw(){
 function go(s){
  if(!s)return;cur=s;
  document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id===s));
- document.getElementById('bg').className='bg '+s;draw();
+ document.getElementById('bg').className='bg '+s;document.body.dataset.s=s;draw();
 }
 document.getElementById('nav').addEventListener('click',e=>{const t=e.target.closest('.tn');if(t)go(t.dataset.go)});
 function apply(){
  document.getElementById('pname').textContent=M.name;document.getElementById('lvl').textContent=M.lv;
- document.getElementById('ilv').textContent=fmt(M.il);document.getElementById('elim').textContent=fmt(M.el);draw();
+ document.querySelectorAll('[data-vb]').forEach(e=>e.textContent=fmt(M.vb));document.querySelectorAll('[data-nm]').forEach(e=>e.textContent=M.name);document.getElementById('ilv').textContent=fmt(M.il);document.getElementById('elim').textContent=fmt(M.el);draw();
 }
 const P=document.getElementById('modp'),F={mn:'name',mv:'vb',ml:'lv',mi:'il',me2:'el'};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}}
 document.getElementById('me').onclick=()=>{for(const k in F)document.getElementById(k).value=M[F[k]];P.classList.add('on')};
 document.getElementById('mc').onclick=()=>P.classList.remove('on');
 document.getElementById('ms').onclick=()=>{
@@ -174,6 +300,30 @@ document.getElementById('ms').onclick=()=>{
  for(const k of ['mv','ml','mi','me2'])M[F[k]]=(document.getElementById(k).value.replace(/\D/g,'')||'0').slice(0,9);
  try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}apply();P.classList.remove('on')};
 const ps=document.getElementById('pst');document.getElementById('lobby').addEventListener('click',()=>{ps.textContent=ps.textContent==='Ready'?'Not Ready':'Ready'});
-apply();go('lobby');
+
+// ---- detalle / regalo / confirmar ----
+const FR=['ELpiruloxd','Angelito_karane','iann !','Pastelitoo05','lobozyx','tutocacurri','RAFITAXPV','HenryRubio09'];
+let ITEM={name:'SCOTT PILGRIM',price:1500,kind:'OUTFIT & BONUS',full:'',icon:''};
+fetch('../data/outfits.json').then(r=>r.json()).then(o=>{const f=o.find(x=>/scott pilgrim/i.test(x.name))||o.find(x=>x.full)||o[0];ITEM.full=f.full||f.icon;ITEM.icon=f.icon;ITEM.name=f.name.toUpperCase();paintItem()}).catch(()=>{});
+const q=id=>document.getElementById(id),pr=n=>fmt(n);
+function ths(el,n){el.innerHTML=Array.from({length:n},()=>'<i style="background-image:url('+ITEM.icon+')"></i>').join('')}
+function paintItem(){q('dname').textContent=ITEM.name;q('dhero').src=ITEM.full;q('gfig').src=ITEM.full;q('gnm').textContent=ITEM.name;q('gcn').textContent=ITEM.name;
+ q('dprice').textContent=q('gpr').textContent=q('cpr').textContent=pr(ITEM.price);q('cname').textContent=ITEM.name.replace(/\b(\w)(\w*)/g,(m,a,b)=>a+b.toLowerCase());
+ ths(q('dths'),2);ths(q('gths'),2);ths(q('cths'),3);
+ q('dbuy').textContent=(+M.vb>=ITEM.price)?'PURCHASE':'GET V-BUCKS'}
+function paintFriends(){const f=q('gq').value.trim().toLowerCase();
+ q('gls').innerHTML=FR.filter(n=>n.toLowerCase().includes(f)).map((n,i)=>'<div class="fr" data-n="'+n+'"><div class="av" style="background-image:url(../assets/pa'+(i*2%14)+'.webp)"></div><div class="bd"><b>'+n+'</b><span>0/2 ITEMS OWNED<em>'+pr(ITEM.price)+' <span class="vi" style="width:30px;height:30px;background:none;color:#8aa0d0;border:2px solid #8aa0d0">V</span></em></span></div></div>').join('')}
+q('gq').addEventListener('input',paintFriends);
+function toast(t){const e=q('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)}
+let TO='';
+q('gls').addEventListener('click',e=>{const f=e.target.closest('.fr');if(!f)return;TO=f.dataset.n;
+ q('cwho').textContent=TO.toUpperCase()+' WILL RECEIVE';q('cn').textContent='3/3 ITEMS';q('cav').style.backgroundImage=f.querySelector('.av').style.backgroundImage;
+ q('cbt').textContent=(+M.vb>=ITEM.price)?'CONFIRM':'GET V-BUCKS';go('confirm')});
+q('dgift').onclick=()=>{paintFriends();go('gifting')};
+q('dbuy').onclick=()=>{if(+M.vb>=ITEM.price){M.vb=String(+M.vb-ITEM.price);save();apply();toast('PURCHASED')}else toast('NOT ENOUGH V-BUCKS')};
+q('cbuy').onclick=()=>{if(+M.vb>=ITEM.price){M.vb=String(+M.vb-ITEM.price);save();apply();toast('GIFT SENT TO '+TO.toUpperCase());go('detail')}else toast('NOT ENOUGH V-BUCKS')};
+document.addEventListener('click',e=>{const b=e.target.closest('.back[data-go]');if(b)go(b.dataset.go)});
+
+paintItem();paintFriends();apply();go('lobby');
 })();
 </script></body></html>
