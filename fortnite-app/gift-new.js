@@ -4,9 +4,10 @@ const $=s=>document.querySelector(s),g=$('.screen[data-screen="gift"]');if(!g)re
 const K=.808; // captura 1918x1140 -> escenario 921 de alto
 const st=document.createElement('style');st.textContent=`
 .screen[data-screen=gift]>.full{content:url(assets/new/bg_blue.jpg);object-fit:cover;object-position:center}
+.screen[data-screen=gift]>.full{position:absolute!important;left:0!important;top:calc(var(--ex,0px)/-2)!important;width:2000px!important;height:calc(921px + var(--ex,0px))!important}.screen[data-screen=gift]::before,.screen[data-screen=gift]::after{display:none!important}
 .gbg{position:absolute;pointer-events:none;z-index:0}
-.gbg.v{inset:0;background:radial-gradient(ellipse 70% 60% at 100% 0%,rgba(0,22,80,.62),rgba(0,22,80,0) 70%),radial-gradient(ellipse 55% 30% at 78% 100%,rgba(150,215,255,.38),rgba(150,215,255,0) 70%)}
-.gbg.p{left:0;top:0;width:622px;height:100%;clip-path:polygon(0 0,100% 0,94.5% 100%,0 100%);background:linear-gradient(100deg,#0a4fc2 0%,#1465d4 55%,#1a6fdc 100%);box-shadow:inset -40px 0 60px -30px rgba(0,30,110,.35)}
+.gbg.v{inset:auto;left:0;top:calc(var(--ex,0px)/-2);width:2000px;height:calc(921px + var(--ex,0px));background:radial-gradient(ellipse 70% 60% at 100% 0%,rgba(0,22,80,.62),rgba(0,22,80,0) 70%),radial-gradient(ellipse 55% 30% at 78% 100%,rgba(150,215,255,.38),rgba(150,215,255,0) 70%)}
+.gbg.p{left:0;top:calc(var(--ex,0px)/-2);width:622px;height:calc(921px + var(--ex,0px));clip-path:polygon(0 0,100% 0,94.5% 100%,0 100%);background:linear-gradient(100deg,#0a4fc2 0%,#1465d4 55%,#1a6fdc 100%);box-shadow:inset -40px 0 60px -30px rgba(0,30,110,.35)}
 .screen[data-screen=gift]>.t,.screen[data-screen=gift]>i.gc,.screen[data-screen=gift]>i.gr,.screen[data-screen=gift]>i.gb2,.screen[data-screen=gift]>.gn,.screen[data-screen=gift]>.go,.screen[data-screen=gift]>.gp,.screen[data-screen=gift]>.chip,.screen[data-screen=gift]>.hz{display:none!important}
 .screen[data-screen=gift]>.grow{pointer-events:none!important}
 body[data-screen=gift] #bgfill{background:url(assets/new/bg_blue.jpg) center/cover no-repeat}
