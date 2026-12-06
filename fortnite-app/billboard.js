@@ -7,8 +7,10 @@
   #bbv{position:absolute;left:0;top:calc(var(--ex,0px)/-2);width:2000px;height:calc(921px + var(--ex,0px));z-index:8;overflow:hidden;pointer-events:none}
   #bbv .bp{position:absolute;left:0;top:0;width:2000px;height:100%;overflow:hidden;background:#0a1a33;visibility:hidden}
   #bbv .ly{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
-  #bbv .chip{white-space:nowrap;position:absolute;left:270px;top:33%;height:34px;line-height:34px;padding:0 14px;border-radius:17px;background:#f6ff1c;color:#111;font:italic 900 19px 'Archivo Black',Montserrat;transform:translateY(-50%)}
-  #bbv .chip.w{background:#fff;color:#111;font:italic 900 20px 'Archivo Black',Montserrat}
+  #bbv .ly.lg{left:270px;top:auto;bottom:47%;width:680px;height:260px;object-fit:contain;object-position:left bottom}
+  #bbv .ly.chl.tight{left:auto;right:0;top:auto;bottom:0;width:auto;height:104%;max-width:62%;object-fit:contain;object-position:right bottom}
+  #bbv .bchip{white-space:nowrap;width:auto;transform:translateY(-50%) skewX(0);background:#f6ff1c;position:absolute;left:270px;top:33%;height:34px;line-height:34px;padding:0 14px;border-radius:17px;background:#f6ff1c;color:#111;font:italic 900 19px 'Archivo Black',Montserrat;transform:translateY(-50%)}
+  #bbv .bchip.w{background:#fff;color:#111;font:italic 900 20px 'Archivo Black',Montserrat}
   #bbv .cnt{position:absolute;left:270px;top:57.8%;transform:translateY(-50%);font:italic 900 40px 'Archivo Black',Montserrat;color:rgba(214,224,248,.8);white-space:nowrap}
   #bbv .th{position:absolute;left:270px;top:63%;display:flex;gap:8px}
   #bbv .th i{width:100px;height:100px;border-radius:8px;background:rgba(20,22,40,.65) center/cover no-repeat;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
@@ -55,8 +57,8 @@
       const th2 = e.items.map((i) => i.icon || i.featured).concat((e.tracks || []).map((t) => t.art)).filter(Boolean).slice(0, 5);
       const pg = document.createElement('div'); pg.className = 'bp';
       const bn = String(e.banner || '').replace(/(\d)(\d{3})\b/, '$1,$2').toUpperCase();
-      pg.innerHTML = lay.map((u) => '<img class="ly" alt="" src="' + u + '">').join('')
-        + (bn ? '<div class="chip' + (/^NEW$/.test(bn) ? '' : ' w') + '">' + bn + '</div>' : '')
+      pg.innerHTML = lay.filter((u) => !/ItemStack|Figure/i.test(u)).map((u) => '<img class="ly ' + (/Logo/i.test(u) ? 'lg' : /BG/i.test(u) ? 'bgl' : 'chl') + '" alt="" src="' + u + '" onload="var r=this.naturalWidth/this.naturalHeight;if(this.classList.contains(\'chl\'))this.classList.add(r>1.55&&r<1.95?\'full\':\'tight\');this.style.opacity=1" style="opacity:0">').join('')
+        + (bn ? '<div class="bchip' + (/^NEW$/.test(bn) ? '' : ' w') + '">' + bn + '</div>' : '')
         + (cnt ? '<div class="cnt">' + cnt + ' ITEM BUNDLE</div>' : '')
         + '<div class="th">' + th2.map((u) => '<i style="background-image:url(\'' + u + '\')"></i>').join('') + '</div>'
         + '<div class="vo" data-go2="detail" data-item="' + key + '">VIEW OFFER</div>'
