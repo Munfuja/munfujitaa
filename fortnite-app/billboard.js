@@ -25,7 +25,8 @@
   .screen[data-screen=shop] .fsb{z-index:9}
   #dtheme{position:absolute;left:0;top:calc(var(--ex,0px)/-2);width:2000px;height:calc(921px + var(--ex,0px));pointer-events:none;display:none}
   .screen[data-screen=detail].themed #dtheme{display:block}
-  .screen[data-screen=detail].themed>.full,.screen[data-screen=detail].themed::before,.screen[data-screen=detail].themed::after{display:none!important}
+  .screen[data-screen=detail].themed::before,.screen[data-screen=detail].themed::after{display:none!important}
+  .screen[data-screen=detail].themed>.full{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='921' viewBox='0 0 2000 921'%3E%3Crect x='133' y='677' width='685' height='78' rx='14' fill='black'/%3E%3Crect x='135' y='801' width='451' height='68' rx='14' fill='black'/%3E%3Crect x='608' y='801' width='118' height='68' rx='14' fill='black'/%3E%3Crect x='746' y='801' width='67' height='68' rx='14' fill='black'/%3E%3Crect x='1722' y='801' width='129' height='68' rx='14' fill='black'/%3E%3Crect x='1871' y='801' width='68' height='68' rx='14' fill='black'/%3E%3C/svg%3E") 0 0/2000px 921px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2000' height='921' viewBox='0 0 2000 921'%3E%3Crect x='133' y='677' width='685' height='78' rx='14' fill='black'/%3E%3Crect x='135' y='801' width='451' height='68' rx='14' fill='black'/%3E%3Crect x='608' y='801' width='118' height='68' rx='14' fill='black'/%3E%3Crect x='746' y='801' width='67' height='68' rx='14' fill='black'/%3E%3Crect x='1722' y='801' width='129' height='68' rx='14' fill='black'/%3E%3Crect x='1871' y='801' width='68' height='68' rx='14' fill='black'/%3E%3C/svg%3E") 0 0/2000px 921px no-repeat}
   `;
   document.head.appendChild(st);
 
