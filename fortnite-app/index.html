@@ -385,7 +385,7 @@ function tick(){if(!hold)return;const p=Math.min(1,(performance.now()-t0)/HOLD);
 buy.addEventListener("pointerdown",e=>{e.stopPropagation();e.preventDefault();hold=1;t0=performance.now();raf=requestAnimationFrame(tick)});
 ["pointerup","pointerleave","pointercancel"].forEach(ev=>buy.addEventListener(ev,cancel));
 function send(){const it=window.__itm||{};const er=$("#cferr");if(!window.fnGifts()){er.textContent="NO GIFTS LEFT TODAY";er.style.display="block";fill.style.width="0";return}er.textContent="NOT ENOUGH V-BUCKS";if(!window.fnSpend(+String(it.price||0).replace(/\D/g,""))){$("#cferr").style.display="block";fill.style.width="0";return}window.fnGiftUse();
- $("#cfsend").style.display="block";setTimeout(()=>{$("#cfsend").style.display="none";$("#cfto").textContent=tgt.toUpperCase();$("#cfdone").style.display="block";C.classList.add("fin")},1700)}
+ C.classList.add("fin");$("#cfsend").style.display="block";setTimeout(()=>{$("#cfsend").style.display="none";$("#cfto").textContent=tgt.toUpperCase();$("#cfdone").style.display="block";C.classList.add("fin")},1700)}
 showWrap();
 
 /* envoltorio del regalo */
