@@ -42,6 +42,13 @@ body[data-screen=lobby] #bg{display:none!important}
 #lmA,#lmB{position:absolute;left:76px;width:277px;border-radius:10px;pointer-events:none}
 #lmA{top:594px;height:44px;background:#a05c92}
 #lmB{top:644px;height:42px;background:linear-gradient(90deg,#d9b6ff,#ffd3ef,#cfa8ff);border:2px solid #9ad8ff;box-sizing:border-box}
+
+.screen[data-screen=lobby] .gl[style*="72,54,34"],.screen[data-screen=lobby] [data-t^="mode."],.screen[data-screen=lobby] img[src*="mode_play"],.screen[data-screen=lobby] img[src*="mode_select"]{display:none!important}
+#lpan{position:absolute;left:62px;top:404px;width:362px;height:482px;border-radius:18px;background:rgba(79,26,70,.95);transform:scale(.808);transform-origin:0 0;z-index:4}
+#lpan img{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#lpan .h{pointer-events:auto;cursor:pointer;transition:transform .12s,filter .12s}
+#lpan .h:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.12)}
+#lpan .h:active{transform:scale(.97);filter:brightness(.92)}
 `;document.head.appendChild(st);
 const tag=document.createElement('div');tag.id='ltag';
 tag.innerHTML=`<svg class=hx viewBox="0 0 50 54"><polygon points="25,1 47,13 47,41 25,53 3,41 3,13" fill="#d8232f" stroke="#ff7a82" stroke-width="2"/><g transform="translate(25 27) rotate(40)" fill="#fff"><rect x="-1.8" y="-10" width="3.6" height="24" rx="1.4"/><path d="M-15 -8 Q0 -21 15 -8 L12.5 -4 Q0 -13 -12.5 -4Z"/></g></svg>
@@ -49,7 +56,12 @@ tag.innerHTML=`<svg class=hx viewBox="0 0 50 54"><polygon points="25,1 47,13 47,
 <svg class=ic id="lti1" viewBox="0 0 30 26" fill="none" stroke="#fff" stroke-width="2.4" style="width:26px"><rect x="2" y="2" width="22" height="16" rx="2"/><path d="M8 24h10M13 18v6"/><rect x="18" y="8" width="10" height="14" rx="2" fill="#6c2a8e"/></svg>
 <svg class=ic id="lti2" viewBox="0 0 34 26" fill="#fff" style="width:28px"><path d="M3 9h6l7-6v20l-7-6H3z"/><path d="M21 9l8 8M29 9l-8 8" stroke="#fff" stroke-width="2.4"/></svg>
 <div class=st>Not Ready</div>`;
-L.appendChild(tag);for(const i of ['A','B']){const d=document.createElement('div');d.id='lm'+i;d.innerHTML=i=='A'?'Build, Squad, Fill':'Nox<b>LEGENDARY</b>';const m=L.querySelector('img[src*="mode_select"]');m?m.after(d):L.appendChild(d)}
+L.appendChild(tag);
+{const O=[10,10],I=[['t1',49,54,283,59,0],['t2',50,123,282,59,0],['row',27,225,328,75,1],['nox',27,316,328,75,1],['play',27,407,328,80,1]];
+ const d=document.createElement('div');d.id='lpan';
+ d.innerHTML=I.map(([n,x,y,w,h,hv])=>`<img src="assets/new/lob/${n}.png" alt="" draggable="false" class="${hv?'h':''}" ${n=='play'?'data-act="ready"':''} style="left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px">`).join('');
+ L.appendChild(d)}
+
 const inf=document.createElement('div');inf.id='linf';
 inf.innerHTML=`<div class=t>INFINITE LEVEL</div><svg viewBox="0 0 120 104"><defs><linearGradient id="lig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6cf0"/><stop offset="1" stop-color="#1b3fcf"/></linearGradient></defs><polygon points="30,2 118,0 100,60 6,98" fill="url(#lig)"/><polygon points="100,0 118,0 100,60 92,62" fill="#59b8ff"/><polygon points="6,98 100,60 92,62 6,92" fill="#8fd2ff" opacity=".8"/></svg><div class=n id="lin">0</div>`;
 L.appendChild(inf);
