@@ -3,7 +3,7 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%;background:#000;overflow:hidden;font-family:-apple-system,system-ui,sans-serif;color:#fff;touch-action:none}
 #cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
-#gl{position:fixed;inset:0;width:100%;height:100%}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:2}
 #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 30%,#3a2a5a,#0b0812);z-index:9;text-align:center;padding:30px}
 #start img{width:140px;animation:b 1s ease-in-out infinite alternate}@keyframes b{to{transform:translateY(-12px)}}
 #start h1{font-size:30px}#start p{opacity:.75;font-size:15px;max-width:320px}
@@ -21,7 +21,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:-apple-system,
 #prev img,#prev video{max-width:100%;max-height:72vh;border-radius:16px}#prev .row{display:flex;gap:12px}
 </style></head><body>
 <video id="cam" playsinline muted autoplay></video>
-<canvas id="gl"></canvas><div id="ret"></div><div id="hs0" style="position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 118px);text-align:center;font-size:12px;z-index:5;opacity:.8;text-shadow:0 1px 3px #000">✋ cargando detector de manos…</div><canvas id="hc" style="position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none"></canvas>
+<canvas id="gl"></canvas><div id="ret"></div><div id="hs0" style="position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 118px);text-align:center;font-size:12px;z-index:5;opacity:.8;text-shadow:0 1px 3px #000">✋ cargando detector de manos…</div><canvas id="hc" style="position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none"></canvas>
 <div id="start"><img id="si"><h1>Gato AR 🐾</h1><p>Apunta al piso, toca y el gato aparece parado en tu cuarto. Si giras el celular, se queda en su lugar.</p><button class="big" id="go">Empezar AR</button></div>
 <div id="top"><button class="ic" id="mode">📷</button><button class="ic" id="hgt">📏</button><button class="ic" id="rec0">🎯</button><button class="ic" id="clr">🗑️</button></div>
 <div id="hbox" style="display:none;position:fixed;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 110px);z-index:6;background:#000b;border-radius:18px;padding:14px;text-align:center;font-size:14px"><div id="hl">Altura del celular sobre la superficie: 1.3 m</div><input id="hr" type="range" min="0.15" max="1.8" step="0.05" value="1.3" style="width:100%;margin-top:10px"><div style="opacity:.7;margin-top:6px;font-size:12px">Muévelo hasta que los pies del gato queden pegados a la cama/piso</div></div><div id="tip">Toca el piso para poner al gato · luego pellízcalo con tus dedos frente a la cámara para moverlo</div>
