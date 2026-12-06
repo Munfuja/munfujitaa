@@ -6,6 +6,8 @@ const st=document.createElement('style');st.textContent=`
 .screen[data-screen=gift]>.full{content:url(assets/new/bg_gifting.jpg);object-fit:cover;object-position:left top}
 .screen[data-screen=gift]>.t,.screen[data-screen=gift]>i.gc,.screen[data-screen=gift]>i.gr,.screen[data-screen=gift]>i.gb2,.screen[data-screen=gift]>.gn,.screen[data-screen=gift]>.go,.screen[data-screen=gift]>.gp,.screen[data-screen=gift]>.chip,.screen[data-screen=gift]>.hz{display:none!important}
 .screen[data-screen=gift]>.grow{pointer-events:none!important}
+body[data-screen=gift] #bgfill{background:url(assets/new/bg_gifting.jpg) center/cover no-repeat}
+.screen[data-screen=gift]>div[style*=scr_gift_v4]{display:none!important}
 #giftart{left:1440px!important;top:150px!important;width:480px!important;height:600px!important}
 #gn{position:absolute;inset:0;pointer-events:none;z-index:3;font-family:'Montserrat','Archivo Black',sans-serif}
 #gn .L{position:absolute;left:0;top:0;width:1918px;height:1140px;transform:scale(${K});transform-origin:0 0}
@@ -40,9 +42,9 @@ const st=document.createElement('style');st.textContent=`
 #gn .btn{position:absolute;top:1063px;height:47px;background:#5ec2dc;border-radius:10px;color:#0a2f4d;font:900 24px/47px 'Montserrat';text-align:center;pointer-events:auto;cursor:pointer;transition:filter .12s,transform .12s}
 #gn .btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
 #gn .esc{display:inline-block;width:24px;height:20px;background:#0a2f4d;border-radius:4px;color:#fff;font:900 10px/20px 'Montserrat';vertical-align:middle;margin-right:8px;transform:translateY(-2px)}
-#gn .vb{position:absolute;left:1770px;top:19px;width:126px;height:48px;background:#00008f;box-shadow:0 0 0 4px #0851f6,0 0 0 6px #0a2fd0;box-sizing:border-box}
+#gn .vb{position:absolute;right:22px;top:19px;min-width:126px;height:48px;padding-right:16px;white-space:nowrap;background:#00008f;box-shadow:0 0 0 4px #0851f6,0 0 0 6px #0a2fd0;box-sizing:border-box}
 #gn .vb img{position:absolute;left:8px;top:6px;width:36px;height:36px}
-#gn .vb span{position:absolute;left:54px;top:0;font:900 26px/48px 'Montserrat';color:#27e6ff}
+#gn .vb span{position:relative;display:block;margin-left:54px;top:0;font:900 26px/48px 'Montserrat';color:#27e6ff}
 #gn .it1{left:814px;top:190px;font-size:34px;transform:scaleX(.9)}
 #gn .it2{left:814px;top:230px;font-size:20px;transform:scaleX(.95)}
 #gn .tag{position:absolute;left:802px;top:266px;height:40px;background:#ffff00;color:#000;font:italic 900 24px/40px 'Montserrat';padding:0 12px}
