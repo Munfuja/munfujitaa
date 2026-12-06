@@ -115,7 +115,7 @@ $('gl').addEventListener('pointermove',e=>{if(!tp[e.pointerId])return;tp[e.point
 function up(e){const w=g;delete tp[e.pointerId];if(!Object.keys(tp).length){if(w&&w.c&&w.wasAct)w.c.act=w.wasAct;if(w&&!w.two&&!moved){if(w.c){meow(1+Math.random()*.3);burst(w.c,['💖'],4)}else{const p=floorAt(...N(e.clientX,e.clientY));if(p)mkCat(p);else $('tip').textContent='Apunta más hacia el piso'}}g=null}}
 $('gl').addEventListener('pointerup',up);$('gl').addEventListener('pointercancel',up);
 // ---- manos (pellizcar con los dedos reales)
-const hs0=$('hs0');let pcnt=0,HL=null,hg=null,lastVT=-1,pinchOn=false;
+const hs0=$('hs0');let pT=0,pcnt=0,HL=null,hg=null,lastVT=-1,pinchOn=false;
 (async()=>{try{const v=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
  const fs=await v.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
  const mk=d=>v.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:d},runningMode:'VIDEO',numHands:1});
@@ -125,16 +125,16 @@ let gloveOn=false;const hc=$('hc'),hx=hc.getContext('2d');
 const FING=[[0,1,2,3,4],[0,5,6,7,8],[9,10,11,12],[13,14,15,16],[0,17,18,19,20]];
 function glove(L){const D2=Math.min(devicePixelRatio,2);if(hc.width!=innerWidth*D2){hc.width=innerWidth*D2;hc.height=innerHeight*D2}hx.setTransform(D2,0,0,D2,0,0);hx.clearRect(0,0,innerWidth,innerHeight);if(!L)return;
  const [x,y]=v2s((L[4].x+L[8].x)/2,(L[4].y+L[8].y)/2);hx.beginPath();hx.arc(x,y,gloveOn?16:20,0,7);hx.fillStyle=gloveOn?'rgba(255,255,255,.75)':'rgba(255,255,255,.35)';hx.fill();hx.lineWidth=2;hx.strokeStyle='rgba(255,255,255,.6)';hx.stroke()}
-function handStep(now){const v=$('cam');if(!HL||!v.videoWidth||v.currentTime==lastVT)return;if(recCtx&&(hskip++%3))return;lastVT=v.currentTime;
+function handStep(now){const v=$('cam');if(!HL||!v.videoWidth||v.currentTime==lastVT)return;if(recCtx&&(hskip++%2))return;lastVT=v.currentTime;
  let r;try{r=HL.detectForVideo(v,now)}catch(e){return}
- const L=r.landmarks&&r.landmarks[0];hs0.textContent=L?'✋ mano detectada':'✋ listo — enseña tu mano';if(!L){glove(null);pinchOn=false;if(hg)release();return}
+ const L=r.landmarks&&r.landmarks[0];hs0.textContent=L?'✋ mano detectada':'✋ listo — enseña tu mano';if(!L){glove(null);if(hg){if(!hg.lost)hg.lost=now;if(now-hg.lost>450){pinchOn=false;release()}}else pinchOn=false;return}if(hg)hg.lost=0;
  const t=L[4],i=L[8],w=L[0],m=L[9];const hs=Math.hypot(w.x-m.x,w.y-m.y,(w.z-m.z))||.1;const d=Math.hypot(t.x-i.x,t.y-i.y,(t.z-i.z))/hs;
  // también la punta del índice debe estar doblada hacia el pulgar (no la mano abierta de lado)
- const want=pinchOn?d<.42:d<.22;if(want==pinchOn)pcnt=0;else if(++pcnt>=(want?3:2)){pinchOn=want;pcnt=0}const on=pinchOn;
+ const want=pinchOn?d<.5:d<.22;if(want==pinchOn)pT=0;else{if(!pT)pT=now;if(now-pT>(want?90:220)){pinchOn=want;pT=0}}const on=pinchOn;
  const [sx,sy]=v2s((t.x+i.x)/2,(t.y+i.y)/2);gloveOn=on;glove(L);
  const [nx,ny]=N(sx,sy);
  if(on&&!hg){const c=pickCat(nx,ny)||sel||cats[cats.length-1];if(c){sel=c;hg={c,was:c.act,dist:Math.max(.5,c.grp.position.distanceTo(C.position))};if(c.act=='caminar')c.act='baile';c.held=true;c.vy=0;meow(1.2)}}
- else if(on&&hg){rc.setFromCamera({x:nx,y:ny},C);const tg=rc.ray.at(hg.dist,new THREE.Vector3());tg.y-=hg.c.size*.88;hg.c.grp.position.lerp(tg,.6);}
+ else if(on&&hg){rc.setFromCamera({x:nx,y:ny},C);const tg=rc.ray.at(hg.dist,new THREE.Vector3());tg.y-=hg.c.size*.88;hg.tg=tg;}
  else if(!on&&hg)release()}
 function release(){const c=hg.c;c.vel=new THREE.Vector3();hg.c.held=false;hg.c.act=hg.was;hg=null;tone(400,200,.12)}
 // ---- loop
@@ -154,7 +154,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;gyro();
   if(a=='caminar'){c.dir+=(Math.random()-.5)*dt*2;c.grp.position.x+=Math.cos(c.dir)*dt*.35*c.spd;c.grp.position.z+=Math.sin(c.dir)*dt*.35*c.spd;oy=Math.abs(Math.sin(t*10))*s*.04;rz=Math.sin(t*10)*.05;
    const d=new THREE.Vector2(c.grp.position.x-C.position.x,c.grp.position.z-C.position.z).length();if(d>4||d<.6)c.dir+=Math.PI*dt*3}
   if(a=='seguir'){tmp.set(0,0,-1).applyQuaternion(C.quaternion);tmp.y=0;tmp.normalize().multiplyScalar(1.2).add(C.position);tmp.y=0;const dv=tmp.sub(c.grp.position);dv.y=0;const L=dv.length();if(L>.1){dv.multiplyScalar(Math.min(1,dt*1.8*c.spd));c.grp.position.add(dv);oy=Math.abs(Math.sin(t*12))*s*.05}}
-  if(c.held){rz+=Math.sin(t*5)*.12;c.sh.visible=false}else{c.sh.visible=true;c.vel=c.vel||new THREE.Vector3();const P=c.grp.position;if(P.y>0||c.vel.lengthSq()>1e-4){c.vel.y-=dt*9.8;P.addScaledVector(c.vel,dt);
+  if(c.held){if(hg&&hg.c==c&&hg.tg)c.grp.position.lerp(hg.tg,1-Math.exp(-dt*18));rz+=Math.sin(t*5)*.12;c.sh.visible=false}else{c.sh.visible=true;c.vel=c.vel||new THREE.Vector3();const P=c.grp.position;if(P.y>0||c.vel.lengthSq()>1e-4){c.vel.y-=dt*9.8;P.addScaledVector(c.vel,dt);
    
    if(P.y<=0){P.y=0;if(Math.abs(c.vel.y)>1)tone(200,80,.15,'sine',.3);c.vel.y=-c.vel.y*.35;c.vel.x*=.6;c.vel.z*=.6;c.spin=(c.spin||0)*.4;if(Math.abs(c.vel.y)<.4){c.vel.set(0,0,0);c.spin=0;c.ang=0}}
    const fl=P.clone().sub(C.position);fl.y=0;if(fl.length()>6){fl.setLength(6);P.x=C.position.x+fl.x;P.z=C.position.z+fl.z;c.vel.x*=-.5;c.vel.z*=-.5}}else if(P.y<0)P.y=0}
