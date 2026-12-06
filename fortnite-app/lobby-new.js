@@ -49,6 +49,12 @@ body[data-screen=lobby] #bg{display:none!important}
 #lpan .h{pointer-events:auto;cursor:pointer;transition:transform .12s,filter .12s}
 #lpan .h:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.12)}
 #lpan .h:active{transform:scale(.97);filter:brightness(.92)}
+.screen[data-screen=lobby] .gl[style*="255,250,238"],.screen[data-screen=lobby] img[src*="lvl_tile_i"],.screen[data-screen=lobby] img[src*="music_tile_i"],.screen[data-screen=lobby] img[src*="lobby_b_mic_i"],.screen[data-screen=lobby] [data-t="player.level"],.screen[data-screen=lobby] [data-t="player.levelLabel"],.screen[data-screen=lobby] [data-t="bar.chat"],.screen[data-screen=lobby] [data-t="bar.emote"],.screen[data-screen=lobby] [data-t="bar.back"]{display:none!important}
+#lbr{position:absolute;left:1383px;top:589px;width:571px;height:320px;transform:scale(.85);transform-origin:0 0;z-index:4;pointer-events:none}
+#lbr img{position:absolute;-webkit-user-drag:none}
+#lbr .h{pointer-events:auto;cursor:pointer;transition:transform .12s,filter .12s}
+#lbr .h:hover{transform:translateY(-2px) scale(1.04);filter:brightness(1.15)}
+#lbr .h:active{transform:scale(.96);filter:brightness(.9)}
 `;document.head.appendChild(st);
 const tag=document.createElement('div');tag.id='ltag';
 tag.innerHTML=`<svg class=hx viewBox="0 0 50 54"><polygon points="25,1 47,13 47,41 25,53 3,41 3,13" fill="#d8232f" stroke="#ff7a82" stroke-width="2"/><g transform="translate(25 27) rotate(40)" fill="#fff"><rect x="-1.8" y="-10" width="3.6" height="24" rx="1.4"/><path d="M-15 -8 Q0 -21 15 -8 L12.5 -4 Q0 -13 -12.5 -4Z"/></g></svg>
@@ -57,6 +63,11 @@ tag.innerHTML=`<svg class=hx viewBox="0 0 50 54"><polygon points="25,1 47,13 47,
 <svg class=ic id="lti2" viewBox="0 0 34 26" fill="#fff" style="width:28px"><path d="M3 9h6l7-6v20l-7-6H3z"/><path d="M21 9l8 8M29 9l-8 8" stroke="#fff" stroke-width="2.4"/></svg>
 <div class=st>Not Ready</div>`;
 L.appendChild(tag);
+{const I=[['lvl',347,113,104,104,''],['mus',467,113,104,104,''],['chat',58,249,160,48,'chat'],['emote',242,249,176,48,'emote'],['back',442,249,129,48,'back']];
+ const d=document.createElement('div');d.id='lbr';
+ d.innerHTML=I.map(([n,x,y,w,h,a])=>`<img src="assets/new/lob/${n}.png" alt="" draggable="false" class="h" ${a?'data-act="'+a+'"':''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`).join('');
+ L.appendChild(d)}
+
 {const O=[10,10],I=[['t1',49,54,283,59,0],['t2',50,123,282,59,0],['row',27,225,328,75,1],['nox',27,316,328,75,1],['play',27,407,328,80,1]];
  const d=document.createElement('div');d.id='lpan';
  d.innerHTML=I.map(([n,x,y,w,h,hv])=>`<img src="assets/new/lob/${n}.png" alt="" draggable="false" class="${hv?'h':''}" ${n=='play'?'data-act="ready"':''} style="left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px">`).join('');
