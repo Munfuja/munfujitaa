@@ -144,8 +144,8 @@ window.fnInf=()=>M;
 {const vw=document.getElementById('vwrap');if(vw&&!document.getElementById('lbvid')){
  const v=document.createElement('video');v.id='lbvid';v.src='assets/new/lobby_bg.mp4';v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.poster='assets/new/lobby_poster2.jpg';
  v.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none';
- const pl=document.createElement('img');pl.id='lplat';pl.src='assets/new/lobby_plat.webp?v=1';pl.alt='';pl.draggable=false;
- const st=document.createElement('style');st.textContent='#lplat{position:absolute;left:0;width:100%;top:calc(94.8% - 168px);pointer-events:none;user-select:none}';
+ const pl=document.createElement('img');pl.id='lplat';pl.src='assets/new/lobby_plat.webp?v=2';pl.alt='';pl.draggable=false;
+ const st=document.createElement('style');st.textContent='#lplat{position:absolute;left:17.5%;width:70%;top:calc(94.8% - 118px);pointer-events:none;user-select:none}';
  document.head.appendChild(st);vw.prepend(pl);vw.prepend(v);
  const go=()=>{const on=document.body.dataset.screen==='lobby';if(on){v.play&&v.play().catch(()=>{})}else v.pause&&v.pause()};
  new MutationObserver(go).observe(document.body,{attributes:true,attributeFilter:['data-screen']});go();
