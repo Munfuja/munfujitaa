@@ -97,7 +97,7 @@ L.appendChild(tag);
 {const pd=L.querySelector('.pedestal');[[438,822,433,42],[1137,815,406,42],[1465,792,412,30]].forEach(([x,y,w,h])=>{const d=document.createElement('div');d.className='lpl';d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;pd?pd.before(d):L.prepend(d)})}
 // personaje: tamano real (~80% del alto), pies sobre el disco
 {let key='';const cvs=document.createElement('canvas');cvs.width=cvs.height=160;const cx=cvs.getContext('2d');
- setInterval(()=>{const cs=['itemcv','itemvid'].map(i=>document.getElementById(i)).filter(Boolean);const c=cs.find(e=>L.contains(e)&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().width>0)||cs[0];if(!c)return;
+ setInterval(()=>{const cs=['itemcv','itemvid'].map(i=>document.getElementById(i)).filter(Boolean);const c=cs.find(e=>L.contains(e)&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&parseFloat(getComputedStyle(e).opacity)>.05&&e.getBoundingClientRect().width>8)||cs[0];if(!c)return;
   cs.forEach(e=>{if(e!==c&&e.style.scale){e.style.scale='';e.style.translate=''}});
   if(document.body.dataset.screen!=='lobby'||!L.contains(c)){if(c.style.scale){c.style.scale='';c.style.translate='';key=''}return}
   const stg=document.getElementById('stage').getBoundingClientRect(),sc=stg.width/2000,ex=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ex'))||0;
