@@ -53,8 +53,8 @@ body[data-screen=gift] #bgfill{background:url(assets/new/bg_blue.jpg) center/cov
 #gn .lst{position:absolute;left:0;top:357px;width:700px;height:760px;overflow:hidden}
 #gn .row{position:absolute;left:62px;width:604px;height:86px;background:#0d76d6;cursor:pointer;pointer-events:auto;transition:left .12s,background .12s,opacity .3s;overflow:hidden}
 #gn .row .av{position:absolute;left:0;top:0;width:86px;height:86px;object-fit:cover;background:#0b3c84}
-#gn .row .nm{position:absolute;left:96px;top:10px;font-size:28px;font-weight:900;color:#fff;transform:scaleX(.88);transform-origin:0 0;white-space:nowrap}
-#gn .row .bar{position:absolute;left:86px;right:0;bottom:0;height:36px;background:#144371;color:#fff;font:italic 900 24px/36px 'Montserrat';padding-left:10px;transform-origin:0 0}
+#gn .row .nm{position:absolute;left:98px;top:6px;font-size:32px;font-weight:900;color:#fff;transform:scaleX(.82);transform-origin:0 0;white-space:nowrap}
+#gn .row .bar{position:absolute;left:86px;right:0;bottom:0;height:36px;background:#144371;color:#fff;font:italic 900 24px/36px 'Montserrat';padding-left:10px;transform-origin:0 0;text-shadow:2px 2px 0 rgba(0,40,60,.45)}
 #gn .row .bar b{display:inline-block;transform:scaleX(.88);transform-origin:0 50%}
 #gn .row .pr{position:absolute;right:58px;top:50px;font:italic 900 24px/36px 'Montserrat';color:#78a3d7}
 #gn .row .cn{position:absolute;right:4px;top:44px;width:40px;height:40px}
@@ -64,18 +64,19 @@ body[data-screen=gift] #bgfill{background:url(assets/new/bg_blue.jpg) center/cov
 @keyframes gnsp{to{transform:rotate(360deg)}}
 #gn .row:not(.load) .sp{display:none}
 #gn .row.hv{left:54px;background:#f9f9f9}#gn .row.hv .av{filter:none}
-#gn .row.hv .nm{color:#000}#gn .row.hv .bar{background:#c0fff5;color:#367b67}#gn .row.hv .pr{color:#54b3a6}#gn .row.hv .cn{opacity:.5!important}
+#gn .row.hv .nm{color:#000}#gn .row.hv .bar{background:#c0fff5;color:#367b67;text-shadow:2px 2px 0 rgba(30,90,80,.35)}#gn .row.hv .pr{color:#54b3a6}#gn .row.hv .cn{opacity:.5!important}
 #gn .row.dis{background:#0a3a78;opacity:.8;cursor:default}
 #gn .sbar{position:absolute;left:677px;top:359px;width:14px;height:384px;background:#f4f7fb;border-radius:2px}
 #gn .btn{position:absolute;top:1063px;height:47px;background:#5ec2dc;border-radius:10px;color:#0a2f4d;font:900 24px/47px 'Montserrat';text-align:center;pointer-events:auto;cursor:pointer;transition:filter .12s,transform .12s}
 #gn .btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
 #gn .esc{display:inline-block;width:24px;height:20px;background:#0a2f4d;border-radius:4px;color:#fff;font:900 10px/20px 'Montserrat';vertical-align:middle;margin-right:8px;transform:translateY(-2px)}
-#gn .vb{position:absolute;right:120px;top:19px;min-width:126px;height:48px;padding-right:16px;white-space:nowrap;background:#00008f;box-shadow:0 0 0 4px #0851f6,0 0 0 6px #0a2fd0;box-sizing:border-box}
-#gn .vb img{position:absolute;left:8px;top:6px;width:36px;height:36px}
-#gn .vb span{position:relative;display:block;margin-left:54px;top:0;font:900 26px/48px 'Montserrat';color:#27e6ff}
-#gn .pav{position:absolute;right:22px;top:6px;width:84px;height:84px;border-radius:50%;box-sizing:border-box;border:6px solid #0a2461;background:#1d6fe0 center top/cover no-repeat;overflow:hidden}
-#gn .pav i{position:absolute;right:0;bottom:0;width:26px;height:26px;border-radius:50%;box-sizing:border-box;border:5px solid #0a2461;background:#5cff62}
-#gn .pnm{position:absolute;right:120px;top:76px;font:italic 800 22px 'Montserrat';color:#fff;white-space:nowrap}
+#gn .vb{position:absolute;right:124px;top:14px;height:50px;white-space:nowrap;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+#gn .vb img{position:static;width:30px;height:30px}
+#gn .vb span{font:800 38px/50px 'Montserrat';color:#fff;transform:scaleX(.9);transform-origin:100% 50%}
+#gn .pav{position:absolute;right:20px;top:8px;width:90px;height:90px;border-radius:50%;box-sizing:border-box;border:4px solid #fff3;background:#1d6fe0 center top/cover no-repeat;overflow:visible}
+#gn .pav i{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;box-sizing:border-box;border:4px solid #ffffffd0;background:#5cff62}
+#gn .pnm{position:absolute;right:124px;top:60px;font:800 30px/38px 'Montserrat';color:#fff;white-space:nowrap;display:flex;align-items:center;gap:8px}
+#gn .pnm:after{content:"";width:26px;height:22px;border:3px solid #fff;border-radius:3px;box-sizing:border-box;background:linear-gradient(#fff,#fff) center 17px/12px 3px no-repeat}
 #gn .it1{left:814px;top:190px;font-size:34px;transform:scaleX(.9)}
 #gn .it2{left:814px;top:230px;font-size:20px;transform:scaleX(.95)}
 #gn .tag{position:absolute;left:802px;top:266px;height:40px;background:#ffff00;color:#000;font:italic 900 24px/40px 'Montserrat';padding:0 12px}
@@ -111,9 +112,9 @@ n.innerHTML=`<div class=L><div class="a h1">GIFTING</div><div class="a h2" id="g
 <div class="a it1" id="gnt"></div><div class="a it2" id="gno"></div><div class=tag id="gntag"><b></b></div>
 <img class=pcc src="assets/new/coin.png" alt=""><div class="a pc" id="gnpc"></div><div id="gnths"></div></div>
 </div>
-<div class=R><div class=pav id="gnav"><i></i></div><div class=pnm id="gnnm"></div><div class=vb><img src="assets/new/coin.png" alt=""><span id="gnvb">0</span></div>
+<div class=R><div class=pav id="gnav"><i></i></div><div class=pnm id="gnnm"></div><div class=vb><img src="assets/new/vb_white.png" alt=""><span id="gnvb">0</span></div>
 <div class="cap pane off" id="gncap"><div class=n1></div><div class=tg><i></i><b><span></span></b></div><div class=nm2></div><div class=sub2></div></div>
-<div class="a ld" id="gnld" style="display:none"></div><div class="a msg" id="gnmsg">SELECT THE FRIEND YOU WOULD LIKE TO GIFT</div>
+<div class="a ld" id="gnld" style="display:none"></div><div class="a msg" id="gnmsg" style="display:none"></div>
 <div class=btn style="left:1461px;width:249px" id="gnpol">GIFTING POLICY</div>
 <div class=btn style="left:1735px;width:161px;pointer-events:auto" id="gnback"><span class=esc>ESC</span>BACK</div></div>`;
 g.appendChild(n);{const f=g.querySelector('.full');['v','p'].reverse().forEach(c=>{const d=document.createElement('div');d.className='gbg '+c;f?f.after(d):g.prepend(d)})}
@@ -157,7 +158,7 @@ function show(i,fx){const L=items(),cap=$('#gncap');idx=i;const m=L[i];
 function cycle(on){clearInterval(cyc);if(!on)return;cyc=setInterval(()=>{if(document.body.dataset.screen!=='gift'||!loaded)return;const L=items();if(L.length>1)show((idx+1)%L.length,true)},3200)}
 n.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.th');if(t){const k=[...n.querySelectorAll('.th')].indexOf(t);show(k,true);cycle(true)}});
 let tm=[];
-function enter(){tm.forEach(clearTimeout);tm=[];loaded=false;rows.forEach(r=>r.classList.add('load'));$('#gnpane').classList.add('off');$('#gncap').classList.add('off');$('#gnld').style.display='none';$('#gnmsg').style.display='';$('#gnld').style.display='none';cycle(false);sync();
+function enter(){tm.forEach(clearTimeout);tm=[];loaded=false;rows.forEach(r=>r.classList.add('load'));$('#gnpane').classList.add('off');$('#gncap').classList.add('off');$('#gnld').style.display='none';$('#gnld').style.display='none';cycle(false);sync();
  tm.push(setTimeout(()=>{$('#gnmsg').style.display='none';$('#gnld').style.display='none'},800));
  tm.push(setTimeout(()=>{loaded=true;$('#gnld').style.display='none';$('#gnpane').classList.remove('off');$('#gncap').classList.remove('off');show(0,false);cycle(true);rows.forEach((r,i)=>tm.push(setTimeout(()=>{r.classList.remove('load');sync()},i*110)));sync()},1900))}
 new MutationObserver(()=>{if(document.body.dataset.screen==='gift')enter()}).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
