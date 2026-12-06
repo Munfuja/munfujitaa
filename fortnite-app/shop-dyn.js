@@ -471,15 +471,19 @@
       const i = [...th.parentNode.children].indexOf(th), u = it.iv[i] || '';
       it.dyn.cur = i; it.url = u; window.itemVid && window.itemVid(true); apply();
     }, true);
-    // vigilante del detalle: si el video no arranca (se queda en blanco sin dar error) se muestra la imagen del articulo
+    // arbitro del detalle: nunca video y foto a la vez. Si el video se ve, la foto se oculta; si no, se muestra la foto.
     { let wk = '', t0 = 0; setInterval(() => {
       const it = ITEMS[window.curItem]; if (document.body.dataset.screen !== 'detail' || !it || !it.dyn) { wk = ''; return; }
-      const k = window.curItem + '|' + (it.dyn.cur || 0) + '|' + (it.url || ''); if (k !== wk) { wk = k; t0 = Date.now(); return; }
-      if (!it.url || art.style.display === 'block') return;
+      const k = window.curItem + '|' + (it.dyn.cur || 0) + '|' + (it.url || ''); if (k !== wk) { wk = k; t0 = Date.now(); }
       const iv = document.getElementById('itemvid'), cv = document.getElementById('itemcv');
-      const vok = (iv && iv.readyState >= 2 && !iv.paused && iv.currentTime > 0 && getComputedStyle(iv).display !== 'none' && parseFloat(getComputedStyle(iv).opacity) > .05) || (cv && cv.classList.contains('on') && getComputedStyle(cv).display !== 'none' && parseFloat(getComputedStyle(cv).opacity) > .05);
-      if (!vok && Date.now() - t0 > 3500) { art.style.display = 'block'; }
-    }, 800); }
+      const vis = (e) => e && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden' && parseFloat(getComputedStyle(e).opacity) > .05;
+      const nat = iv && iv.classList.contains('nat'), cvOn = cv && cv.classList.contains('on');
+      // video nativo y canvas a la vez = doble: se deja solo el canvas
+      if (nat && cvOn && iv) { iv.style.visibility = 'hidden'; } else if (iv && iv.style.visibility === 'hidden') iv.style.visibility = '';
+      const playing = (nat && iv.readyState >= 2 && !iv.paused && iv.currentTime > 0 && vis(iv)) || (cvOn && vis(cv));
+      if (playing) { if (art.style.display !== 'none') art.style.display = 'none'; return; }
+      if (art.style.display !== 'block') art.style.display = 'block'; // mientras carga el video se ve la foto (sin pantalla vacia)
+    }, 300); }
     const VFAIL = new Set(); // enlaces de video que fallaron: de ahí en adelante se usa la imagen del artículo
     const apply = () => {
       const scr = document.body.dataset.screen, it = ITEMS[window.curItem];
