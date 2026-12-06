@@ -3,7 +3,7 @@
   const C = document.getElementById('cfm'), W = document.getElementById('wrp'); if (!C || !W) return;
   const st = document.createElement('style');
   st.textContent = `
-  #cfm,#wrp{background:#02050f}
+  #cfm,#wrp{background:#02050f;box-shadow:0 -600px 0 #02050f,0 600px 0 #02050f}
   #cfm::before{content:'';position:absolute;left:0;right:0;top:360px;height:376px;pointer-events:none;background:linear-gradient(#1b5cf0,#1b5cf0) 0 356px/100% 16px no-repeat,linear-gradient(#071c6c,#0a2a9c 25%,#0a2a9c 80%,#0b30b4)}
   #wrp::before{content:'';position:absolute;left:0;right:0;top:205px;height:436px;pointer-events:none;background:linear-gradient(#1b5cf0,#1b5cf0) 0 416px/100% 18px no-repeat,linear-gradient(#071c6c,#0a2a9c 22%,#0a2a9c 80%,#0b30b4)}
   .gl-logo{position:absolute;left:176px;top:108px;width:82px;height:76px;mix-blend-mode:screen;pointer-events:none}
@@ -12,7 +12,7 @@
   .gl-h2{position:absolute;left:285px;top:154px;font:italic 400 21px 'Archivo Black';color:#33d9fe}
   .gl-bal{position:absolute;right:46px;top:30px;height:90px;padding:0 6px;box-sizing:border-box;background:none;border:0;white-space:nowrap;text-shadow:0 2px 6px rgba(40,0,70,.5);display:flex;align-items:center;justify-content:flex-end;gap:10px;font:800 40px Montserrat;color:#fff;pointer-events:none}
   .gl-bal i{width:36px;height:36px;background:url(assets/ic_vbucks.webp) center/contain no-repeat;flex:none}
-  #cfm .pbox .coin{background:url(assets/vbuck.webp) center/contain no-repeat!important;border-radius:0;width:38px;height:38px}
+  #cfm .pbox .coin{background:url(assets/ic_vbucks.webp) center/contain no-repeat!important;border-radius:0;width:38px;height:38px}
   .gl-user{position:absolute;right:46px;top:124px;font:italic 800 23px Montserrat;color:#fff;white-space:nowrap;pointer-events:none}
   #cfm .av{left:710px;top:224px;width:98px;height:98px}
   #cfm .who{left:836px;top:218px;font-size:32px;transform:scaleX(.9)}
