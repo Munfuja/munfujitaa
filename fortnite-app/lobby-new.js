@@ -16,6 +16,30 @@ const st=document.createElement('style');st.textContent=`
 #linf .t{position:absolute;left:0;top:38px;font:800 22.5px/1 Montserrat;color:#fff;letter-spacing:.01em;text-shadow:0 0 10px rgba(110,90,255,.9);transform:scaleX(.93);transform-origin:0 0;white-space:nowrap}
 #linf svg{position:absolute;right:0;top:0;width:120px;height:104px}
 #linf .n{position:absolute;right:30px;top:12px;width:64px;text-align:center;font:900 58px/1 Montserrat;color:#fff;text-shadow:0 0 12px rgba(80,160,255,.9)}
+
+body[data-screen=lobby] #bgfill{background-image:url(assets/new/lobby_bg.jpg)!important}
+body[data-screen=lobby] #bg{display:none!important}
+#vwrap{background:url(assets/new/lobby_bg.jpg) center/cover no-repeat!important;overflow:hidden;animation:lbpan 28s ease-in-out infinite alternate}
+@keyframes lbpan{0%{background-position:48% 50%;background-size:104% auto}100%{background-position:52% 50%;background-size:112% auto}}
+#vwrap:before,#vwrap:after{content:"";position:absolute;inset:0;pointer-events:none}
+#vwrap:before{background:radial-gradient(60% 55% at 50% 38%,rgba(255,200,90,.38),transparent 70%);mix-blend-mode:screen;animation:lbglow 5s ease-in-out infinite alternate}
+#vwrap:after{background:linear-gradient(100deg,transparent 30%,rgba(255,170,255,.22) 48%,rgba(255,210,120,.2) 52%,transparent 70%);background-size:220% 100%;mix-blend-mode:screen;animation:lbsweep 9s linear infinite}
+@keyframes lbglow{from{opacity:.25}to{opacity:1}}
+@keyframes lbsweep{from{background-position:130% 0}to{background-position:-30% 0}}
+.screen[data-screen=lobby] .gl[style*="72,54,34"]{background:rgba(79,26,70,.93)!important}
+.screen[data-screen=lobby] .gl[style*="255,250,238"]{background:rgba(160,70,140,.62)!important}
+.screen[data-screen=lobby] .gl[style*="70,66,60"]{background:rgba(79,26,70,.55)!important}
+.screen[data-screen=lobby] img[src*="mode_select"]{display:none!important}
+#screens .screen[data-screen=lobby] .t.sel{display:none!important}
+.screen[data-screen=lobby] .gl.btn,.screen[data-screen=lobby] .gl.btn *{color:#fff!important}
+.screen[data-screen=lobby] .gl.btn+.t,.screen[data-screen=lobby] .t.lt.cb{color:#fff!important}
+#lmA,#lmB{font:700 25px/44px Montserrat;color:#2b0f2a;padding-left:16px;white-space:nowrap;overflow:hidden}
+#lmB b{font:900 italic 14px/1 Montserrat;background:#e8a21c;color:#5a2a00;padding:3px 7px;margin-left:8px;vertical-align:middle}
+#lmB{line-height:38px}
+.screen[data-screen=lobby] [data-t*="back" i],.screen[data-screen=lobby] [data-t*="emote" i]{color:#fff!important}
+#lmA,#lmB{position:absolute;left:76px;width:277px;border-radius:10px;pointer-events:none}
+#lmA{top:594px;height:44px;background:#a05c92}
+#lmB{top:644px;height:42px;background:linear-gradient(90deg,#d9b6ff,#ffd3ef,#cfa8ff);border:2px solid #9ad8ff;box-sizing:border-box}
 `;document.head.appendChild(st);
 const tag=document.createElement('div');tag.id='ltag';
 tag.innerHTML=`<svg class=hx viewBox="0 0 50 54"><polygon points="25,1 47,13 47,41 25,53 3,41 3,13" fill="#d8232f" stroke="#ff7a82" stroke-width="2"/><g transform="translate(25 27) rotate(40)" fill="#fff"><rect x="-1.8" y="-10" width="3.6" height="24" rx="1.4"/><path d="M-15 -8 Q0 -21 15 -8 L12.5 -4 Q0 -13 -12.5 -4Z"/></g></svg>
@@ -23,7 +47,7 @@ tag.innerHTML=`<svg class=hx viewBox="0 0 50 54"><polygon points="25,1 47,13 47,
 <svg class=ic id="lti1" viewBox="0 0 30 26" fill="none" stroke="#fff" stroke-width="2.4" style="width:26px"><rect x="2" y="2" width="22" height="16" rx="2"/><path d="M8 24h10M13 18v6"/><rect x="18" y="8" width="10" height="14" rx="2" fill="#6c2a8e"/></svg>
 <svg class=ic id="lti2" viewBox="0 0 34 26" fill="#fff" style="width:28px"><path d="M3 9h6l7-6v20l-7-6H3z"/><path d="M21 9l8 8M29 9l-8 8" stroke="#fff" stroke-width="2.4"/></svg>
 <div class=st>Not Ready</div>`;
-L.appendChild(tag);
+L.appendChild(tag);for(const i of ['A','B']){const d=document.createElement('div');d.id='lm'+i;d.innerHTML=i=='A'?'Build, Squad, Fill':'Nox<b>LEGENDARY</b>';const m=L.querySelector('img[src*="mode_select"]');m?m.after(d):L.appendChild(d)}
 const inf=document.createElement('div');inf.id='linf';
 inf.innerHTML=`<div class=t>INFINITE LEVEL</div><svg viewBox="0 0 120 104"><defs><linearGradient id="lig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6cf0"/><stop offset="1" stop-color="#1b3fcf"/></linearGradient></defs><polygon points="30,2 118,0 100,60 6,98" fill="url(#lig)"/><polygon points="100,0 118,0 100,60 92,62" fill="#59b8ff"/><polygon points="6,98 100,60 92,62 6,92" fill="#8fd2ff" opacity=".8"/></svg><div class=n id="lin">0</div>`;
 L.appendChild(inf);
