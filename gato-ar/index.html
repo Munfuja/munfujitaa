@@ -74,7 +74,7 @@ function mkCat(p){const cv=document.createElement('canvas');cv.width=FW;cv.heigh
  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,FH/FW),new THREE.MeshBasicMaterial({map:tx,transparent:true,alphaTest:.05,side:THREE.DoubleSide}));m.geometry.translate(0,FH/FW/2,0);
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shT,transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.002;
  const grp=new THREE.Group();const piv=new THREE.Group();piv.add(m);grp.add(piv);grp.add(sh);grp.position.copy(p);S.add(grp);
- const c={grp,piv,m,sh,cv,cx:cv.getContext('2d'),tx,size:BASEH,f:0,act:'baile',t0:performance.now(),flip:1,spd:1,dir:Math.random()*6.28,parts:[]};cats.push(c);sel=c;meow(1+Math.random()*.2);$('tip').textContent='Junta pulgar e índice para agarrarlo · avienta la mano y suelta para lanzarlo';$('ret').style.opacity=0;return c}
+ const c={grp,piv,m,sh,cv,cx:cv.getContext('2d'),tx,size:BASEH,f:0,act:'baile',t0:performance.now(),flip:1,spd:1,dir:Math.random()*6.28,parts:[]};cats.push(c);sel=c;meow(1+Math.random()*.2);$('tip').textContent='Junta pulgar e índice para agarrarlo · ábrelos para soltarlo';$('ret').style.opacity=0;return c}
 function pickCat(nx,ny){rc.setFromCamera({x:nx,y:ny},C);const h=rc.intersectObjects(cats.map(c=>c.m));if(h.length)return cats.find(c=>c.m==h[0].object);
  let best=null,bd=.25;for(const c of cats){const p=c.grp.position.clone().add(new THREE.Vector3(0,c.size*.8,0)).project(C);const dd=Math.hypot(p.x-nx,(p.y-ny)*innerHeight/innerWidth);if(p.z<1&&dd<bd){bd=dd;best=c}}return best}
 function clampP(p){const v=p.clone().sub(C.position);v.y=0;const L=v.length();if(L>5){v.multiplyScalar(5/L);p.set(C.position.x+v.x,0,C.position.z+v.z)}return p}
@@ -134,11 +134,9 @@ function handStep(now){const v=$('cam');if(!HL||!v.videoWidth||v.currentTime==la
  const [sx,sy]=v2s((t.x+i.x)/2,(t.y+i.y)/2);gloveOn=on;glove(L);
  const [nx,ny]=N(sx,sy);
  if(on&&!hg){const c=pickCat(nx,ny)||sel||cats[cats.length-1];if(c){sel=c;hg={c,was:c.act,dist:Math.max(.5,c.grp.position.distanceTo(C.position))};if(c.act=='caminar')c.act='baile';c.held=true;c.vy=0;meow(1.2)}}
- else if(on&&hg){rc.setFromCamera({x:nx,y:ny},C);const tg=rc.ray.at(hg.dist,new THREE.Vector3());tg.y-=hg.c.size*.88;hg.c.grp.position.lerp(tg,.6);hg.hist=(hg.hist||[]).concat([{p:hg.c.grp.position.clone(),t:now}]).filter(h=>now-h.t<130)}
+ else if(on&&hg){rc.setFromCamera({x:nx,y:ny},C);const tg=rc.ray.at(hg.dist,new THREE.Vector3());tg.y-=hg.c.size*.88;hg.c.grp.position.lerp(tg,.6);}
  else if(!on&&hg)release()}
-function release(){const h=hg.hist||[];const c=hg.c;c.vel=new THREE.Vector3();if(h.length>1){const a=h[0],b=h[h.length-1],dt=(b.t-a.t)/1000;if(dt>.02)c.vel=b.p.clone().sub(a.p).divideScalar(dt).multiplyScalar(1.6)}
- if(c.vel.length()>12)c.vel.setLength(12);if(c.vel.length()>1.5){meow(1.5);c.spin=(Math.random()-.5)*14}
- hg.c.held=false;hg.c.act=hg.was;hg=null;tone(400,200,.12)}
+function release(){const c=hg.c;c.vel=new THREE.Vector3();hg.c.held=false;hg.c.act=hg.was;hg=null;tone(400,200,.12)}
 // ---- loop
 let last=performance.now();const tmp=new THREE.Vector3();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;gyro();
@@ -157,7 +155,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;gyro();
    const d=new THREE.Vector2(c.grp.position.x-C.position.x,c.grp.position.z-C.position.z).length();if(d>4||d<.6)c.dir+=Math.PI*dt*3}
   if(a=='seguir'){tmp.set(0,0,-1).applyQuaternion(C.quaternion);tmp.y=0;tmp.normalize().multiplyScalar(1.2).add(C.position);tmp.y=0;const dv=tmp.sub(c.grp.position);dv.y=0;const L=dv.length();if(L>.1){dv.multiplyScalar(Math.min(1,dt*1.8*c.spd));c.grp.position.add(dv);oy=Math.abs(Math.sin(t*12))*s*.05}}
   if(c.held){rz+=Math.sin(t*5)*.12;c.sh.visible=false}else{c.sh.visible=true;c.vel=c.vel||new THREE.Vector3();const P=c.grp.position;if(P.y>0||c.vel.lengthSq()>1e-4){c.vel.y-=dt*9.8;P.addScaledVector(c.vel,dt);
-   if(c.spin){c.ang=(c.ang||0)+c.spin*dt;rz+=c.ang}
+   
    if(P.y<=0){P.y=0;if(Math.abs(c.vel.y)>1)tone(200,80,.15,'sine',.3);c.vel.y=-c.vel.y*.35;c.vel.x*=.6;c.vel.z*=.6;c.spin=(c.spin||0)*.4;if(Math.abs(c.vel.y)<.4){c.vel.set(0,0,0);c.spin=0;c.ang=0}}
    const fl=P.clone().sub(C.position);fl.y=0;if(fl.length()>6){fl.setLength(6);P.x=C.position.x+fl.x;P.z=C.position.z+fl.z;c.vel.x*=-.5;c.vel.z*=-.5}}else if(P.y<0)P.y=0}
   if(play)c.f=(c.f+dt*15*c.spd)%imgs.length;
