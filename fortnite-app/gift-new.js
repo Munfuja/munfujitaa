@@ -28,7 +28,9 @@ body[data-screen=gift] #bgfill{background:url(assets/new/bg_blue.jpg) center/cov
 #srch .sr .p{right:52px!important;top:auto!important;bottom:7px;font:italic 900 19px Montserrat,sans-serif!important;color:#7fb3e6!important;transform:none!important}
 #srch .sr .c{display:block!important;left:auto!important;right:6px;top:auto!important;bottom:3px;width:30px!important;height:30px!important;background:url(assets/new/coin.png) center/contain no-repeat!important;opacity:.7;border:0!important}
 #srch .none{left:78px!important;top:300px!important;font:900 22px Montserrat!important}
-#gsx{left:387px!important;top:229px!important;width:32px!important;height:32px!important;z-index:7!important;border-radius:3px}
+#gsx{left:392px!important;top:231px!important;width:43px!important;height:25px!important;z-index:7!important;border:0!important;background:url(assets/new/x_n.png) center/contain no-repeat!important}
+#gsx:before,#gsx:after{display:none!important}
+#gsx:hover{background-image:url(assets/new/x_h.png)!important;width:34px!important;height:26px!important;left:397px!important}
 #itemcv{transform:translateX(289px) translateY(62px)}
 .screen[data-screen=gift] #itemcv.holo,.screen[data-screen=gift] #giftart.holo{animation:gnholo .9s ease-out}
 #gnalt.holo{animation:gnholo2 .9s ease-out}
@@ -158,13 +160,14 @@ function show(i,fx){const L=items(),cap=$('#gncap');idx=i;const m=L[i];
 function cycle(on){clearInterval(cyc);if(!on)return;cyc=setInterval(()=>{if(document.body.dataset.screen!=='gift'||!loaded)return;const L=items();if(L.length>1)show((idx+1)%L.length,true)},3200)}
 n.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.th');if(t){const k=[...n.querySelectorAll('.th')].indexOf(t);show(k,true);cycle(true)}});
 let tm=[];
-function enter(){tm.forEach(clearTimeout);tm=[];loaded=false;rows.forEach(r=>r.classList.add('load'));$('#gnpane').classList.add('off');$('#gncap').classList.add('off');$('#gnld').style.display='none';$('#gnld').style.display='none';cycle(false);sync();
+function enter(){tm.forEach(clearTimeout);tm=[];if(window.__gflt)window.__gflt();const sx=$('#gsx');if(sx)sx.style.display='none';const sr0=$('#srch');if(sr0){sr0.style.display='none';sr0.querySelectorAll('.sr').forEach(e=>e.remove())};loaded=false;rows.forEach(r=>r.classList.add('load'));$('#gnpane').classList.add('off');$('#gncap').classList.add('off');$('#gnld').style.display='none';$('#gnld').style.display='none';cycle(false);sync();
  tm.push(setTimeout(()=>{$('#gnmsg').style.display='none';$('#gnld').style.display='none'},800));
  tm.push(setTimeout(()=>{loaded=true;$('#gnld').style.display='none';$('#gnpane').classList.remove('off');$('#gncap').classList.remove('off');show(0,false);cycle(true);rows.forEach((r,i)=>tm.push(setTimeout(()=>{r.classList.remove('load');sync()},i*110)));sync()},1900))}
 new MutationObserver(()=>{if(document.body.dataset.screen==='gift')enter()}).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
 // buscador existente (#gsin) encima de la caja nueva
 const si=$('#gsin');if(si){si.style.cssText+=`;left:${62*K+8}px!important;top:${281*K}px!important;width:${500*K}px!important;height:${48*K}px!important;color:#6fb8ff!important;font:900 ${24*K}px Montserrat,sans-serif!important;z-index:6!important`;
- si.addEventListener('input',()=>{const q=si.value.trim().toLowerCase();$('#gnph').style.display=q?'none':'';let y=0;rows.forEach((r,i)=>{const m=!q||(i<6?(T()['r'+i+'n']||''):EX[i-6][0]).toLowerCase().includes(q);r.style.display=m?'':'none';if(m){r.style.top=y+'px';y+=96}})});
+ let lastq='';const flt=()=>{const q=si.value.trim().toLowerCase();lastq=si.value;$('#gnph').style.display=(q||document.activeElement===si)?'none':'';let y=0;rows.forEach((r,i)=>{const m=!q||(i<6?(T()['r'+i+'n']||''):EX[i-6][0]).toLowerCase().includes(q);r.style.display=m?'':'none';r.style.top=(m?y:i*96)+'px';if(m)y+=96})};
+ si.addEventListener('input',flt);setInterval(()=>{if(si.value!==lastq)flt()},150);window.__gflt=()=>{si.value='';flt()};
  si.addEventListener('focus',()=>$('#gnph').style.display='none');si.addEventListener('blur',()=>{if(!si.value)$('#gnph').style.display=''})}
 new MutationObserver(()=>{const sr=$('#srch');if(!sr)return;sr.querySelectorAll('.sr').forEach((d,i)=>{const t=(289+77.6*i)+'px';if(d.style.top!==t)d.style.top=t})}).observe($('#srch')||document.body,{childList:true,subtree:true});
 $('#gnback').onclick=()=>window.go&&go('detail');
