@@ -125,7 +125,7 @@ let gloveOn=false;const hc=$('hc'),hx=hc.getContext('2d');
 const FING=[[0,1,2,3,4],[0,5,6,7,8],[9,10,11,12],[13,14,15,16],[0,17,18,19,20]];
 function glove(L){const D2=Math.min(devicePixelRatio,2);if(hc.width!=innerWidth*D2){hc.width=innerWidth*D2;hc.height=innerHeight*D2}hx.setTransform(D2,0,0,D2,0,0);hx.clearRect(0,0,innerWidth,innerHeight);if(!L)return;
  const [x,y]=v2s((L[4].x+L[8].x)/2,(L[4].y+L[8].y)/2);hx.beginPath();hx.arc(x,y,gloveOn?16:20,0,7);hx.fillStyle=gloveOn?'rgba(255,255,255,.75)':'rgba(255,255,255,.35)';hx.fill();hx.lineWidth=2;hx.strokeStyle='rgba(255,255,255,.6)';hx.stroke()}
-function handStep(now){const v=$('cam');if(!HL||!v.videoWidth||v.currentTime==lastVT)return;if(recCtx&&(hskip++%2))return;lastVT=v.currentTime;
+function handStep(now){const v=$('cam');if(!HL||!v.videoWidth||v.currentTime==lastVT)return;if(recCtx&&(hskip++%3))return;lastVT=v.currentTime;
  let r;try{r=HL.detectForVideo(v,now)}catch(e){return}
  const L=r.landmarks&&r.landmarks[0];hs0.textContent=L?'✋ mano detectada':'✋ listo — enseña tu mano';if(!L){glove(null);pinchOn=false;if(hg)release();return}
  const t=L[4],i=L[8],w=L[0],m=L[9];const hs=Math.hypot(w.x-m.x,w.y-m.y,(w.z-m.z))||.1;const d=Math.hypot(t.x-i.x,t.y-i.y,(t.z-i.z))/hs;
@@ -160,22 +160,24 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;gyro();
    const fl=P.clone().sub(C.position);fl.y=0;if(fl.length()>6){fl.setLength(6);P.x=C.position.x+fl.x;P.z=C.position.z+fl.z;c.vel.x*=-.5;c.vel.z*=-.5}}else if(P.y<0)P.y=0}
   if(play)c.f=(c.f+dt*15*c.spd)%imgs.length;
   // draw frame
-  const g2=c.cx;g2.clearRect(0,0,FW,FH);g2.filter=hue!=null?`hue-rotate(${hue}deg) saturate(1.8)`:'none';g2.drawImage(imgs[Math.floor(c.f)],0,0);c.tx.needsUpdate=true;
+  const fi=Math.floor(c.f);if(fi!==c.lf){c.lf=fi;const g2=c.cx;g2.clearRect(0,0,FW,FH);g2.drawImage(imgs[fi],0,0);c.tx.needsUpdate=true}
   // billboard toward camera (yaw only)
   c.grp.rotation.y=Math.atan2(C.position.x-c.grp.position.x,C.position.z-c.grp.position.z);
   c.piv.position.y=oy;c.piv.rotation.set(0,ry,rz);c.piv.scale.set(s*sx*c.flip,s*sy,s);c.m.material.opacity=op;
   const shs=s*.55*Math.max(.35,1-oy/(s*1.2));c.sh.scale.set(shs,shs*.6,1);c.sh.material.opacity=op*Math.max(.3,1-oy/s)}
  parts=parts.filter(p=>{const u=p.userData;u.l-=dt*(u.slow?.35:.9);if(!u.slow)u.v.y-=dt*4;p.position.addScaledVector(u.v,dt*(u.slow?.3:1));p.material.opacity=Math.max(0,u.l);if(u.l<=0){S.remove(p);return false}return true});
- handStep(now);R.render(S,C);if(recCtx&&now-lastRec>=32){lastRec=now;comp(recCtx)}requestAnimationFrame(loop)}
+ handStep(now);R.render(S,C);if(recCtx)fitBg();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 // ---- foto / video (compone cámara + 3D)
 const out=document.createElement('canvas');let lastRec=0,hskip=0,recCtx=null,rec=null,vmode=false,blob;
 function comp(x){const W=out.width,H=out.height,v=$('cam');if(v.videoWidth){const k=Math.max(W/v.videoWidth,H/v.videoHeight);x.drawImage(v,(W-v.videoWidth*k)/2,(H-v.videoHeight*k)/2,v.videoWidth*k,v.videoHeight*k)}else{x.fillStyle='#222';x.fillRect(0,0,W,H)}x.drawImage($('gl'),0,0,W,H)}
+let vt=null;function startBg(){const v=$('cam');if(!v.videoWidth)return;vt=vt||new THREE.VideoTexture(v);vt.minFilter=vt.magFilter=THREE.LinearFilter;S.background=vt;fitBg()}
+function fitBg(){if(!vt)return;const v=$('cam'),a=innerWidth/innerHeight,va=v.videoWidth/v.videoHeight;if(a<va){vt.repeat.set(a/va,1);vt.offset.set((1-a/va)/2,0)}else{vt.repeat.set(1,va/a);vt.offset.set(0,(1-va/a)/2)}}
 function prep(vid){const k=vid?720/innerWidth:2;out.width=Math.round(innerWidth*k/2)*2;out.height=Math.round(innerHeight*k/2)*2;return out.getContext('2d',{alpha:false})}
 $('mode').onclick=()=>{if(rec)return;vmode=!vmode;$('mode').textContent=vmode?'🎥':'📷'};
 $('shut').onclick=()=>{if(!vmode){const x=prep();comp(x);$('flash').style.opacity=1;setTimeout(()=>$('flash').style.opacity=0,120);out.toBlob(b=>show(b,'img'),'image/jpeg',.92);tone(1200,600,.08,'square',.1);return}
  if(rec){rec.stop();return}const mt=['video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!mt)return;
- recCtx=prep(true);lastRec=0;rec=new MediaRecorder(out.captureStream(30),{mimeType:mt,videoBitsPerSecond:6e6});const ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);rec.onstop=()=>{recCtx=null;rec=null;$('shut').classList.remove('rec');show(new Blob(ch,{type:mt}),'vid')};rec.start();$('shut').classList.add('rec')};
+ startBg();R.setPixelRatio(720/innerWidth);rs();recCtx=1;rec=new MediaRecorder($('gl').captureStream(30),{mimeType:mt,videoBitsPerSecond:8e6});const ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);rec.onstop=()=>{recCtx=null;S.background=null;R.setPixelRatio(Math.min(devicePixelRatio,2));rs();rec=null;$('shut').classList.remove('rec');show(new Blob(ch,{type:mt}),'vid')};rec.start();$('shut').classList.add('rec')};
 function show(b,k){blob=b;const u=URL.createObjectURL(b);$('pm').innerHTML=k=='img'?`<img src="${u}">`:`<video src="${u}" controls autoplay loop playsinline></video>`;$('prev').style.display='flex'}
 $('pc').onclick=()=>$('prev').style.display='none';
 $('save').onclick=async()=>{const ext=blob.type.includes('mp4')?'mp4':blob.type.includes('webm')?'webm':'jpg';const f=new File([blob],'gato-ar.'+ext,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click()}};
