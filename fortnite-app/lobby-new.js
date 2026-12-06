@@ -56,30 +56,28 @@ body[data-screen=lobby] #txvb,body[data-screen=lobby] #txvb span{opacity:1!impor
 .screen[data-screen=lobby] .slot:hover{box-shadow:0 0 0 3px #fff}
 .screen[data-screen=lobby] .slot:hover:after{}
 .screen[data-screen=lobby] .slot .tp{display:none}
-body[data-screen=lobby] #txnav .tn:not(.cur):hover{box-shadow:inset 0 0 0 2px #fff;border-radius:12px;height:46px;padding:0 24px}
-#lpan .h,#lbr .h{border-radius:14px}
-#lpan .h:hover,#lbr .h:hover{transform:none;filter:none;outline:3px solid #fff;outline-offset:-1px}
-#lpan .h:active,#lbr .h:active{transform:scale(.97);filter:brightness(.92)}
+#txnav .tn{position:relative}
+#txnav .tn:not(.cur):hover::after{content:"";position:absolute;inset:-5px -12px;border:2px solid #fff;border-radius:12px;pointer-events:none;box-shadow:0 0 8px rgba(255,255,255,.5)}
 #lnf{pointer-events:auto;transition:box-shadow .12s,border-color .12s}#lnf:hover{border-color:#fff;box-shadow:0 0 22px #fff,inset 0 0 0 2px #fff}
+#lpan .h,#lbr .h{position:absolute;border-radius:14px;pointer-events:auto;cursor:pointer;transition:box-shadow .15s,transform .12s;overflow:visible}
+#lpan .h img,#lbr .h img{display:block;width:100%;height:100%;pointer-events:none;transition:filter .15s;-webkit-user-drag:none}
+#lpan .h:hover,#lbr .h:hover{box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(255,255,255,.35),0 0 14px 4px rgba(255,255,255,.4)}
+#lpan .h:hover img,#lbr .h:hover img{filter:brightness(1.12) saturate(1.3)}
+#lpan .h:active,#lbr .h:active{transform:scale(.97)}
+#lpan .h:after,#lbr .h:after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);background-size:250% 100%;background-position:150% 0}
+#lpan .h:hover:after,#lbr .h:hover:after{opacity:1;animation:lsh .6s ease-out}
+@keyframes lsh{from{background-position:150% 0}to{background-position:-50% 0}}
+#lbr .h.lvl:hover+.tip{display:block}
 #lbr .tip{position:absolute;left:330px;top:30px;width:138px;height:62px;border-radius:14px;background:rgba(150,80,140,.92);border:2px solid #f2d6ee;color:#fff;font:800 17px/1.15 Montserrat;text-align:center;padding-top:10px;display:none;pointer-events:none;box-sizing:border-box}
 #lbr .tip small{display:block;font:600 14px Montserrat;opacity:.85}
-#lbr img[src*="/lvl."]:hover+.tip{display:block}
 #lmA,#lmB{position:absolute;left:76px;width:277px;border-radius:10px;pointer-events:none}
 #lmA{top:594px;height:44px;background:#a05c92}
 #lmB{top:644px;height:42px;background:linear-gradient(90deg,#d9b6ff,#ffd3ef,#cfa8ff);border:2px solid #9ad8ff;box-sizing:border-box}
 
 .screen[data-screen=lobby] .gl[style*="72,54,34"],.screen[data-screen=lobby] [data-t^="mode."],.screen[data-screen=lobby] img[src*="mode_play"],.screen[data-screen=lobby] img[src*="mode_select"]{display:none!important}
 #lpan{position:absolute;left:83px;top:308px;width:362px;height:482px;border-radius:18px;background:rgba(79,26,70,.95);transform:scale(1.036);transform-origin:0 0;z-index:4}
-#lpan img{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none}
-#lpan .h{pointer-events:auto;cursor:pointer;transition:transform .12s,filter .12s}
-#lpan .h:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.12)}
-#lpan .h:active{transform:scale(.97);filter:brightness(.92)}
 .screen[data-screen=lobby] .gl[style*="255,250,238"],.screen[data-screen=lobby] img[src*="lvl_tile_i"],.screen[data-screen=lobby] img[src*="rank_tile_i"],.screen[data-screen=lobby] img[src*="music_tile_i"],.screen[data-screen=lobby] img[src*="lobby_b_mic_i"],.screen[data-screen=lobby] [data-t="player.level"],.screen[data-screen=lobby] [data-t="player.levelLabel"],.screen[data-screen=lobby] [data-t="bar.chat"],.screen[data-screen=lobby] [data-t="bar.emote"],.screen[data-screen=lobby] [data-t="bar.back"]{display:none!important}
 #lbr{position:absolute;left:1325px;top:582px;width:571px;height:320px;transform:scale(1.04);transform-origin:0 0;z-index:4;pointer-events:none}
-#lbr img{position:absolute;-webkit-user-drag:none}
-#lbr .h{pointer-events:auto;cursor:pointer;transition:transform .12s,filter .12s}
-#lbr .h:hover{transform:translateY(-2px) scale(1.04);filter:brightness(1.15)}
-#lbr .h:active{transform:scale(.96);filter:brightness(.9)}
 
 :root{--ex:0px}
 #nav{top:calc(var(--ex)/-2)!important}
@@ -115,12 +113,12 @@ L.appendChild(tag);
 {const nb=L.querySelector('.newsbox');if(nb){const f=document.createElement('div');f.id='lnf';nb.appendChild(f)}}
 {const I=[['lvl',347,113,104,104,''],['mus',467,113,104,104,''],['chat',58,249,160,48,'chat'],['emote',242,249,176,48,'emote'],['back',442,249,129,48,'back']];
  const d=document.createElement('div');d.id='lbr';
- d.innerHTML=I.map(([n,x,y,w,h,a])=>`<img src="assets/new/lob/${n}.png" alt="" draggable="false" class="h" ${a?'data-act="'+a+'"':''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">`).join('');
- {const lv=d.querySelector('img[src*="/lvl."]');if(lv){const t=document.createElement('div');t.className='tip';t.innerHTML='80,000 XP<small>to next LVL</small>';lv.after(t)}}L.appendChild(d)}
+ d.innerHTML=I.map(([n,x,y,w,h,a])=>`<div class="h ${n}" ${a?'data-act="'+a+'"':''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img src="assets/new/lob/${n}.png" alt="" draggable="false"></div>`).join('');
+ {const lv=d.querySelector('.h.lvl');if(lv){const t=document.createElement('div');t.className='tip';t.innerHTML='80,000 XP<small>to next LVL</small>';lv.after(t)}}L.appendChild(d)}
 
 {const O=[10,10],I=[['t1',49,54,283,59,0],['t2',50,123,282,59,0],['row',27,225,328,75,1],['nox',27,316,328,75,1],['play',27,407,328,80,1]];
  const d=document.createElement('div');d.id='lpan';
- d.innerHTML=I.map(([n,x,y,w,h,hv])=>`<img src="assets/new/lob/${n}.png" alt="" draggable="false" class="${hv?'h':''}" ${n=='play'?'data-act="ready"':''} style="left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px">`).join('');
+ d.innerHTML=I.map(([n,x,y,w,h,hv])=>hv?`<div class="h" ${n=='play'?'data-act="ready"':''} style="left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px"><img src="assets/new/lob/${n}.png" alt="" draggable="false"></div>`:`<img src="assets/new/lob/${n}.png" alt="" draggable="false" style="position:absolute;left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px;pointer-events:none">`).join('');
  L.appendChild(d)}
 
 const inf=document.createElement('div');inf.id='linf';
