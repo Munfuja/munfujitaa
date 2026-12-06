@@ -72,6 +72,38 @@
   #socset .main h4{margin:26px 0 8px;font:900 22px Montserrat;color:#fff;letter-spacing:.04em}
   #socset .main .r{display:flex;align-items:center;padding:14px 18px;margin:6px 0;border-radius:8px;background:rgba(40,70,160,.28)}#socset .main .r b{margin-left:auto;font:700 22px Montserrat;color:#dbe8ff}
   #socset .bk{position:absolute;right:130px;bottom:50px;padding:16px 44px;border-radius:10px;background:#3f86e6;color:#0a1a55;font:italic 400 28px 'Archivo Black';cursor:pointer}
+
+  /* === tema real: ciruela oscura, panel a pantalla completa === */
+  #socp{left:1301px;width:657px;top:calc(var(--ex,0px)/-2 + 21px);height:calc(921px + var(--ex,0px) - 42px);background:linear-gradient(#34163f,#2a1034 45%,#260e30);border-radius:28px;box-shadow:0 12px 50px rgba(10,0,20,.55)}
+  #socdim{background:rgba(25,6,45,.55);top:calc(var(--ex,0px)/-2);bottom:calc(var(--ex,0px)/-2);height:auto}
+  #socp .tabs{left:16px;top:12px;width:500px;height:84px;background:rgba(255,255,255,.1);border-radius:24px}
+  #socp .tb{color:#efe6f5;border-radius:18px}#socp .tb.on{background:#fbdcff;color:#2a1034}
+  #socp .me{width:64px;height:64px;right:38px;top:20px;border:3px solid #1c0a26}
+  #socp .me::after{border-color:#2a1034;width:20px;height:20px;right:-3px;bottom:-3px}
+  #socp .card,#socp .ic4 div,#socp .fh .add,#socp .back u,#socp .pbtn,#socp .padd{background:rgba(255,255,255,.1)}
+  #socp .card span,#socp .pl span,#socp .req span{color:#b9aac4}
+  #socp .ic4 div{color:#efe6f5}#socp .ic4 div:nth-child(2){background:rgba(150,35,50,.6);color:#ff7a8a}
+  #socp .note{color:#e6dcec}#socp .fh{border-top-color:rgba(255,255,255,.1);color:#efe6f5}
+  #socp .pl:hover,#socp .req:hover{background:rgba(255,255,255,.1)}
+  #socp .av{background-color:#3a2a46}#socp .av i,#socp .me::after{border-color:#2a1034}
+  #socp .sbox{border:4px solid #f4eefa;background:#2b1236;border-radius:24px;height:78px;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
+  #socp .sbox input::placeholder{color:#a995b6;opacity:1}
+  #socp .sbox .x{background:#e7d8f3;color:#2a1034}
+  #pg-add .inv{display:none}
+  #socp .sbox:has(input:placeholder-shown) .x{display:none}
+  #socp .sbox{box-shadow:0 0 0 2px rgba(255,255,255,.2)}
+  #pg-add .back{gap:22px;margin:4px 0 20px}
+  #pg-add .back u{width:84px;height:52px;border-radius:14px;font:800 20px Montserrat;color:#efe6f5;gap:8px}
+  #pg-add .back u .si{width:12px!important;height:18px!important}
+  #pg-add .back u::after{content:'ESC';display:inline-block;background:#fff;color:#2a1034;border-radius:5px;padding:1px 6px;font:900 14px Montserrat}
+  #pg-add .sr{margin:26px 0 8px;color:#e6dcec}#pg-add .sr span{display:flex;align-items:center;gap:8px;font:800 22px Montserrat}
+  #socn::before{content:'';width:24px;height:22px;background:currentColor;-webkit-mask:url(assets/soc/people.webp) center/contain no-repeat;mask:url(assets/soc/people.webp) center/contain no-repeat}
+  #socn::after{content:'';width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translate(-3px,-3px)}
+  #pg-add .pl{padding:12px 12px;gap:18px}
+  #pg-add .pl .av{width:66px;height:66px;background-image:radial-gradient(circle at 50% 38%,#5b4c68 0 19%,transparent 20%),radial-gradient(ellipse at 50% 108%,#5b4c68 0 44%,transparent 45%)!important;background-color:#3b2c48;background-size:100% 100%!important}
+  #pg-add .pl b{font-size:25px}
+  #pg-add .padd{height:56px;padding:0 16px;border-radius:12px;color:#d9cfe3;gap:8px}
+  #soctoast{background:linear-gradient(100deg,#fff 0,#fff 44%,#e8fbe9 66%,#d3f6d8)}
   `;
   document.head.appendChild(st);
 
@@ -87,7 +119,7 @@
     + '<div class="ic4"><div>' + mi('lock', 34, 40) + '</div><div style="background:rgba(150,35,50,.55);color:#ff7a8a">' + mi('mic', 30, 40) + '</div><div>' + mi('head', 40, 40) + '</div><div>' + mi('dots', 38, 11) + '</div></div><div class="note">Invite only &middot; Open mic &middot; Voice reporting off</div>'
     + '<div class="pl"><div class="av me2"><i></i></div><div><b class="nm"></b><span>Battle Royale</span></div></div>'
     + '<div class="fh">Friends<span class="sp"></span><div class="add" id="socadd">' + mi('addf', 34, 32) + '</div></div><div class="req" id="socreq"><div class="av" style="background:#3a3f55"></div><div><b style="font:700 24px Montserrat">Friend requests</b><span style="display:block;font:500 20px Montserrat;color:#9fb4e8">DANIEL-GG2017 + 292 others</span></div><div class="badge" style="width:auto;min-width:32px;padding:0 10px;border-radius:16px;box-sizing:border-box">99+</div><span style="margin-left:12px;display:inline-flex">' + mi('chev', 12, 19) + '</span></div>' + rows + '</div>'
-    + '<div class="pg" id="pg-add"><div class="back" id="socback"><u>' + mi('back', 22, 30) + '</u>Add friends</div><div class="sbox"><svg width="30" height="30" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.500" fill="none" stroke="#fff" stroke-width="3"/><path d="M15 15l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><input id="socq" placeholder="Search by display name" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="x" id="socx"><span class="xx"></span></div></div><div class="inv">Invite a friend</div><div class="sr"><b id="socttl" style="font-weight:600">Recent players</b><span id="socn">0</span></div><div id="socres"></div></div>'
+    + '<div class="pg" id="pg-add"><div class="back" id="socback"><u>' + mi('back', 12, 18) + '</u>Add friends</div><div class="sbox"><svg width="30" height="30" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.500" fill="none" stroke="#fff" stroke-width="3"/><path d="M15 15l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><input id="socq" placeholder="Search by display name" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="x" id="socx"><span class="xx"></span></div></div><div class="inv">Invite a friend</div><div class="sr"><b id="socttl" style="font-weight:600">Recent players</b><span id="socn">0</span></div><div id="socres"></div></div>'
     + '<div class="pg" id="pg-prof"><div class="back" id="profback" style="margin-bottom:0"><u>' + mi('back', 22, 30) + '</u></div><div class="pbig"></div><div class="pnm" id="pnm"></div><div class="ptag" id="ptag"></div><div class="psent" id="psent">Friend request sent!</div><div class="pbtn" id="padd">Add friend</div><div class="pbtn">Block</div><div class="pbtn">Report</div></div>'
     + '<div class="pg" id="pg-chat"><h2>Chats</h2><div class="inv" style="background:rgba(40,70,160,.5);color:#fff;height:58px;font-size:22px">New chat</div><div class="empty">No chats yet<small>Your chats will appear here.</small></div></div>'
     + '<div class="pg" id="pg-set"><h2>Settings</h2><div class="setrow" data-s="video">Video</div><div class="setrow">Audio</div><div class="setrow">Controller</div><div class="setrow">Account</div></div>'
@@ -98,8 +130,8 @@
   const me = p.querySelector('.me'), me2 = p.querySelector('.me2'), nm = p.querySelector('.nm');
   const syncMe = () => {
     let A = {}; try { A = JSON.parse(localStorage.getItem('fn_avatar') || '{}'); } catch (e) {}
-    const img = A.icon ? 'url("' + A.icon + '")' : 'url(assets/avatar.webp)';
-    [me, me2].forEach((e) => { if (!e) return; e.style.backgroundImage = img; e.style.backgroundColor = A.color || '#1d6fe0'; e.style.backgroundSize = A.icon ? 'cover' : '150%'; e.style.backgroundPosition = A.icon ? 'center top' : 'center'; });
+    const mc = document.querySelector('#myav .c'), cur = mc && mc.style.backgroundImage, img = A.icon ? 'url("' + A.icon + '")' : (cur && cur !== 'none' ? cur : 'url(assets/avatar.webp)');
+    [me, me2].forEach((e) => { if (!e) return; e.style.backgroundImage = img; e.style.backgroundColor = A.color || '#1d6fe0'; e.style.backgroundSize = (A.icon || (mc && cur && cur !== 'none')) ? 'cover' : '150%'; e.style.backgroundPosition = A.icon ? 'center top' : 'center'; });
     const n = document.querySelector('[data-t="player.name"]'); nm.textContent = n ? n.textContent : 'Player';
   };
   const show = (k) => { p.querySelectorAll('.tb').forEach((t) => t.classList.toggle('on', t.dataset.p === k)); p.querySelectorAll('.pg').forEach((g) => g.classList.remove('on')); p.querySelector('#pg-' + k).classList.add('on'); };
@@ -113,7 +145,7 @@
   tap(dim, () => close());
   tap(me, () => close());
   // zona táctil de la foto: encima de todo (z-index 58, justo debajo del fondo oscuro) y más grande que la foto
-  const hit = document.createElement('div'); hit.id = 'sochit'; hit.style.cssText = 'position:absolute;left:1750px;top:0;width:200px;height:150px;z-index:58;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation';
+  const hit = document.createElement('div'); hit.id = 'sochit'; hit.style.cssText = 'position:absolute;left:1750px;top:calc(var(--ex,0px)/-2);width:200px;height:calc(150px + var(--ex,0px)/2);z-index:58;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation';
   tap(hit, () => (p.classList.contains('on') ? close() : open())); stage.appendChild(hit);
   // solo se cierra cuando la pantalla CAMBIA de verdad (antes se cerraba con cualquier reescritura del atributo)
   let lastScr = document.body.dataset.screen;
