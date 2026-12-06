@@ -169,7 +169,7 @@ body[data-screen="locker"] #vwrap{display:none}body[data-screen="locker"] #bgfx{
 @keyframes p3shade{0%{opacity:.6}30%{opacity:.35}70%{opacity:.1}100%{opacity:0}}
 @keyframes p3in{0%{opacity:0;translate:var(--tx,0) var(--ty,14px)}100%{opacity:1;translate:0 0}}
 .scr3 .rg{position:absolute;left:1848px;top:176px;width:84px;height:84px;border-radius:50%;border:5px solid #4d5fe0;border-top-color:#fff;border-right-color:#8a9bff;box-sizing:border-box;opacity:0}
-</style></head><body data-screen="lobby">
+</style><style id="preflash">html:not(.nui),body:not(.nui){background:#1b0a33!important}body:not(.nui)>*{visibility:hidden!important}body.nui>*{animation:nuif .25s both}@keyframes nuif{from{opacity:0}to{opacity:1}}</style></head><body data-screen="lobby">
 <div id="sa" style="position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);visibility:hidden"></div>
 <div id="bgfill"></div>
 <div id="stage">
@@ -443,4 +443,5 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest||!e.target.clos
 <script src="carousel-ui.js"></script>
 <script src="detail-fix.js"></script>
 <script src="social-ui.js"></script>
+<script>(function(){var f=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add("nui");document.body.classList.add("nui")})})};f();setTimeout(function(){document.documentElement.classList.add("nui");document.body.classList.add("nui")},4000)})()</script>
 </body></html>
