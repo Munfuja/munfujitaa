@@ -123,7 +123,7 @@ g.appendChild(n);{const f=g.querySelector('.full');['v','p'].reverse().forEach(c
 const rows=[],lst=$('#gnlst'),EX=[['RAFITAXPV','assets/pa0.webp'],['HenryRubio09','assets/pa1.webp']];
 const T=()=>(window.TEXTS&&TEXTS.gif)||{};
 for(let i=0;i<8;i++){const r=document.createElement('div');r.className='row load';r.style.top=(i*96)+'px';
- r.innerHTML=`<img class=av src="${i<6?'assets/gav'+i+'.webp':EX[i-6][1]}" alt=""><div class=nm></div><div class=bar><b></b></div><span class=pr></span><img class=cn src="assets/ic_vbucks.webp" alt="" style="opacity:.8"><i class=sp></i>`;
+ r.innerHTML=`<img class=av src="${i<6?'assets/gav'+i+'.webp':EX[i-6][1]}" alt=""><div class=nm></div><div class=bar><b></b></div><span class=pr></span><img class=cn src="assets/vbuck.webp" alt="" style="opacity:.42"><i class=sp></i>`;
  r.onclick=()=>{if(r.classList.contains('load')||r.classList.contains('dis'))return;if(i<6){const z=g.querySelectorAll('.grow')[i];z&&z.click()}else window.__openC&&window.__openC(EX[i-6][0],EX[i-6][1])};
  lst.appendChild(r);rows.push(r)}
 rows.forEach(r=>{r.onmouseenter=()=>r.classList.add('hv');r.onmouseleave=()=>r.classList.remove('hv')});
