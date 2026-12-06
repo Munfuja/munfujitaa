@@ -5,11 +5,11 @@
   const css = document.createElement('style');
   css.textContent = `
   @keyframes fxScreen{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
-  @keyframes fxPop{0%{opacity:0;scale:.55}55%{opacity:1;scale:1.07}78%{scale:.97}100%{scale:1}}
+  @keyframes fxPop{from{opacity:0}to{opacity:1}}
   @keyframes fxFade{from{opacity:0}to{opacity:1}}
   @keyframes fxShake{0%,100%{translate:0 0}18%{translate:-12px 0}36%{translate:10px 0}54%{translate:-7px 0}72%{translate:4px 0}}
-  @keyframes fxTile{from{opacity:0;translate:0 24px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
-  @keyframes fxArt{0%{opacity:0;translate:60px 0;scale:.9}100%{opacity:1;translate:0 0;scale:1}}
+  @keyframes fxTile{from{opacity:0}to{opacity:1}}
+  @keyframes fxArt{from{opacity:0}to{opacity:1}}
   @keyframes fxThumb{from{opacity:0;translate:-18px 0}to{opacity:1;translate:0 0}}
   @keyframes fxPulse{0%,100%{opacity:1}50%{opacity:.55}}
   @keyframes fxConf{0%{opacity:1;translate:0 0;rotate:0deg}100%{opacity:0;translate:var(--x) var(--y);rotate:var(--r)}}

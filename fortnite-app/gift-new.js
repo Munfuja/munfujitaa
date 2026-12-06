@@ -35,8 +35,8 @@ body[data-screen=gift] #bgfill{background:url(assets/new/bg_blue.jpg) center/cov
 #itemcv{transform:translateX(289px) translateY(62px)}
 .screen[data-screen=gift] #itemcv.holo,.screen[data-screen=gift] #giftart.holo{animation:gnholo .9s ease-out}
 #gnalt.holo{animation:gnholo2 .9s ease-out}
-@keyframes gnholo2{0%{opacity:0;filter:brightness(3) saturate(0) drop-shadow(0 0 18px #3cf);transform:scaleY(.15)}35%{opacity:.8;filter:brightness(2.2) drop-shadow(0 0 22px #5ff)}100%{opacity:1;filter:none;transform:none}}
-@keyframes gnholo{0%{opacity:0;filter:brightness(3) saturate(0) drop-shadow(0 0 18px #3cf);transform:translateX(289px) translateY(62px) scaleY(.15)}35%{opacity:.8;filter:brightness(2.2) hue-rotate(-20deg) drop-shadow(0 0 22px #5ff)}100%{opacity:1;filter:none;transform:translateX(289px) translateY(62px) scaleY(1)}}
+@keyframes gnholo2{0%{opacity:0;filter:brightness(3) saturate(0) drop-shadow(0 0 18px #3cf);transform:scaleY(1)}35%{opacity:.8;filter:brightness(2.2) drop-shadow(0 0 22px #5ff)}100%{opacity:1;filter:none;transform:none}}
+@keyframes gnholo{0%{opacity:0;filter:brightness(3) saturate(0) drop-shadow(0 0 18px #3cf);transform:translateX(289px) translateY(62px) scaleY(1)}35%{opacity:.8;filter:brightness(2.2) hue-rotate(-20deg) drop-shadow(0 0 22px #5ff)}100%{opacity:1;filter:none;transform:translateX(289px) translateY(62px) scaleY(1)}}
 #gnalt{transform-origin:50% 100%;position:absolute;left:1355px;top:73px;width:727px;height:727px;object-fit:contain;transition:opacity .25s;filter:drop-shadow(0 18px 24px rgba(0,30,90,.45));display:none;z-index:1;pointer-events:none}
 #giftart{left:1440px!important;top:150px!important;width:480px!important;height:600px!important}
 #gn{position:absolute;inset:0;pointer-events:none;z-index:3;font-family:'Montserrat','Archivo Black',sans-serif}
