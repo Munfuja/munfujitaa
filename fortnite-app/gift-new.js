@@ -3,10 +3,13 @@
 const $=s=>document.querySelector(s),g=$('.screen[data-screen="gift"]');if(!g)return;
 const K=.808; // captura 1918x1140 -> escenario 921 de alto
 const st=document.createElement('style');st.textContent=`
-.screen[data-screen=gift]>.full{content:url(assets/new/bg_gifting.jpg);object-fit:cover;object-position:left top}
+.screen[data-screen=gift]>.full{content:url(assets/new/bg_blue.jpg);object-fit:cover;object-position:center}
+.gbg{position:absolute;pointer-events:none;z-index:0}
+.gbg.v{inset:0;background:radial-gradient(ellipse 70% 60% at 100% 0%,rgba(0,22,80,.62),rgba(0,22,80,0) 70%),radial-gradient(ellipse 55% 30% at 78% 100%,rgba(150,215,255,.38),rgba(150,215,255,0) 70%)}
+.gbg.p{left:0;top:0;width:812px;height:100%;clip-path:polygon(0 0,100% 0,92% 100%,0 100%);background:linear-gradient(100deg,#0a4fc2 0%,#1465d4 55%,#1a6fdc 100%);box-shadow:inset -40px 0 60px -30px rgba(0,30,110,.35)}
 .screen[data-screen=gift]>.t,.screen[data-screen=gift]>i.gc,.screen[data-screen=gift]>i.gr,.screen[data-screen=gift]>i.gb2,.screen[data-screen=gift]>.gn,.screen[data-screen=gift]>.go,.screen[data-screen=gift]>.gp,.screen[data-screen=gift]>.chip,.screen[data-screen=gift]>.hz{display:none!important}
 .screen[data-screen=gift]>.grow{pointer-events:none!important}
-body[data-screen=gift] #bgfill{background:url(assets/new/bg_gifting.jpg) center/cover no-repeat}
+body[data-screen=gift] #bgfill{background:url(assets/new/bg_blue.jpg) center/cover no-repeat}
 .screen[data-screen=gift]>div[style*=scr_gift_v4]{display:none!important}
 #giftart{left:1440px!important;top:150px!important;width:480px!important;height:600px!important}
 #gn{position:absolute;inset:0;pointer-events:none;z-index:3;font-family:'Montserrat','Archivo Black',sans-serif}
@@ -77,7 +80,7 @@ n.innerHTML=`<div class=L><div class="a h1">GIFTING</div><div class="a h2" id="g
 <div class="a ld" id="gnld">LOADING...</div>
 <div class=btn style="left:1461px;width:249px" id="gnpol">GIFTING POLICY</div>
 <div class=btn style="left:1735px;width:161px;pointer-events:auto" id="gnback"><span class=esc>ESC</span>BACK</div></div>`;
-g.appendChild(n);
+g.appendChild(n);{const f=g.querySelector('.full');['v','p'].reverse().forEach(c=>{const d=document.createElement('div');d.className='gbg '+c;f?f.after(d):g.prepend(d)})}
 const rows=[],lst=$('#gnlst');
 const T=()=>(window.TEXTS&&TEXTS.gif)||{};
 for(let i=0;i<6;i++){const r=document.createElement('div');r.className='row load';r.style.top=(i*96)+'px';
