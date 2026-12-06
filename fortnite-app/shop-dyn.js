@@ -437,8 +437,9 @@
           pv.className = (trk ? 'cover' : tall ? 'tall' : 'sq');
           pv.innerHTML = trk
             ? '<div class="cvf"><img alt="" src="' + src + '"></div><div class="ct">' + (trk.artist || '') + '<b>' + String(trk.title || e.name || '').toUpperCase() + '</b></div>'
-            : (vurl ? '<canvas class="pvv" width="2" height="2"></canvas>' : '<img alt="" src="' + src + '">');
-          if (vurl) { const cvp = pv.querySelector('canvas'), vv = document.createElement('video'); vv.muted = true; vv.loop = true; vv.playsInline = true; vv.autoplay = true; vv.preload = 'auto'; vv.crossOrigin = 'anonymous'; vv.src = vurl;
+            : (vurl ? (window.__APPLE ? '<canvas class="pvv" width="2" height="2"></canvas>' : '<video class="pvv" muted loop autoplay playsinline preload="auto" src="' + String(vurl).replace(/\/mp4-(sm|md|lg)/, '/webm-$1') + '"></video>') : '<img alt="" src="' + src + '">');
+          if (vurl && !window.__APPLE) { const nv = pv.querySelector('video'); if (nv) { nv.muted = true; nv.addEventListener('error', () => { VFAIL.add(vurl); if (cur === url + vurl) { cur = ''; pv.innerHTML = '<img alt="" src="' + src + '">'; } }); const pp0 = nv.play(); pp0 && pp0.catch && pp0.catch(() => {}); } }
+          if (vurl && window.__APPLE) { const cvp = pv.querySelector('canvas'), vv = document.createElement('video'); vv.muted = true; vv.loop = true; vv.playsInline = true; vv.autoplay = true; vv.preload = 'auto'; vv.crossOrigin = 'anonymous'; vv.src = vurl;
             const tmp = document.createElement('canvas'), tg = tmp.getContext('2d', { willReadFrequently: true }), g2 = cvp.getContext('2d');
             const draw = () => { if (!cvp.isConnected || cur !== url + vurl) { try { vv.pause(); vv.removeAttribute('src'); vv.load(); } catch (e2) {} return; }
               if (vv.readyState >= 2 && vv.videoWidth) { const FW = vv.videoWidth / 2 | 0, FH = vv.videoHeight; if (cvp.width !== FW || cvp.height !== FH) { tmp.width = FW * 2; tmp.height = FH; cvp.width = FW; cvp.height = FH; }
