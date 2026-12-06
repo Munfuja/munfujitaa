@@ -113,12 +113,12 @@ L.appendChild(tag);
 {const nb=L.querySelector('.newsbox');if(nb){const f=document.createElement('div');f.id='lnf';nb.appendChild(f)}}
 {const I=[['lvl',347,113,104,104,''],['mus',467,113,104,104,''],['chat',58,249,160,48,''],['emote',242,249,176,48,'emote'],['back',442,249,129,48,'back']];
  const d=document.createElement('div');d.id='lbr';
- d.innerHTML=I.map(([n,x,y,w,h,a])=>`<div class="h ${n}" ${a?'data-act="'+a+'"':''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img src="assets/new/lob/${n}.png" alt="" draggable="false"></div>`).join('');
+ d.innerHTML=I.map(([n,x,y,w,h,a])=>`<div class="h ${n}" ${a?'data-act="'+a+'"':''} style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img src="assets/new/lob/${n}.png?v=2" alt="" draggable="false"></div>`).join('');
  {const lv=d.querySelector('.h.lvl');if(lv){const t=document.createElement('div');t.className='tip';t.innerHTML='80,000 XP<small>to next LVL</small>';lv.after(t)}}L.appendChild(d)}
 
 {const O=[10,10],I=[['t1',49,54,283,59,0],['t2',50,123,282,59,0],['row',27,225,328,75,1],['nox',27,316,328,75,1],['play',27,407,328,80,1]];
  const d=document.createElement('div');d.id='lpan';
- d.innerHTML=I.map(([n,x,y,w,h,hv])=>hv?`<div class="h"  style="left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px"><img src="assets/new/lob/${n}.png" alt="" draggable="false"></div>`:`<img src="assets/new/lob/${n}.png" alt="" draggable="false" style="position:absolute;left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px;pointer-events:none">`).join('');
+ d.innerHTML=I.map(([n,x,y,w,h,hv])=>hv?`<div class="h"  style="left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px"><img src="assets/new/lob/${n}.png?v=2" alt="" draggable="false"></div>`:`<img src="assets/new/lob/${n}.png" alt="" draggable="false" style="position:absolute;left:${x-O[0]}px;top:${y-O[1]}px;width:${w}px;height:${h}px;pointer-events:none">`).join('');
  L.appendChild(d)}
 
 const inf=document.createElement('div');inf.id='linf';

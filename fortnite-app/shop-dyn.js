@@ -90,7 +90,7 @@
   #shoprow.dyn .dt .cmp{position:absolute;inset:0 0 30px 0}
   #shoprow.dyn .dt .cmp .ic{position:absolute;width:56px;height:56px;border-radius:8px;background-size:cover;background-position:center;box-shadow:0 4px 8px rgba(0,0,30,.4)}
   #shoprow.dyn .dt .cmp .hero{position:absolute;right:-6px;top:-6px;bottom:0;width:62%;background-size:auto 112%;background-position:right 30%;background-repeat:no-repeat}
-  #shopbg{position:absolute;inset:-70px -300px;pointer-events:none;z-index:0}
+  #shopbg{position:absolute;inset:calc(-70px - var(--ex,0px)/2) -300px;pointer-events:none;z-index:0}
   #shopbg i{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}#shopbg i.on{opacity:1}
   #dynart{position:absolute;left:1020px;top:120px;width:820px;height:690px;object-fit:contain;display:none;z-index:1;pointer-events:none}`;
   document.head.appendChild(css);

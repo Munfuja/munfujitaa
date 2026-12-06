@@ -169,7 +169,7 @@ body[data-screen="locker"] #vwrap{display:none}body[data-screen="locker"] #bgfx{
 @keyframes p3shade{0%{opacity:.6}30%{opacity:.35}70%{opacity:.1}100%{opacity:0}}
 @keyframes p3in{0%{opacity:0;translate:var(--tx,0) var(--ty,14px)}100%{opacity:1;translate:0 0}}
 .scr3 .rg{position:absolute;left:1848px;top:176px;width:84px;height:84px;border-radius:50%;border:5px solid #4d5fe0;border-top-color:#fff;border-right-color:#8a9bff;box-sizing:border-box;opacity:0}
-</style><style id="preflash">html:not(.nui),body:not(.nui){background:#1b0a33!important}body:not(.nui)>*{visibility:hidden!important}body.nui>*{animation:nuif .25s backwards}@keyframes nuif{from{opacity:0}to{opacity:1}}</style></head><body data-screen="lobby">
+</style><style>#nav{top:calc(var(--ex,0px)/-2)!important}</style><style id="preflash">html:not(.nui),body:not(.nui){background:#1b0a33!important}body:not(.nui)>*{visibility:hidden!important}body.nui>*{animation:nuif .25s backwards}@keyframes nuif{from{opacity:0}to{opacity:1}}</style></head><body data-screen="lobby">
 <div id="sa" style="position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);visibility:hidden"></div>
 <div id="bgfill"></div>
 <div id="stage">
@@ -428,20 +428,20 @@ document.addEventListener("pointermove",e=>{if(on&&Math.hypot(e.clientX-sx,e.cli
 document.addEventListener("contextmenu",e=>{if(!e.target.closest||!e.target.closest("input"))e.preventDefault()});
 })();
 </script>
-<script src="shop-dyn.js"></script><script src="nav-text.js"></script>
-<script src="fx.js"></script>
-<script src="screens.js"></script>
-<script src="gift-ui.js"></script>
-<script src="gift-new.js"></script>
-<script src="lobby-new.js"></script>
-<script src="fs-pc.js"></script><script src="billboard.js"></script>
-<script src="anim-new.js"></script>
-<script src="avatar-ui.js"></script>
-<script src="locker-ui.js"></script>
-<script src="owned-ui.js"></script>
-<script src="overlay-nav.js"></script>
-<script src="carousel-ui.js"></script>
-<script src="detail-fix.js"></script>
-<script src="social-ui.js"></script>
+<script src="shop-dyn.js?v=20261206b"></script><script src="nav-text.js?v=20261206b"></script>
+<script src="fx.js?v=20261206b"></script>
+<script src="screens.js?v=20261206b"></script>
+<script src="gift-ui.js?v=20261206b"></script>
+<script src="gift-new.js?v=20261206b"></script>
+<script src="lobby-new.js?v=20261206b"></script>
+<script src="fs-pc.js?v=20261206b"></script><script src="billboard.js?v=20261206b"></script>
+<script src="anim-new.js?v=20261206b"></script>
+<script src="avatar-ui.js?v=20261206b"></script>
+<script src="locker-ui.js?v=20261206b"></script>
+<script src="owned-ui.js?v=20261206b"></script>
+<script src="overlay-nav.js?v=20261206b"></script>
+<script src="carousel-ui.js?v=20261206b"></script>
+<script src="detail-fix.js?v=20261206b"></script>
+<script src="social-ui.js?v=20261206b"></script>
 <script>(function(){var f=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add("nui");document.body.classList.add("nui")})})};f();setTimeout(function(){document.documentElement.classList.add("nui");document.body.classList.add("nui")},4000)})()</script>
 </body></html>
