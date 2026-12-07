@@ -21,9 +21,7 @@ h1{font-size:42px;line-height:.95;text-align:center;color:#fff;text-shadow:0 4px
 <div id="bg"></div><canvas id="gl"></canvas>
 <div id="top" style="display:none"><button id="back">← Elegir</button><div id="cnt">0 squish</div></div>
 <div id="tip" style="display:none">Aprieta, arrastra, pellizca con 2 dedos 👆</div>
-<div id="tools" style="display:none">
-<button class="t on" data-m="lento">🐌 Slow rising</button><button class="t" data-m="rapido">⚡ Rebota</button><button class="t" data-m="mochi">🍡 Mochi</button><button class="t" data-m="jelly">🍮 Gelatina</button>
-</div>
+
 <div id="menu"><h1>Squishy<br>Peluches</h1><div class="sub">¿A quién vas a aplastar?</div><div id="pick"></div></div>
 <script>
 {
@@ -36,8 +34,8 @@ function squish(v=.5,dur=.25,f=500){try{const a=A(),n=a.sampleRate*dur,b=a.creat
 function boing(){try{const a=A(),o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(180,a.currentTime);o.frequency.exponentialRampToValueAtTime(420,a.currentTime+.15);o.frequency.exponentialRampToValueAtTime(260,a.currentTime+.3);g.gain.setValueAtTime(.12,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.35);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.35)}catch(e){}}
 // ---- menú
 IM.forEach((s,i)=>{const b=document.createElement('button');b.className='ch';b.innerHTML=`<img src="${s}">`;b.onclick=()=>{A();squish(.6,.3);start(i)};$('pick').appendChild(b)});
-$('back').onclick=()=>{$('menu').style.display='flex';['top','tools','tip'].forEach(k=>$(k).style.display='none')};
-let mode='lento';document.querySelectorAll('.t').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.t').forEach(z=>z.classList.toggle('on',z==b));boing()});
+$('back').onclick=()=>{$('menu').style.display='flex';['top','tip'].forEach(k=>$(k).style.display='none')};
+let mode='lento';
 const MODES={lento:{k:4,d:.86,ret:.012},rapido:{k:180,d:.88,ret:1},mochi:{k:25,d:.8,ret:.15},jelly:{k:90,d:.965,ret:1}};
 // ---- WebGL malla
 const cv=$('gl'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:true});
@@ -58,7 +56,7 @@ let cur=-1,count=0,bw,bh,ox,oy;
 function layout(){const im=imgs[cur];const s=Math.min(W*.92/im.width,H*.68/im.height);bw=im.width*s;bh=im.height*s;ox=(W-bw)/2;oy=H*.53-bh/2;
  for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++){const k=j*(NX+1)+i;rest[k*2]=ox+i/NX*bw;rest[k*2+1]=oy+j/NY*bh}pos.set(rest);vel.fill(0)}
 function start(i){cur=i;const go=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,imgs[i]);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);layout()};
- imgs[i].complete?go():imgs[i].onload=go;$('menu').style.display='none';['top','tools','tip'].forEach(k=>$(k).style.display='');$('tip').style.opacity=1;setTimeout(()=>$('tip').style.opacity=0,4000);
+ imgs[i].complete?go():imgs[i].onload=go;$('menu').style.display='none';['top','tip'].forEach(k=>$(k).style.display='');$('tip').style.opacity=1;setTimeout(()=>$('tip').style.opacity=0,4000);
  try{count=+localStorage['sq'+i]||0}catch(e){count=0}$('cnt').textContent=count+' squish'}
 addEventListener('resize',()=>cur>=0&&layout());
 // ---- toques
@@ -68,7 +66,7 @@ cv.addEventListener('pointerdown',e=>{if(cur<0)return;const r=Math.min(bw,bh)*.4
  T[e.pointerId]={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now(),g,r};squish(.55,.28,420+Math.random()*200);count++;$('cnt').textContent=count+' squish';try{localStorage['sq'+cur]=count}catch(e){}
  if(navigator.vibrate)navigator.vibrate(8)});
 cv.addEventListener('pointermove',e=>{const t=T[e.pointerId];if(!t)return;const mv=Math.hypot(e.clientX-t.x,e.clientY-t.y);t.x=e.clientX;t.y=e.clientY;if(mv>14&&Math.random()<.3)squish(.25,.15,300)});
-function up(e){const t=T[e.pointerId];if(!t)return;delete T[e.pointerId];squish(.3,.35,260);if(mode=='rapido'||mode=='jelly')setTimeout(boing,60)}
+function up(e){const t=T[e.pointerId];if(!t)return;delete T[e.pointerId];squish(.3,.35,260);}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 // ---- física
 function step(dt){const m=MODES[mode];const now=performance.now();
