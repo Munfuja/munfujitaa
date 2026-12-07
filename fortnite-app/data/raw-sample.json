@@ -31,7 +31,7 @@
     "id": "MandoCloneWars",
     "name": "Star Wars",
     "index": 35,
-    "rank": 188,
+    "rank": 182,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
     "displayType": "tileGrid"
@@ -384,7 +384,7 @@
     "id": "JT120426",
     "name": "Jam Tracks",
     "index": 36,
-    "rank": 179,
+    "rank": 180,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
     "displayType": "expandableList"
