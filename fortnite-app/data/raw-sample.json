@@ -7,365 +7,116 @@
  ],
  "sample": [
   {
-   "regularPrice": 3600,
-   "finalPrice": 2000,
-   "devName": "[VIRTUAL]1 x The Mandalorian (Pen & Ink), 1 x Beskar Spear, 1 x Beskar Mythosaur, 1 x Modified Beskar Hallikset, 1 x Modified Beskar Hallikset, 1 x Modified Beskar Hallikset, 1 x TIE Fighter Tow for -1 MtxCurrency",
-   "offerId": "v2:/0e777e36e16ac4d890765153634b31997358c8754f44528aeae56998cf47e84d",
-   "inDate": "2026-12-04T00:00:00Z",
-   "outDate": "2026-12-07T23:59:59.999Z",
+   "regularPrice": 1500,
+   "finalPrice": 1500,
+   "devName": "[VIRTUAL]1 x Kyle Broflovski, 1 x Kyle's Warrior Wings for -1 MtxCurrency",
+   "offerId": "v2:/ffa4274b8bd844323665b0babd8c5703ee4e6e2a98cf6c9ba7001eed9dbb0a9a",
+   "inDate": "2026-12-08T00:00:00Z",
+   "outDate": "2026-12-12T23:59:59.999Z",
    "bundle": {
-    "name": "The Mandalorian (Pen & Ink) Bundle",
+    "name": "Kyle Broflovski",
     "info": "Bundle",
-    "image": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/d74f312d1fe7ac7a/renderimage_0.png"
-   },
-   "banner": {
-    "value": "1600 V-Bucks Off",
-    "intensity": "Low",
-    "backendValue": "AmountOff"
+    "image": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/33b9e3eaaac45e0e/renderimage_0.png"
    },
    "giftable": true,
    "refundable": false,
-   "sortPriority": -1,
-   "layoutId": "MandoCloneWars.99",
+   "sortPriority": -2,
+   "layoutId": "StampPark.97",
    "layout": {
-    "id": "MandoCloneWars",
-    "name": "Star Wars",
-    "index": 35,
-    "rank": 182,
+    "id": "StampPark",
+    "name": "South Park",
+    "index": 8,
+    "rank": 194,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
     "displayType": "tileGrid"
    },
    "colors": {
-    "color1": "000000ff",
-    "color2": "1263d3ff",
-    "color3": "000000ff",
-    "textBackgroundColor": "0b218eff"
+    "color1": "a0efafff",
+    "color2": "16a790ff",
+    "color3": "8bdccfff",
+    "textBackgroundColor": "16a790ff"
    },
-   "tileBackgroundMaterial": "ShopTile_Snowfall",
+   "tileBackgroundMaterial": "ShopTile_Bubbles",
    "tileSize": "Size_1_x_1",
-   "displayAssetPath": "/OfferCatalog/DisplayAssets/DA_Featured_ChiliAbide_Bundle",
-   "newDisplayAssetPath": "/OfferCatalog/NewDisplayAssets/S40/DAv2_Bundle_Featured_ChiliAbide",
+   "displayAssetPath": "/OfferCatalog/DisplayAssets/DA_Character_LemurClam",
+   "newDisplayAssetPath": "/OfferCatalog/NewDisplayAssets/S39/DAv2_Character_LemurClam",
    "newDisplayAsset": {
-    "id": "DAv2_Bundle_Featured_ChiliAbide",
+    "id": "DAv2_Character_LemurClam",
     "materialInstances": [],
     "renderImages": [
      {
       "productTag": "Product.BR",
-      "fileName": "cosmo__d74f312d1fe7ac7a_c1fdbbe070b2d13b.png",
-      "image": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/d74f312d1fe7ac7a/renderimage_0.png"
-     },
-     {
-      "productTag": "Product.Juno",
-      "fileName": "cosmo__d74f312d1fe7ac7a_fe9af413dcb70496.png",
-      "image": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/d74f312d1fe7ac7a/renderimage_1.png"
+      "fileName": "cosmo__33b9e3eaaac45e0e_fcaa0aa203abda13.png",
+      "image": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/33b9e3eaaac45e0e/renderimage_0.png"
      }
     ]
    },
    "brItems": [
     {
-     "id": "Character_ChiliAbide",
-     "name": "The Mandalorian (Pen & Ink)",
-     "description": "A bounty hunter on a new kind of mission.",
+     "id": "Character_LemurClam",
+     "name": "Kyle Broflovski",
+     "description": "You know, I learned something today.",
      "type": {
       "value": "outfit",
       "displayValue": "Outfit",
       "backendValue": "AthenaCharacter"
      },
      "rarity": {
-      "value": "starwars",
-      "displayValue": "Star Wars Series",
+      "value": "epic",
+      "displayValue": "Epic",
       "backendValue": "EFortRarity::Epic"
      },
-     "series": {
-      "value": "Star Wars Series",
-      "image": "https://fortnite-api.com/images/cosmetics/series/columbusseries.png",
-      "colors": [
-       "ffd800ff",
-       "2555b2ff",
-       "0a1833ff",
-       "040a14ff",
-       "050500ff"
-      ],
-      "backendValue": "ColumbusSeries"
-     },
      "set": {
-      "value": "The Mandalorian",
-      "text": "Part of the The Mandalorian set.",
-      "backendValue": "ProcessNotebook"
+      "value": "Gonna Have Myself A Time",
+      "text": "Part of the Gonna Have Myself A Time set.",
+      "backendValue": "ManyHappy"
      },
      "introduction": {
       "chapter": "7",
-      "season": "2",
-      "text": "Introduced in Chapter 7, Season 2.",
-      "backendValue": 40
+      "season": "1",
+      "text": "Introduced in Chapter 7, Season 1.",
+      "backendValue": 39
      },
      "images": {
-      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/character_chiliabide/smallicon.png",
-      "icon": "https://fortnite-api.com/images/cosmetics/br/character_chiliabide/icon.png",
-      "featured": "https://fortnite-api.com/images/cosmetics/br/character_chiliabide/featured.png",
-      "lego": {
-       "small": "https://fortnite-api.com/images/cosmetics/lego/character_chiliabide/small.png",
-       "large": "https://fortnite-api.com/images/cosmetics/lego/character_chiliabide/large.png",
-       "wide": "https://fortnite-api.com/images/cosmetics/lego/character_chiliabide/wide.png"
-      }
+      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/character_lemurclam/smallicon.png",
+      "icon": "https://fortnite-api.com/images/cosmetics/br/character_lemurclam/icon.png",
+      "featured": "https://fortnite-api.com/images/cosmetics/br/character_lemurclam/featured.png"
      },
-     "showcaseVideo": "2JibGZGeYV4",
-     "added": "2026-05-18T16:00:58Z"
+     "showcaseVideo": "MkVM3Pg1lTU",
+     "added": "2026-01-09T09:00:00Z"
     },
     {
-     "id": "Pickaxe_ChiliAbide",
-     "name": "Beskar Spear",
-     "description": "An iconic Mandalorian weapon.",
-     "type": {
-      "value": "pickaxe",
-      "displayValue": "Pickaxe",
-      "backendValue": "AthenaPickaxe"
-     },
-     "rarity": {
-      "value": "starwars",
-      "displayValue": "Star Wars Series",
-      "backendValue": "EFortRarity::Rare"
-     },
-     "series": {
-      "value": "Star Wars Series",
-      "image": "https://fortnite-api.com/images/cosmetics/series/columbusseries.png",
-      "colors": [
-       "ffd800ff",
-       "2555b2ff",
-       "0a1833ff",
-       "040a14ff",
-       "050500ff"
-      ],
-      "backendValue": "ColumbusSeries"
-     },
-     "set": {
-      "value": "The Mandalorian",
-      "text": "Part of the The Mandalorian set.",
-      "backendValue": "ProcessNotebook"
-     },
-     "introduction": {
-      "chapter": "7",
-      "season": "2",
-      "text": "Introduced in Chapter 7, Season 2.",
-      "backendValue": 40
-     },
-     "images": {
-      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/pickaxe_chiliabide/smallicon.png",
-      "icon": "https://fortnite-api.com/images/cosmetics/br/pickaxe_chiliabide/icon.png",
-      "featured": "https://fortnite-api.com/images/cosmetics/br/pickaxe_chiliabide/featured.png"
-     },
-     "added": "2026-05-18T16:00:58Z"
-    },
-    {
-     "id": "Backpack_ChiliAbide",
-     "name": "Beskar Mythosaur",
-     "description": "A nearly-indestructible symbol of Mandalore.",
+     "id": "Backpack_LemurClam",
+     "name": "Kyle's Warrior Wings",
+     "description": "I'm sure it'll work! Go for it!",
      "type": {
       "value": "backpack",
       "displayValue": "Back Bling",
       "backendValue": "AthenaBackpack"
      },
      "rarity": {
-      "value": "starwars",
-      "displayValue": "Star Wars Series",
+      "value": "rare",
+      "displayValue": "Rare",
       "backendValue": "EFortRarity::Rare"
      },
-     "series": {
-      "value": "Star Wars Series",
-      "image": "https://fortnite-api.com/images/cosmetics/series/columbusseries.png",
-      "colors": [
-       "ffd800ff",
-       "2555b2ff",
-       "0a1833ff",
-       "040a14ff",
-       "050500ff"
-      ],
-      "backendValue": "ColumbusSeries"
-     },
      "set": {
-      "value": "The Mandalorian",
-      "text": "Part of the The Mandalorian set.",
-      "backendValue": "ProcessNotebook"
+      "value": "Gonna Have Myself A Time",
+      "text": "Part of the Gonna Have Myself A Time set.",
+      "backendValue": "ManyHappy"
      },
      "introduction": {
       "chapter": "7",
-      "season": "2",
-      "text": "Introduced in Chapter 7, Season 2.",
-      "backendValue": 40
+      "season": "1",
+      "text": "Introduced in Chapter 7, Season 1.",
+      "backendValue": 39
      },
      "images": {
-      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/backpack_chiliabide/smallicon.png",
-      "icon": "https://fortnite-api.com/images/cosmetics/br/backpack_chiliabide/icon.png",
-      "featured": "https://fortnite-api.com/images/cosmetics/br/backpack_chiliabide/featured.png"
+      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/backpack_lemurclam/smallicon.png",
+      "icon": "https://fortnite-api.com/images/cosmetics/br/backpack_lemurclam/icon.png",
+      "featured": "https://fortnite-api.com/images/cosmetics/br/backpack_lemurclam/featured.png"
      },
-     "added": "2026-05-18T16:00:58Z"
-    },
-    {
-     "id": "Backpack_ChiliAbide_Guitar",
-     "name": "Modified Beskar Hallikset",
-     "description": "A six-string built for a bounty hunter.",
-     "type": {
-      "value": "backpack",
-      "displayValue": "Back Bling",
-      "backendValue": "AthenaBackpack"
-     },
-     "rarity": {
-      "value": "starwars",
-      "displayValue": "Star Wars Series",
-      "backendValue": "EFortRarity::Rare"
-     },
-     "series": {
-      "value": "Star Wars Series",
-      "image": "https://fortnite-api.com/images/cosmetics/series/columbusseries.png",
-      "colors": [
-       "ffd800ff",
-       "2555b2ff",
-       "0a1833ff",
-       "040a14ff",
-       "050500ff"
-      ],
-      "backendValue": "ColumbusSeries"
-     },
-     "set": {
-      "value": "The Mandalorian",
-      "text": "Part of the The Mandalorian set.",
-      "backendValue": "ProcessNotebook"
-     },
-     "introduction": {
-      "chapter": "7",
-      "season": "2",
-      "text": "Introduced in Chapter 7, Season 2.",
-      "backendValue": 40
-     },
-     "images": {
-      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/backpack_chiliabide_guitar/smallicon.png",
-      "icon": "https://fortnite-api.com/images/cosmetics/br/backpack_chiliabide_guitar/icon.png",
-      "featured": "https://fortnite-api.com/images/cosmetics/br/backpack_chiliabide_guitar/featured.png"
-     },
-     "added": "2026-05-18T16:00:58Z"
-    },
-    {
-     "id": "Pickaxe_ChiliAbide_Guitar",
-     "name": "Modified Beskar Hallikset",
-     "description": "A six-string built for a bounty hunter.",
-     "type": {
-      "value": "pickaxe",
-      "displayValue": "Pickaxe",
-      "backendValue": "AthenaPickaxe"
-     },
-     "rarity": {
-      "value": "starwars",
-      "displayValue": "Star Wars Series",
-      "backendValue": "EFortRarity::Rare"
-     },
-     "series": {
-      "value": "Star Wars Series",
-      "image": "https://fortnite-api.com/images/cosmetics/series/columbusseries.png",
-      "colors": [
-       "ffd800ff",
-       "2555b2ff",
-       "0a1833ff",
-       "040a14ff",
-       "050500ff"
-      ],
-      "backendValue": "ColumbusSeries"
-     },
-     "set": {
-      "value": "The Mandalorian",
-      "text": "Part of the The Mandalorian set.",
-      "backendValue": "ProcessNotebook"
-     },
-     "introduction": {
-      "chapter": "7",
-      "season": "2",
-      "text": "Introduced in Chapter 7, Season 2.",
-      "backendValue": 40
-     },
-     "images": {
-      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/pickaxe_chiliabide_guitar/smallicon.png",
-      "icon": "https://fortnite-api.com/images/cosmetics/br/pickaxe_chiliabide_guitar/icon.png",
-      "featured": "https://fortnite-api.com/images/cosmetics/br/pickaxe_chiliabide_guitar/featured.png"
-     },
-     "added": "2026-05-18T16:00:58Z"
-    },
-    {
-     "id": "EID_ChiliAbide",
-     "name": "TIE Fighter Tow",
-     "description": "Hitch a ride on the Empire's dime.",
-     "type": {
-      "value": "emote",
-      "displayValue": "Emote",
-      "backendValue": "AthenaDance"
-     },
-     "rarity": {
-      "value": "starwars",
-      "displayValue": "Star Wars Series",
-      "backendValue": "EFortRarity::Uncommon"
-     },
-     "series": {
-      "value": "Star Wars Series",
-      "image": "https://fortnite-api.com/images/cosmetics/series/columbusseries.png",
-      "colors": [
-       "ffd800ff",
-       "2555b2ff",
-       "0a1833ff",
-       "040a14ff",
-       "050500ff"
-      ],
-      "backendValue": "ColumbusSeries"
-     },
-     "set": {
-      "value": "The Mandalorian",
-      "text": "Part of the The Mandalorian set.",
-      "backendValue": "ProcessNotebook"
-     },
-     "introduction": {
-      "chapter": "7",
-      "season": "2",
-      "text": "Introduced in Chapter 7, Season 2.",
-      "backendValue": 40
-     },
-     "images": {
-      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/eid_chiliabide/smallicon.png",
-      "icon": "https://fortnite-api.com/images/cosmetics/br/eid_chiliabide/icon.png"
-     },
-     "showcaseVideo": "9dYalLbDkIY",
-     "added": "2026-05-18T16:00:58Z"
-    }
-   ],
-   "instruments": [
-    {
-     "id": "Sparks_ChiliAbide_Guitar",
-     "name": "Modified Beskar Hallikset",
-     "description": "A six-string built for a bounty hunter.",
-     "type": {
-      "value": "guitar",
-      "displayValue": "Guitar",
-      "backendValue": "SparksGuitar"
-     },
-     "rarity": {
-      "value": "starwars",
-      "displayValue": "Star Wars Series",
-      "backendValue": "EFortRarity::Common"
-     },
-     "images": {
-      "small": "https://fortnite-api.com/images/cosmetics/instruments/sparks_chiliabide_guitar/small.png",
-      "large": "https://fortnite-api.com/images/cosmetics/instruments/sparks_chiliabide_guitar/large.png"
-     },
-     "series": {
-      "value": "Star Wars Series",
-      "image": "https://fortnite-api.com/images/cosmetics/series/columbusseries.png",
-      "colors": [
-       "ffd800ff",
-       "2555b2ff",
-       "0a1833ff",
-       "040a14ff",
-       "050500ff"
-      ],
-      "backendValue": "ColumbusSeries"
-     },
-     "added": "2026-05-18T16:00:58Z"
+     "added": "2026-01-09T09:00:00Z"
     }
    ]
   },
@@ -383,7 +134,7 @@
    "layout": {
     "id": "JT120426",
     "name": "Jam Tracks",
-    "index": 36,
+    "index": 14,
     "rank": 180,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
@@ -419,33 +170,56 @@
    ]
   },
   {
-   "regularPrice": 300,
-   "finalPrice": 300,
-   "devName": "[VIRTUAL]1 x Rat Lantern for 300 MtxCurrency",
-   "offerId": "v2:/301b96f3da8f960ad352a3d7b3fe1c712340778c2c2e060e812a776bcfd2c7e9",
-   "inDate": "2026-12-01T00:00:00Z",
-   "outDate": "2026-12-07T23:59:59.999Z",
+   "regularPrice": 500,
+   "finalPrice": 500,
+   "devName": "[VIRTUAL]1 x Titanium Baseball Bat for 500 MtxCurrency",
+   "offerId": "v2:/05f5509877786d33fcc87a4946ad29d969503a158a81fefe6f295042e14e7fab",
+   "inDate": "2026-11-29T00:00:00Z",
+   "outDate": "2026-12-08T23:59:59.999Z",
    "giftable": true,
    "refundable": false,
-   "sortPriority": -7,
-   "layoutId": "alc.0",
-   "colors": {
-    "color1": "330b0cff",
-    "color3": "660002ff",
-    "textBackgroundColor": "660002ff"
+   "sortPriority": -1,
+   "layoutId": "ScottCedar1.96",
+   "layout": {
+    "id": "ScottCedar1",
+    "name": "Scott Pilgrim ",
+    "index": 2,
+    "rank": 181,
+    "showIneligibleOffers": "always",
+    "useWidePreview": false,
+    "displayType": "tileGrid"
    },
+   "colors": {
+    "color1": "b20d0dff",
+    "color2": "000000ff",
+    "color3": "5f0000ff",
+    "textBackgroundColor": "230000ff"
+   },
+   "tileBackgroundMaterial": "ShopTile_GlowLine",
    "tileSize": "Size_1_x_1",
-   "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_bid_463_streetrat",
-   "newDisplayAssetPath": "/OfferCatalog/NewDisplayAssets/S11/DAv2_bid_463_streetrat",
+   "displayAssetPath": "/OfferCatalog/DisplayAssets/DA_Featured_pickaxe_heatervillamiss",
+   "newDisplayAssetPath": "/OfferCatalog/NewDisplayAssets/S43/DAv2_pickaxe_heatervillamiss",
+   "newDisplayAsset": {
+    "id": "DAv2_Pickaxe_HeaterVillaMiss",
+    "cosmeticId": "Pickaxe_HeaterVillaMiss",
+    "materialInstances": [],
+    "renderImages": [
+     {
+      "productTag": "Product.BR",
+      "fileName": "cosmo__27eb7f5ec42d5174_29c0c4191e61fb71.png",
+      "image": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/27eb7f5ec42d5174/renderimage_0.png"
+     }
+    ]
+   },
    "brItems": [
     {
-     "id": "BID_463_StreetRat",
-     "name": "Rat Lantern",
-     "description": "Shine bright in the Year Of The Rat. ",
+     "id": "Pickaxe_HeaterVillaMiss",
+     "name": "Titanium Baseball Bat",
+     "description": "Home run incoming.",
      "type": {
-      "value": "backpack",
-      "displayValue": "Back Bling",
-      "backendValue": "AthenaBackpack"
+      "value": "pickaxe",
+      "displayValue": "Pickaxe",
+      "backendValue": "AthenaPickaxe"
      },
      "rarity": {
       "value": "rare",
@@ -453,22 +227,22 @@
       "backendValue": "EFortRarity::Rare"
      },
      "set": {
-      "value": "Street Rat",
-      "text": "Part of the Street Rat set.",
-      "backendValue": "RoadMouse"
+      "value": "Scott Pilgrim",
+      "text": "Part of the Scott Pilgrim set.",
+      "backendValue": "HazelGeyser"
      },
      "introduction": {
-      "chapter": "2",
-      "season": "1",
-      "text": "Introduced in Chapter 2, Season 1.",
-      "backendValue": 11
+      "chapter": "7",
+      "season": "5",
+      "text": "Introduced in Chapter 7, Season 5.",
+      "backendValue": 43
      },
      "images": {
-      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/bid_463_streetrat/smallicon.png",
-      "icon": "https://fortnite-api.com/images/cosmetics/br/bid_463_streetrat/icon.png",
-      "featured": "https://fortnite-api.com/images/cosmetics/br/bid_463_streetrat/featured.png"
+      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/pickaxe_heatervillamiss/smallicon.png",
+      "icon": "https://fortnite-api.com/images/cosmetics/br/pickaxe_heatervillamiss/icon.png",
+      "featured": "https://fortnite-api.com/images/cosmetics/br/pickaxe_heatervillamiss/featured.png"
      },
-     "added": "2020-01-15T09:35:49Z"
+     "added": "2026-11-24T18:00:21Z"
     }
    ]
   },
