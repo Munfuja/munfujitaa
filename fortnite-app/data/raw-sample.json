@@ -26,7 +26,7 @@
     "id": "StampPark",
     "name": "South Park",
     "index": 38,
-    "rank": 189,
+    "rank": 187,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
     "displayType": "tileGrid"
@@ -135,8 +135,8 @@
    "layout": {
     "id": "JT120426",
     "name": "Jam Tracks",
-    "index": 14,
-    "rank": 181,
+    "index": 20,
+    "rank": 179,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
     "displayType": "expandableList"
@@ -171,95 +171,29 @@
    ]
   },
   {
-   "regularPrice": 1200,
-   "finalPrice": 1200,
-   "devName": "[VIRTUAL]1 x Imagined Order Hush, 1 x Borrowed Power Cell for -1 MtxCurrency",
-   "offerId": "v2:/a7070dc98109ea0734f2c3615dbdc875d08823fd19aaea5b67ccc0c34afe7531",
-   "inDate": "2026-12-06T00:00:00Z",
-   "outDate": "2026-12-10T23:59:59.999Z",
+   "regularPrice": 200,
+   "finalPrice": 200,
+   "devName": "[VIRTUAL]1 x Flutterfish for 200 MtxCurrency",
+   "offerId": "v2:/ab07c43a390d8f2f4fc0da51d85173159050a57857061931ee6cf179af5662d1",
+   "inDate": "2026-12-10T00:00:00Z",
+   "outDate": "2026-12-11T23:59:59.999Z",
    "giftable": true,
    "refundable": false,
    "sortPriority": -1,
-   "layoutId": "SS44.97",
-   "layout": {
-    "id": "SS44",
-    "name": "Infinite",
-    "index": 30,
-    "rank": 184,
-    "showIneligibleOffers": "always",
-    "useWidePreview": false,
-    "displayType": "tileGrid"
-   },
+   "layoutId": "alc.0",
    "colors": {
-    "color1": "56a3f0ff",
-    "color2": "7e80e7ff",
-    "color3": "9fc6fbff",
-    "textBackgroundColor": "499bf3ff"
+    "color1": "247566ff",
+    "color3": "042e1cff",
+    "textBackgroundColor": "042e1cff"
    },
-   "tileBackgroundMaterial": "ShopTile_AbstractFlow",
    "tileSize": "Size_1_x_1",
-   "displayAssetPath": "/OfferCatalog/DisplayAssets/DA_Featured_Character_InterOrbit_Shock",
-   "newDisplayAssetPath": "/OfferCatalog/NewDisplayAssets/S42/DAv2_Character_InterOrbit_Shock",
-   "newDisplayAsset": {
-    "id": "DAv2_Character_InterOrbit_Shock",
-    "cosmeticId": "Character_InterOrbit_Shock",
-    "materialInstances": [],
-    "renderImages": [
-     {
-      "productTag": "Product.BR",
-      "fileName": "cosmo__5c2edd6e33f87f21_29c0c4191e61fb71.png",
-      "image": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/5c2edd6e33f87f21/renderimage_0.png"
-     },
-     {
-      "productTag": "Product.Juno",
-      "fileName": "cosmo__5c2edd6e33f87f21_5aff8d0c456b1e98.png",
-      "image": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/5c2edd6e33f87f21/renderimage_1.png"
-     }
-    ]
-   },
+   "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_bid_620_teriyakifishprincess",
+   "newDisplayAssetPath": "/OfferCatalog/NewDisplayAssets/S16/DAv2_bid_620_teriyakifishprincess",
    "brItems": [
     {
-     "id": "Character_InterOrbit_Shock",
-     "name": "Imagined Order Hush",
-     "description": "A lieutenant of perfection.",
-     "type": {
-      "value": "outfit",
-      "displayValue": "Outfit",
-      "backendValue": "AthenaCharacter"
-     },
-     "rarity": {
-      "value": "epic",
-      "displayValue": "Epic",
-      "backendValue": "EFortRarity::Epic"
-     },
-     "set": {
-      "value": "Imagined Hush",
-      "text": "Part of the Imagined Hush set.",
-      "backendValue": "LazyRumor"
-     },
-     "introduction": {
-      "chapter": "7",
-      "season": "4",
-      "text": "Introduced in Chapter 7, Season 4.",
-      "backendValue": 42
-     },
-     "images": {
-      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/character_interorbit_shock/smallicon.png",
-      "icon": "https://fortnite-api.com/images/cosmetics/br/character_interorbit_shock/icon.png",
-      "featured": "https://fortnite-api.com/images/cosmetics/br/character_interorbit_shock/featured.png",
-      "lego": {
-       "small": "https://fortnite-api.com/images/cosmetics/lego/character_interorbit_shock/small.png",
-       "large": "https://fortnite-api.com/images/cosmetics/lego/character_interorbit_shock/large.png",
-       "wide": "https://fortnite-api.com/images/cosmetics/lego/character_interorbit_shock/wide.png"
-      }
-     },
-     "showcaseVideo": "csFwTmz5h6A",
-     "added": "2026-08-21T00:00:00Z"
-    },
-    {
-     "id": "Backpack_InterOrbit_Shock",
-     "name": "Borrowed Power Cell",
-     "description": "On loan from Geno.",
+     "id": "BID_620_TeriyakiFishPrincess",
+     "name": "Flutterfish",
+     "description": "Designed exclusively for her royal fishness.",
      "type": {
       "value": "backpack",
       "displayValue": "Back Bling",
@@ -271,22 +205,22 @@
       "backendValue": "EFortRarity::Rare"
      },
      "set": {
-      "value": "Imagined Hush",
-      "text": "Part of the Imagined Hush set.",
-      "backendValue": "LazyRumor"
+      "value": "Fishy Kingdom",
+      "text": "Part of the Fishy Kingdom set.",
+      "backendValue": "FishCastle"
      },
      "introduction": {
-      "chapter": "7",
-      "season": "4",
-      "text": "Introduced in Chapter 7, Season 4.",
-      "backendValue": 42
+      "chapter": "2",
+      "season": "6",
+      "text": "Introduced in Chapter 2, Season 6.",
+      "backendValue": 16
      },
      "images": {
-      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/backpack_interorbit_shock/smallicon.png",
-      "icon": "https://fortnite-api.com/images/cosmetics/br/backpack_interorbit_shock/icon.png",
-      "featured": "https://fortnite-api.com/images/cosmetics/br/backpack_interorbit_shock/featured.png"
+      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/bid_620_teriyakifishprincess/smallicon.png",
+      "icon": "https://fortnite-api.com/images/cosmetics/br/bid_620_teriyakifishprincess/icon.png",
+      "featured": "https://fortnite-api.com/images/cosmetics/br/bid_620_teriyakifishprincess/featured.png"
      },
-     "added": "2026-08-21T00:00:00Z"
+     "added": "2021-04-13T08:51:15Z"
     }
    ]
   },
@@ -315,7 +249,7 @@
     "id": "LilUzi3",
     "name": "Lil Uzi Vert ",
     "category": "Icons",
-    "index": 8,
+    "index": 26,
     "rank": 174,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
