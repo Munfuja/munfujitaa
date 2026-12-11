@@ -25,8 +25,8 @@
    "layout": {
     "id": "StampPark",
     "name": "South Park",
-    "index": 38,
-    "rank": 187,
+    "index": 34,
+    "rank": 185,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
     "displayType": "tileGrid"
@@ -124,18 +124,18 @@
   {
    "regularPrice": 500,
    "finalPrice": 500,
-   "devName": "[VIRTUAL]1 x Hey Ya! for 500 MtxCurrency",
-   "offerId": "v2:/17fe9b7908485ae800e611cbff3108d419b46d243de656a1678d62ebf1431087",
+   "devName": "[VIRTUAL]1 x TBD (SID_Placeholder_795) for 500 MtxCurrency",
+   "offerId": "v2:/9f631772ba090bfff7e10bc0874efa9d2d026139d4bfda0f877e2eef17e3d284",
    "inDate": "2026-12-01T00:00:00Z",
    "outDate": "2026-12-31T23:59:59.999Z",
    "giftable": true,
    "refundable": false,
-   "sortPriority": -69,
-   "layoutId": "JT120426.96",
+   "sortPriority": -101,
+   "layoutId": "JT121126.96",
    "layout": {
-    "id": "JT120426",
+    "id": "JT121126",
     "name": "Jam Tracks",
-    "index": 20,
+    "index": 21,
     "rank": 179,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
@@ -147,80 +147,100 @@
     "textBackgroundColor": "694fc3ff"
    },
    "tileSize": "Size_1_x_1",
-   "newDisplayAssetPath": "sid_placeholder_283",
+   "newDisplayAssetPath": "sid_placeholder_795",
    "tracks": [
     {
-     "id": "sid_placeholder_283",
-     "devName": "heyya",
-     "title": "Hey Ya!",
-     "artist": "Outkast",
-     "releaseYear": 2003,
-     "bpm": 159,
-     "duration": 241,
+     "id": "sid_placeholder_795",
+     "devName": "illbelieveinanything",
+     "title": "I'll Believe in Anything",
+     "artist": "Wolf Parade",
+     "releaseYear": 2005,
+     "bpm": 98,
+     "duration": 277,
      "difficulty": {
       "vocals": 3,
-      "guitar": 2,
+      "guitar": 3,
       "bass": 2,
       "plasticBass": 2,
-      "drums": 0,
-      "plasticDrums": 0
+      "drums": 3,
+      "plasticDrums": 3
      },
-     "albumArt": "https://cdn.fortnite-api.com/tracks/08946d5fab0f06d8.jpg",
-     "added": "2024-11-27T14:32:37Z"
+     "albumArt": "https://cdn.fortnite-api.com/tracks/7b1fe5c2b22fcd6f.jpg",
+     "added": "2026-05-19T14:12:36Z"
     }
    ]
   },
   {
-   "regularPrice": 200,
-   "finalPrice": 200,
-   "devName": "[VIRTUAL]1 x Flutterfish for 200 MtxCurrency",
-   "offerId": "v2:/ab07c43a390d8f2f4fc0da51d85173159050a57857061931ee6cf179af5662d1",
-   "inDate": "2026-12-10T00:00:00Z",
-   "outDate": "2026-12-11T23:59:59.999Z",
+   "regularPrice": 800,
+   "finalPrice": 800,
+   "devName": "[VIRTUAL]1 x adidas Superstar OG 'White' for 800 MtxCurrency",
+   "offerId": "v2:/f42c9ddb2eb48d6b52a8abb6e38f7c24ea04ffb1cbe0d83ff19bc1b7f7a2efe5",
+   "inDate": "2026-12-11T00:00:00Z",
+   "outDate": "2026-12-14T23:59:59.999Z",
    "giftable": true,
    "refundable": false,
-   "sortPriority": -1,
-   "layoutId": "alc.0",
+   "sortPriority": -3,
+   "layoutId": "1211Kicks.99",
+   "layout": {
+    "id": "1211Kicks",
+    "name": "Get Your Kicks",
+    "index": 55,
+    "rank": 186,
+    "showIneligibleOffers": "always",
+    "useWidePreview": false,
+    "displayType": "tileGrid"
+   },
    "colors": {
-    "color1": "247566ff",
-    "color3": "042e1cff",
-    "textBackgroundColor": "042e1cff"
+    "color1": "008b91ff",
+    "color2": "002452ff",
+    "color3": "004c66ff",
+    "textBackgroundColor": "002452ff"
    },
    "tileSize": "Size_1_x_1",
-   "displayAssetPath": "/Game/Catalog/DisplayAssets/DA_Featured_bid_620_teriyakifishprincess",
-   "newDisplayAssetPath": "/OfferCatalog/NewDisplayAssets/S16/DAv2_bid_620_teriyakifishprincess",
+   "newDisplayAssetPath": "/OfferCatalog/NewDisplayAssets/S37/DAv2_Shoes_QuillJaxBray",
+   "newDisplayAsset": {
+    "id": "DAv2_Shoes_QuillJaxBray",
+    "materialInstances": [],
+    "renderImages": [
+     {
+      "productTag": "Product.BR",
+      "fileName": "cosmo__d9c7a52bca55ed2d_df9e02b581b12d66.png",
+      "image": "https://fortnite-api.com/images/cosmetics/br/newdisplayassets/d9c7a52bca55ed2d/renderimage_0.png"
+     }
+    ]
+   },
    "brItems": [
     {
-     "id": "BID_620_TeriyakiFishPrincess",
-     "name": "Flutterfish",
-     "description": "Designed exclusively for her royal fishness.",
+     "id": "Shoes_QuillJaxBray",
+     "name": "adidas Superstar OG 'White'",
+     "description": "Show 'em off.",
      "type": {
-      "value": "backpack",
-      "displayValue": "Back Bling",
-      "backendValue": "AthenaBackpack"
+      "value": "shoe",
+      "displayValue": "Shoes",
+      "backendValue": "CosmeticShoes"
      },
      "rarity": {
-      "value": "rare",
-      "displayValue": "Rare",
-      "backendValue": "EFortRarity::Rare"
+      "value": "uncommon",
+      "displayValue": "Uncommon",
+      "backendValue": "EFortRarity::Uncommon"
      },
      "set": {
-      "value": "Fishy Kingdom",
-      "text": "Part of the Fishy Kingdom set.",
-      "backendValue": "FishCastle"
+      "value": "adidas Shoes",
+      "text": "Part of the adidas Shoes set.",
+      "backendValue": "TealChicken"
      },
      "introduction": {
-      "chapter": "2",
-      "season": "6",
-      "text": "Introduced in Chapter 2, Season 6.",
-      "backendValue": 16
+      "chapter": "6",
+      "season": "5",
+      "text": "Introduced in Chapter 6, Season 5.",
+      "backendValue": 37
      },
      "images": {
-      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/bid_620_teriyakifishprincess/smallicon.png",
-      "icon": "https://fortnite-api.com/images/cosmetics/br/bid_620_teriyakifishprincess/icon.png",
-      "featured": "https://fortnite-api.com/images/cosmetics/br/bid_620_teriyakifishprincess/featured.png"
+      "smallIcon": "https://fortnite-api.com/images/cosmetics/br/shoes_quilljaxbray/smallicon.png",
+      "icon": "https://fortnite-api.com/images/cosmetics/br/shoes_quilljaxbray/icon.png",
+      "featured": "https://fortnite-api.com/images/cosmetics/br/shoes_quilljaxbray/featured.png"
      },
-     "added": "2021-04-13T08:51:15Z"
+     "added": "2025-10-04T03:58:20Z"
     }
    ]
   },
@@ -249,7 +269,7 @@
     "id": "LilUzi3",
     "name": "Lil Uzi Vert ",
     "category": "Icons",
-    "index": 26,
+    "index": 14,
     "rank": 174,
     "showIneligibleOffers": "always",
     "useWidePreview": false,
